@@ -22,7 +22,7 @@ Không thêm dependency. Combat Engine không đổi.
 4. Vi phạm luật chắc chắn: **Incorrect** kèm giải thích. Gồm thiếu dấu nháy, chép lại câu gốc, sai chính tả một từ, `checks` của chủ điểm, thiếu ý trong `must`, thiếu giới từ.
 5. Còn lại với câu tự viết: **Needs review**. Với Fill in the Blank thì là Incorrect, vì đáp án là tập đóng.
 
-Với câu tự viết, thiếu cụm trong `needs` chưa đủ để chấm sai: `evidence.ts` phải thấy chính lỗi đó (sai am/is/are, sai dạng động từ, đảo sai thứ tự). Không thấy thì là Needs review. Với Fill in the Blank, phần còn lại của câu đã cố định nên thiếu là sai.
+Với câu tự viết, thiếu cụm trong `needs` chưa đủ để chấm sai: `evidence.ts` phải thấy chính lỗi đó (sai am/is/are, sai dạng động từ, đảo sai thứ tự). Không thấy thì là Needs review. Tương tự, thiếu cụm trong `must` chỉ bị chấm sai khi câu chỉ bớt từ so với đáp án. Có thêm từ khác có thể mang ý đó ("the children" thay cho "the students") thì là Needs review. Với Fill in the Blank, phần còn lại của câu đã cố định nên thiếu là sai.
 
 `checks` là dữ liệu: `{ "needs": "$sb $v3", "say": "..." }`. `needs` phải có, `avoid` không được có, `$...` lấy từ `slots` của từng câu.
 

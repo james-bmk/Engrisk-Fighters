@@ -4,7 +4,7 @@
 - Daily Warm-up khi mở game vào ngày mới, theo lịch 1, 3, 7, 14, 30 ngày.
 - 5 chủ điểm mới (Present Simple, Present Continuous, Past Simple, Comparatives, At/On/In), luyện 20 từ vựng, thêm bài cho 4 chủ điểm cũ.
 - Nhiệm vụ thứ hai "The Golden Drum". Battle Arena hỏi kiến thức đã học trong Dojo.
-- Sửa theo QA: mức thành thạo cần bằng chứng áp dụng và giảm khi có lỗi gần đây (EF-003); câu tiếng Anh đúng không bị chấm sai (EF-004); giữ dấu ngoặc trong câu trả lời (EF-005); Warm-up ưu tiên bài đến hạn (EF-006).
+- Sửa theo QA: mức thành thạo cần bằng chứng áp dụng và giảm khi có lỗi gần đây (EF-003); câu tiếng Anh đúng không bị chấm sai, kể cả khi thiếu cụm từ mẫu nhưng có thể đã nói ý đó bằng cách khác (EF-004); giữ dấu ngoặc trong câu trả lời (EF-005); Warm-up ưu tiên bài đến hạn (EF-006).
 
 ## 0.2.0 (Phase 2A, chờ duyệt)
 - Main Menu ba chế độ: Adventure, Dojo, Battle Arena.
