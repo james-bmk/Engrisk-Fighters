@@ -104,6 +104,27 @@ test('correct answer: full power, and no damage while reading', async ({ page })
   expect(errors).toEqual([]);
 });
 
+test('the 30 second clock: it runs while answering, and running out still fires the Ultimate', async ({ page }) => {
+  const errors = await begin(page);
+  await openUltimate(page);
+  await expect(page.getByTestId('timer')).toHaveText(/^(30|29)$/);
+  await expect(page.getByTestId('timer')).toHaveText('28');
+  await page.keyboard.press('KeyH');
+  await expect(page.getByTestId('timer')).toHaveText(/^2[5-8]$/); // the hint does not restart it
+  const answers = await page.evaluate(() => window.__test.progress().answers.length);
+  await page.evaluate(() => window.__test.setAnswerTicks(30));
+  await expect(page.getByTestId('feedback')).toContainText("Time's up");
+  await expect(page.getByTestId('feedback')).toContainText('50%');
+  await expect(page.getByTestId('timer')).toHaveCount(0);
+  expect(await page.evaluate(() => window.__test.progress().answers.length)).toBe(answers);
+  expect(await unleash(page)).toBe(30);
+  // Straight back to the fight: no countdown, no banner.
+  await page.waitForFunction(() => window.__test.state().phase !== 'ultimate');
+  expect((await state(page)).phase).toBe('fight');
+  await expect(page.locator('.banner')).toHaveText('');
+  expect(errors).toEqual([]);
+});
+
 test('hint: reduced power', async ({ page }) => {
   await begin(page);
   await openUltimate(page);

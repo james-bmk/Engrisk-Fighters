@@ -6,8 +6,8 @@ export interface Challenge {
   question: Question;
   hintShown: boolean;
   wrongPicks: number[];
-  /** null while the learner is still answering. There is no time limit. */
-  result: { correct: boolean; power: number } | null;
+  /** null while the learner is still answering. */
+  result: { correct: boolean; power: number; timeUp?: true } | null;
 }
 
 export function createChallenge(question: Question): Challenge {
@@ -16,6 +16,11 @@ export function createChallenge(question: Question): Challenge {
 
 export function showHint(c: Challenge): Challenge {
   return c.result ? c : { ...c, hintShown: true };
+}
+
+/** The clock ran out. The Ultimate still fires, as after two misses. */
+export function timeUp(c: Challenge): Challenge {
+  return c.result ? c : { ...c, result: { correct: false, power: POWER.missed, timeUp: true } };
 }
 
 /** One retry: the first miss shows the hint, the second ends the challenge. */

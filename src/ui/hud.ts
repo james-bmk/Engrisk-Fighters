@@ -61,8 +61,8 @@ export function createHud() {
       const hits = `${p.combo} ${S.hits}`;
       if (!combo.hidden && combo.textContent !== hits) combo.textContent = hits;
       let text = '';
-      if (state.phase === 'countdown') text = state.combatTicks === 0 && state.phaseTick < combat.countdownTicks * 0.67 ? `${boss.name}\n${boss.title}` : String(Math.ceil((combat.countdownTicks - state.phaseTick) / (TICKS_PER_SECOND / 2)));
-      else if (state.phase === 'fight' && state.phaseTick < 40) text = S.fight;
+      if (state.phase === 'countdown') text = state.phaseTick < combat.countdownTicks * 0.67 ? `${boss.name}\n${boss.title}` : String(Math.ceil((combat.countdownTicks - state.phaseTick) / (TICKS_PER_SECOND / 2)));
+      else if (state.phase === 'fight' && state.combatTicks < 40) text = S.fight;
       else if (state.phase === 'fight' && state.suddenDeath) text = S.suddenDeath;
       if (banner.textContent !== text) banner.textContent = text;
       banner.classList.toggle('small', text === S.suddenDeath);

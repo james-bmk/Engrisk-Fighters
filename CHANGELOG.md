@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (chờ duyệt)
+- Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì Ultimate vẫn ra với 50% sức mạnh và hiện đáp án.
+- Sau Ultimate trận đấu tiếp tục ngay, không đếm 3-2-1.
+
 ## 0.4.0 (chờ duyệt)
 - Boss Arena: ba boss có hình dáng, bộ đòn, điểm yếu và sân đấu riêng (Volt, Grumble, Vesper). Màn chọn boss, đánh dấu boss đã thắng.
 - Blaze trong trận được vẽ lại, cùng tóc, băng đầu, khăn và quần áo như ở Adventure.

@@ -6,6 +6,7 @@ import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
 import { createRng } from './core/ai/ai';
+import type { Challenge } from './core/challenge/challenge';
 import { createPicker } from './core/questions/picker';
 import { localContentRepository } from './data/contentRepository';
 import { localLearningRepository } from './data/learningRepository';
@@ -14,7 +15,7 @@ import { ArenaScene, HEIGHT, WIDTH } from './game/arenaScene';
 import { VillageScene, ZOOM, type Place } from './game/villageScene';
 import { el } from './ui/dom';
 import { createHud } from './ui/hud';
-import { challengeScreen, menuScreen, pauseScreen, resultsScreen } from './ui/screens';
+import { challengeScreen, menuScreen, pauseScreen, resultsScreen, showSecondsLeft } from './ui/screens';
 import { createSound } from './ui/sound';
 import { homeScreen, missionList, questHud } from './ui/study';
 
@@ -167,8 +168,10 @@ async function start() {
     (document.activeElement as HTMLElement | null)?.blur();
   };
 
+  let shown: Challenge | null = null;
   const renderChallenge = () => {
     const c = controller?.challenge;
+    shown = c ?? null;
     if (!c) return show(null);
     show('challenge', challengeScreen(c, {
       answer(index) {
@@ -187,6 +190,7 @@ async function start() {
         show(null);
       },
     }));
+    showSecondsLeft(layer, controller!.secondsLeft, controller!.rules.answerSeconds);
     if (c.result) layer.querySelector<HTMLButtonElement>('[data-testid=unleash]')?.focus();
   };
 
@@ -212,7 +216,15 @@ async function start() {
       if (!controller) return [];
       const events = controller.tick(input.frame(controller.playerCanAct));
       events.forEach((e) => sound.event(e));
-      if (controller.challenge && overlay !== 'challenge') renderChallenge();
+      const c = controller.challenge;
+      if (c && c !== shown) {
+        // Running out of time says nothing about English unless a wrong answer was picked first.
+        if (c.result?.timeUp) {
+          if (c.wrongPicks.length) study.recordArena(c.question, c.result, c.wrongPicks, false);
+          sound.beep(300, 160, 'square', 260);
+        }
+        renderChallenge();
+      } else if (c) showSecondsLeft(layer, controller.secondsLeft, controller.rules.answerSeconds);
       return events;
     },
     rendered() {
@@ -281,6 +293,7 @@ async function start() {
         progress: () => progress,
         state: () => controller?.state,
         challenge: () => controller?.challenge,
+        setAnswerTicks: (n: number) => controller && Object.assign(controller, { answerTicks: n }),
         fillUltimate: () => controller && (controller.state.player.energy = combat.energy.max),
         setHp: (side: 'player' | 'opponent', hp: number) => controller && (controller.state[side].hp = hp),
       },

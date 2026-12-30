@@ -91,7 +91,7 @@ export type Phase = 'countdown' | 'fight' | 'challenge' | 'ultimate' | 'over';
 export interface MatchState {
   phase: Phase;
   phaseTick: number;
-  /** Ticks spent actually fighting. Questions and countdowns do not count. */
+  /** Ticks spent actually fighting. Questions and the opening countdown do not count. */
   combatTicks: number;
   suddenDeath: boolean;
   winner: Side | 'draw' | null;
@@ -123,6 +123,8 @@ export interface MatchRules {
   maxHp: number;
   bossHpFactor: number;
   questionBudget: number;
+  /** Time to answer one Ultimate question, both tries together. */
+  answerSeconds: number;
   unchallengedPower: number;
   /** null disables the limit (for a later Free Battle mode). */
   suddenDeathSeconds: number | null;

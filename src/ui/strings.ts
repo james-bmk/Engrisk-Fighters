@@ -52,6 +52,8 @@ export const STRINGS = {
   firstTry: 'Awesome! Full power!',
   withHint: 'Nice work! Strong power!',
   missed: "Good try! Now you know it. Your Ultimate still fires!",
+  timeUp: "Time's up! Now you know it. Your Ultimate still fires!",
+  secondsLeft: 'seconds left',
   answerIs: 'Answer',
   win: 'YOU WIN!',
   lose: 'GOOD FIGHT!',

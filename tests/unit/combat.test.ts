@@ -245,16 +245,19 @@ describe('ultimate', () => {
     expect({ p: s.player, o: s.opponent, h: s.hazards, t: s.combatTicks }).toEqual(before);
   });
 
-  it.each([1, 0.8, 0.5])('hits with power %s, then resumes from a safe countdown', (power) => {
+  it.each([1, 0.8, 0.5])('hits with power %s, then the fight goes straight on', (power) => {
     const s = ready();
+    const places = [s.player.x, s.opponent.x];
     run(s, 1, { ultimate: true });
     resolveUltimate(s, power);
     run(s, combat.ultimate.duration);
     expect(s.opponent.hp).toBe(s.opponent.maxHp - Math.round(combat.ultimate.damage * power));
     expect(s.player.energy).toBe(0);
-    expect(s.phase).toBe('countdown');
+    expect(s.phase).toBe('fight');
+    expect([s.player.x, s.opponent.x]).toEqual(places);
     expect([s.player.action, s.opponent.action, s.hazards.length]).toEqual(['idle', 'idle', 0]);
-    expect(gapBetween(s, volt.boss)).toBeGreaterThan(100);
+    expect(canPress(s, combat)).toBe(true);
+    expect(s.opponent.rest).toBeGreaterThan(20);
   });
 
   it('can finish the match', () => {

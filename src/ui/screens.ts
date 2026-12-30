@@ -62,6 +62,15 @@ export interface ChallengeActions {
   done(): void;
 }
 
+/** Updates the clock in place, so the buttons keep their focus. */
+export function showSecondsLeft(root: ParentNode, seconds: number, total: number) {
+  const clock = root.querySelector<HTMLElement>('[data-testid=timer]');
+  if (!clock || clock.textContent === String(seconds)) return;
+  clock.textContent = String(seconds);
+  clock.style.setProperty('--left', `${(seconds / total) * 100}%`);
+  clock.classList.toggle('hurry', seconds <= 5);
+}
+
 export function challengeScreen(c: Challenge, actions: ChallengeActions) {
   const { question, result } = c;
   const options = question.options.map((option, i) => {
@@ -81,9 +90,10 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
     el('p', { className: 'prompt', testid: 'prompt' }, question.prompt),
     el('div', { className: 'options' }, ...options),
   );
+  if (!result) card.prepend(el('div', { className: 'timer', testid: 'timer', role: 'timer', ariaLabel: S.secondsLeft }));
   if (c.hintShown && !result) card.append(el('p', { className: 'hint', testid: 'hint' }, `${S.hintLabel}: ${question.hint}`));
   if (result) {
-    const praise = !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
+    const praise = result.timeUp ? S.timeUp : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
       el('p', { className: 'praise', testid: 'feedback' }, `${praise} (${Math.round(result.power * 100)}%)`),
       el('p', {}, `${S.answerIs}: ${question.options[question.answerIndex]}`),
