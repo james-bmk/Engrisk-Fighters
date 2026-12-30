@@ -4,7 +4,7 @@
       "id": "g-first-conditional",
       "name": "First Conditional",
       "structure": "If + S + V(hiện tại đơn), S + will + V",
-      "explanationVi": "Dùng để nói về điều có thể xảy ra trong tương lai."
+      "explanationVi": "Nói \"nếu... thì sẽ...\"."
     }
   ],
   "questions": [
@@ -19,8 +19,8 @@
         "will staying"
       ],
       "answer": "will stay",
-      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
-      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+      "hintVi": "Phần này nói kết quả sẽ xảy ra: will + động từ giữ nguyên.",
+      "explanationVi": "Nếu có chuyện đó thì điều gì sẽ xảy ra? Nói kết quả thì dùng will + động từ giữ nguyên."
     },
     {
       "id": "g-fc-02",
@@ -33,8 +33,8 @@
         "studying"
       ],
       "answer": "study",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     },
     {
       "id": "g-fc-03",
@@ -47,8 +47,8 @@
         "got up"
       ],
       "answer": "gets up",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     },
     {
       "id": "g-fc-04",
@@ -61,8 +61,8 @@
         "will helping"
       ],
       "answer": "will help",
-      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
-      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+      "hintVi": "Phần này nói kết quả sẽ xảy ra: will + động từ giữ nguyên.",
+      "explanationVi": "Nếu có chuyện đó thì điều gì sẽ xảy ra? Nói kết quả thì dùng will + động từ giữ nguyên."
     },
     {
       "id": "g-fc-05",
@@ -75,8 +75,8 @@
         "will are"
       ],
       "answer": "will be",
-      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
-      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+      "hintVi": "Phần này nói kết quả sẽ xảy ra: will + động từ giữ nguyên.",
+      "explanationVi": "Nếu có chuyện đó thì điều gì sẽ xảy ra? Nói kết quả thì dùng will + động từ giữ nguyên."
     },
     {
       "id": "g-fc-06",
@@ -89,8 +89,8 @@
         "planting"
       ],
       "answer": "plant",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     },
     {
       "id": "g-fc-07",
@@ -103,8 +103,8 @@
         "took"
       ],
       "answer": "takes",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     },
     {
       "id": "g-fc-08",
@@ -117,8 +117,8 @@
         "will has"
       ],
       "answer": "will have",
-      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
-      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+      "hintVi": "Phần này nói kết quả sẽ xảy ra: will + động từ giữ nguyên.",
+      "explanationVi": "Nếu có chuyện đó thì điều gì sẽ xảy ra? Nói kết quả thì dùng will + động từ giữ nguyên."
     },
     {
       "id": "g-fc-09",
@@ -131,8 +131,8 @@
         "be"
       ],
       "answer": "is",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     },
     {
       "id": "g-fc-10",
@@ -145,8 +145,8 @@
         "losing"
       ],
       "answer": "lose",
-      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
-      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+      "hintVi": "Phần này có \"if\" (nếu). Sau \"if\" không dùng will.",
+      "explanationVi": "Sau \"if\" (nếu), viết động từ như khi kể việc hằng ngày, không dùng will."
     }
   ]
 }

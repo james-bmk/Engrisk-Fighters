@@ -21,15 +21,16 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
   const save = () => void repo.save(progress);
 
   /** Shows the lesson. Resolves false if the learner goes back. */
-  function lesson(concept: Concept, canLeave: boolean): Promise<boolean> {
+  function lesson(concept: Concept, canLeave: boolean, only?: number[]): Promise<boolean> {
     return new Promise((resolve) => {
+      const cards = only ? only.map((i) => concept.lesson[i]!) : concept.lesson;
       const card = (i: number) => {
-        if (i >= concept.lesson.length) {
-          if (!progress.lessons.includes(concept.id)) progress.lessons.push(concept.id);
+        if (i >= cards.length) {
+          if (!only && !progress.lessons.includes(concept.id)) progress.lessons.push(concept.id);
           save();
           return resolve(true);
         }
-        screen.show(lessonScreen(concept, i, {
+        screen.show(lessonScreen(concept.name, cards, i, {
           next: () => card(i + 1),
           back: i > 0 ? () => card(i - 1) : canLeave ? () => resolve(false) : undefined,
         }));

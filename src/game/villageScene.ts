@@ -111,7 +111,7 @@ export class VillageScene extends Phaser.Scene {
     for (let i = 0; i < 90; i++) {
       this.rain.push(this.add.rectangle((i * 41) % art.VIEW_W, (i * 67) % art.VIEW_H, 1, 6, 0xa9d8ff, 0.6).setDepth(440).setVisible(false));
     }
-    this.marker = this.add.text(0, 0, '▼', { fontFamily: 'monospace', fontSize: '10px', color: '#ffe08a', stroke: '#1a1030', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(450).setVisible(false);
+    this.marker = this.add.text(0, 0, '▼', { fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: '10px', color: '#ffe08a', stroke: '#1a1030', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(450).setVisible(false);
     this.hooks.ready();
   }
 

@@ -8,4 +8,4 @@
 | Phaser 4.3.0 | npm | MIT |
 | Làng, nhân vật Mia, Robot, Blaze (bản Adventure) | Vẽ bằng code (`src/game/pixelArt.ts`) | Tự tạo |
 | Bài học và bài tập Phase 2A | Soạn cho dự án, **giáo viên cần duyệt** (`content/learning/`) | Tự tạo |
-| Font VT323, Press Start 2P | Fontsource (npm), file trong `src/assets/fonts/` | SIL OFL 1.1, kèm license |
+| Font Be Vietnam Pro (toàn bộ chữ), Press Start 2P (chỉ logo) | Fontsource (npm), file trong `src/assets/fonts/` | SIL OFL 1.1, kèm license |

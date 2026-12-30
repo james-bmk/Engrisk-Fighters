@@ -136,7 +136,7 @@ export class ArenaScene extends Phaser.Scene {
 
   private popup(x: number, text: string, color: string, size: number) {
     const label = this.add
-      .text(x, FLOOR - 200, text, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#1c1530', strokeThickness: 6 })
+      .text(x, FLOOR - 200, text, { fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#1c1530', strokeThickness: 6 })
       .setOrigin(0.5)
       .setData('fx', true);
     this.tweens.add({ targets: label, y: label.y - 50, alpha: 0, duration: 700, onComplete: () => label.destroy() });

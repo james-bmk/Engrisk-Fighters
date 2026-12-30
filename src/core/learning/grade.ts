@@ -72,7 +72,7 @@ export function grade(ex: Exercise, conceptChecks: Check[], raw: string): Grade 
       : { verdict: 'incorrect', feedback: option?.why ?? '' };
   }
   if (hasVietnameseTyping(raw)) {
-    return { verdict: 'retype', feedback: 'Bộ gõ tiếng Việt đang bật nên chữ bị thêm dấu. Em chuyển sang tiếng Anh rồi gõ lại nhé (lần này không tính).' };
+    return { verdict: 'retype', feedback: 'Em đang bật bộ gõ tiếng Việt nên chữ có dấu. Tắt đi rồi gõ lại nhé. Lần này không tính.' };
   }
 
   const accepted = [...new Set(ex.answers.flatMap(expand).flatMap((a) => readings(fullSentence(ex, a))))];
@@ -85,17 +85,17 @@ export function grade(ex: Exercise, conceptChecks: Check[], raw: string): Grade 
 
   const bare = missingApostrophe(raw);
   if (bare) return wrong(`"${bare}" thiếu dấu nháy đơn ('). Ví dụ: I'm, don't, she's.`);
-  if (ex.source && given.some((g) => readings(ex.source!).includes(g))) return wrong('Đây vẫn là câu gốc. Em hãy viết lại theo cấu trúc đề bài yêu cầu.');
+  if (ex.source && given.some((g) => readings(ex.source!).includes(g))) return wrong('Đây vẫn là câu gốc. Em đọc lại đề rồi viết theo cách khác nhé.');
   const typo = given.map((g) => misspelt(g, accepted, ex.slots)).find(Boolean);
   if (typo) return wrong(`Gần đúng rồi! Em kiểm tra chính tả của từ "${typo}".`);
   const broken = brokenCheck(given, ex.checks ?? conceptChecks, ex.slots);
   if (broken) return wrong(fill(broken.say, ex.slots));
   const lost = ex.must?.find((m) => !expand(m).some((p) => given.some((g) => contains(g, p))));
-  if (lost) return wrong(`Câu còn thiếu ý: "${expand(lost)[0]}". Em hãy dùng hết các gợi ý và giữ đúng dạng của từ.`);
-  if (ex.type === 'gap') return wrong('Chưa khớp với câu này. Em đọc lại cả câu và xem gợi ý nhé.');
-  if (given.some((g) => missingPreposition(g, accepted))) return wrong('Câu còn thiếu một giới từ (to, with, in, at, by...). Em đọc lại từng cụm xem thiếu ở đâu.');
+  if (lost) return wrong(`Câu của em còn thiếu: "${expand(lost)[0]}". Thêm vào nhé.`);
+  if (ex.type === 'gap') return wrong('Từ này chưa hợp. Em đọc lại cả câu, hoặc bấm Hint để xem gợi ý nhé.');
+  if (given.some((g) => missingPreposition(g, accepted))) return wrong('Câu còn thiếu một từ nhỏ, như to (đến), with (với), in (trong), at (lúc). Em đọc chậm lại xem thiếu ở đâu nhé.');
   return {
     verdict: 'review',
-    feedback: 'Câu của em dùng đúng cấu trúc cần luyện, nhưng cách viết này chưa có trong danh sách đáp án nên game không dám chắc. Em so với câu tham khảo nhé. Thầy cô có thể xem lại câu này.',
+    feedback: 'Game chưa gặp cách viết này nên không dám nói đúng hay sai. Em so với câu mẫu nhé. Câu của em được giữ lại để thầy cô xem.',
   };
 }

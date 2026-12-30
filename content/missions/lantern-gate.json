@@ -13,7 +13,7 @@
         { "who": "Mia", "say": "Blaze! You are here! The Lantern Festival starts tonight.", "vi": "Blaze! Cậu đây rồi! Lễ hội Đèn lồng bắt đầu tối nay." },
         { "who": "Mia", "say": "But the festival gate is closed, and the robot guard is asleep.", "vi": "Nhưng cổng lễ hội đang đóng, và robot gác cổng thì đang ngủ." },
         { "who": "Mia", "say": "I am going to repair the lanterns. That is my plan. What about you?", "vi": "Tớ sẽ sửa đèn lồng. Kế hoạch của tớ là vậy. Còn cậu?" },
-        { "lesson": "be-going-to" },
+        { "lesson": "be-going-to", "cards": [0, 1, 2] },
         { "exercise": "gt-m1" },
         { "who": "Mia", "say": "Great plan! The robot needs its crystal and its key. Read the notice board first.", "vi": "Kế hoạch hay lắm! Robot cần viên pha lê và chìa khóa của nó. Cậu đọc bảng thông báo trước nhé." }
       ]
@@ -22,8 +22,8 @@
       "goal": "Read the notice board.",
       "at": "board",
       "scenes": [
-        { "who": "Blaze", "say": "Hmm. This notice uses the passive voice. I need to understand it.", "vi": "Hừm. Bảng này dùng câu bị động. Mình cần hiểu nó." },
-        { "lesson": "passive-present" },
+        { "who": "Blaze", "say": "Hmm. This notice uses passive sentences. I need to understand them.", "vi": "Hừm. Bảng này toàn câu kiểu 'được làm gì'. Mình cần hiểu nó." },
+        { "lesson": "passive-present", "cards": [0, 1, 2, 3] },
         { "notice": true }
       ]
     },
@@ -60,7 +60,7 @@
       "at": "robot",
       "scenes": [
         { "effect": "wake" },
-        { "who": "Robot", "say": "BEEP. Hello, visitor. My rule book is broken. I only understand passive sentences.", "vi": "BÍP. Xin chào vị khách. Sách luật của tôi bị hỏng. Tôi chỉ hiểu câu bị động." },
+        { "who": "Robot", "say": "BEEP. Hello, visitor. My rule book is broken. I only understand passive sentences.", "vi": "BÍP. Xin chào vị khách. Sách luật của tôi bị hỏng. Tôi chỉ hiểu câu passive, kiểu 'cổng được mở'." },
         { "exercise": "pv-m1" },
         { "effect": "lanterns" },
         { "who": "Robot", "say": "BEEP! Rule saved. The lanterns are lit!", "vi": "BÍP! Đã lưu luật. Đèn lồng được thắp sáng rồi!" },
@@ -75,6 +75,7 @@
       "at": "mia",
       "scenes": [
         { "who": "Mia", "say": "You did it! But wait... look at those black clouds!", "vi": "Cậu làm được rồi! Nhưng khoan... nhìn đám mây đen kia!" },
+        { "lesson": "be-going-to", "cards": [3] },
         { "exercise": "gt-m2" },
         { "effect": "rain" },
         { "who": "Mia", "say": "You are right! Everybody, cover the lanterns!", "vi": "Cậu nói đúng! Mọi người ơi, che đèn lồng lại!" },

@@ -1,113 +1,289 @@
 {
   "id": "passive-present",
   "name": "Passive: Present Simple",
-  "summary": "Nói về vật hoặc người CHỊU hành động: am / is / are + V3.",
+  "summary": "Nói một vật được làm gì, hoặc bị làm gì.",
   "lesson": [
     {
-      "title": "Who does it? Who gets it?",
-      "text": "Câu chủ động bắt đầu bằng người LÀM. Câu bị động bắt đầu bằng thứ CHỊU hành động.",
+      "title": "Two ways to say it",
+      "text": "Cùng một việc, mình có hai cách nói. Cách thứ hai kể về cái cổng, và có chữ \"được\". Tiếng Anh gọi đó là câu passive (bị động).",
+      "examples": [
+        {
+          "en": "The robot opens the gate.",
+          "vi": "Robot mở cổng. (kể về robot)"
+        },
+        {
+          "en": "The gate is opened by the robot.",
+          "vi": "Cổng được robot mở. (kể về cái cổng)"
+        }
+      ]
+    },
+    {
+      "title": "How to make it",
+      "text": "Bắt đầu bằng thứ em muốn kể, rồi thêm 2 mảnh:\n1. is (một) hoặc are (nhiều)\n2. động từ dạng V3",
       "parts": [
-        { "text": "The gate", "role": "what" },
-        { "text": "is opened", "role": "verb" },
-        { "text": "by the robot", "role": "who" },
-        { "text": "every night", "role": "extra" }
+        {
+          "text": "The gate",
+          "role": "what"
+        },
+        {
+          "text": "is",
+          "role": "extra"
+        },
+        {
+          "text": "opened",
+          "role": "verb"
+        },
+        {
+          "text": "every night",
+          "role": "extra"
+        }
       ],
       "examples": [
-        { "en": "The robot opens the gate every night.", "vi": "Chủ động: Robot mở cổng mỗi đêm." },
-        { "en": "The gate is opened by the robot every night.", "vi": "Bị động: Cổng được robot mở mỗi đêm." }
+        {
+          "en": "The lamps are cleaned every week.",
+          "vi": "Đèn được lau mỗi tuần. (nhiều cái đèn: are)"
+        }
       ]
     },
     {
-      "title": "Two steps",
-      "text": "Bước 1: đưa thứ chịu hành động lên đầu. Bước 2: is (số ít) hoặc are (số nhiều) + V3. V3 thường là V-ed, nhưng có từ bất quy tắc: keep - kept, speak - spoken, make - made, light - lit, hide - hidden.",
+      "title": "What is V3?",
+      "text": "Với đa số động từ, em chỉ cần thêm -ed: open thành opened, clean thành cleaned.\nMột số từ đặc biệt phải học thuộc:",
       "examples": [
-        { "en": "The key is kept in a box.", "vi": "Chìa khóa được giữ trong một cái hộp." },
-        { "en": "The lamps are cleaned every week.", "vi": "Những cái đèn được lau mỗi tuần." }
+        {
+          "en": "keep, kept",
+          "vi": "giữ, được giữ"
+        },
+        {
+          "en": "hide, hidden",
+          "vi": "giấu, được giấu"
+        },
+        {
+          "en": "light, lit",
+          "vi": "thắp sáng, được thắp sáng"
+        },
+        {
+          "en": "make, made",
+          "vi": "làm ra, được làm ra"
+        },
+        {
+          "en": "speak, spoken",
+          "vi": "nói, được nói"
+        }
       ]
     },
     {
-      "title": "Do we need \"by\"?",
-      "text": "Người làm là they, people, someone thì bỏ được. Người làm cụ thể (the robot, my mother) thì giữ lại bằng \"by ...\" để câu không mất ý.",
+      "title": "Who did it?",
+      "text": "Muốn nói ai làm, em thêm by + người đó. Tên người làm rõ ràng thì giữ lại.\nNếu câu gốc chỉ nói they hoặc people (không rõ là ai) thì bỏ được.",
+      "examples": [
+        {
+          "en": "The cakes are made by my mother.",
+          "vi": "Bánh được mẹ tớ làm."
+        }
+      ],
       "mistake": {
         "wrong": "The lamps is clean every week.",
         "right": "The lamps are cleaned every week.",
-        "why": "The lamps là số nhiều nên dùng are, và phải có V3: cleaned."
+        "why": "Nhiều cái đèn thì dùng are. Và clean phải thêm -ed."
       }
+    },
+    {
+      "title": "Say \"not\"",
+      "text": "Muốn nói \"không được\", em thêm not sau is hoặc are.",
+      "examples": [
+        {
+          "en": "This door is not used.",
+          "vi": "Cửa này không được dùng."
+        }
+      ]
     }
   ],
   "checks": [
-    { "avoid": "{was|were}", "say": "Câu gốc ở Present Simple nên câu bị động dùng am / is / are, không dùng was / were." },
-    { "needs": "{am|is|are}", "say": "Câu bị động luôn cần be (am / is / are) đứng trước V3." },
-    { "needs": "$object {is|are}", "say": "Trong câu bị động, thứ CHỊU hành động đứng đầu, ngay trước be. Ở đây đó là: $object." },
-    { "needs": "$sb", "say": "Kiểm tra is hay are (và not nếu câu phủ định): $object là số ít hay số nhiều?" },
-    { "needs": "$sb $v3", "say": "Sau be cần V3 (quá khứ phân từ) của \"$verb\", đứng ngay sau is / are." }
+    {
+      "avoid": "{was|were}",
+      "say": "Câu gốc nói về việc hiện nay, nên em dùng is hoặc are, không dùng was, were."
+    },
+    {
+      "needs": "{am|is|are}",
+      "say": "Câu của em thiếu is hoặc are. Nó đứng ngay trước động từ V3."
+    },
+    {
+      "needs": "$object {is|are}",
+      "say": "Câu này kể về \"$object\", nên em viết nó trước, rồi đến is hoặc are."
+    },
+    {
+      "needs": "$sb",
+      "say": "Xem lại is hay are: một thì dùng is, nhiều thì dùng are. Nếu câu nói \"không\" thì thêm not."
+    },
+    {
+      "needs": "$sb $v3",
+      "say": "Sau is / are, động từ \"$verb\" phải đổi sang dạng V3. Đa số từ thêm -ed, một số từ đặc biệt phải nhớ."
+    }
   ],
   "exercises": [
     {
-      "id": "pv-r1", "version": 1, "type": "choice", "stage": "recognize",
+      "id": "pv-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
       "task": "Which sentence is passive?",
-      "prompt": "Câu nào là câu bị động?",
+      "prompt": "Câu nào kể về vật \"được\" làm gì?",
       "options": [
-        { "text": "The gate is opened at six.", "why": "Đúng: is + opened (V3). Cái cổng chịu hành động." },
-        { "text": "The robot opens the gate at six.", "why": "Chủ động: robot là người làm." },
-        { "text": "The robot is opening the gate.", "why": "is + V-ing là Present Continuous, vẫn là chủ động." },
-        { "text": "The robot is very strong.", "why": "strong là tính từ, không có hành động nào ở đây." }
+        {
+          "text": "The gate is opened at six.",
+          "why": "Đúng rồi! Cổng được mở lúc 6 giờ: is + opened."
+        },
+        {
+          "text": "The robot opens the gate at six.",
+          "why": "Câu này kể robot làm gì. Robot tự làm."
+        },
+        {
+          "text": "The robot is opening the gate.",
+          "why": "Câu này kể robot đang mở cổng. Robot vẫn là người làm."
+        },
+        {
+          "text": "The robot is very strong.",
+          "why": "Câu này chỉ tả robot rất khỏe."
+        }
       ],
-      "answers": ["The gate is opened at six."],
-      "hints": ["Chủ điểm: câu bị động.", "be + V3.", "Câu nào có chủ ngữ KHÔNG tự làm hành động?"],
-      "explain": "Bị động = be + V3, và chủ ngữ là thứ chịu hành động."
+      "answers": [
+        "The gate is opened at six."
+      ],
+      "hints": [
+        "Thử dịch từng câu. Câu nào có chữ \"được\"?",
+        "Tìm câu có is / are + V3.",
+        "Tìm từ \"opened\" đứng sau \"is\"."
+      ],
+      "explain": "Câu passive có is / are + V3, và kể về vật được làm gì."
     },
     {
-      "id": "pv-r2", "version": 1, "type": "choice", "stage": "recognize",
+      "id": "pv-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
       "task": "Choose the correct form.",
       "prompt": "The classrooms _____ every day.",
       "options": [
-        { "text": "are cleaned", "why": "Đúng: classrooms số nhiều + are + V3." },
-        { "text": "is cleaned", "why": "The classrooms là số nhiều nên dùng are." },
-        { "text": "are cleaning", "why": "Phòng học không tự đi dọn dẹp. Cần V3, không dùng V-ing." },
-        { "text": "cleans", "why": "Phòng học chịu hành động, nên cần be + V3." }
+        {
+          "text": "are cleaned",
+          "why": "Đúng rồi! Nhiều phòng học: are + cleaned."
+        },
+        {
+          "text": "is cleaned",
+          "why": "classrooms là nhiều phòng, nên dùng are."
+        },
+        {
+          "text": "are cleaning",
+          "why": "Phòng học không tự đi lau dọn. Nó được lau dọn, nên cần cleaned."
+        },
+        {
+          "text": "cleans",
+          "why": "Phòng học không tự lau dọn. Cần are + cleaned."
+        }
       ],
-      "answers": ["are cleaned"],
-      "hints": ["Chủ điểm: câu bị động Present Simple.", "is / are + V3.", "\"Classrooms\" là số ít hay số nhiều?"],
-      "explain": "The classrooms (số nhiều) are cleaned."
+      "answers": [
+        "are cleaned"
+      ],
+      "hints": [
+        "Phòng học tự dọn, hay được dọn?",
+        "is / are + V3.",
+        "\"classrooms\" là một phòng hay nhiều phòng?"
+      ],
+      "explain": "Các phòng học được dọn mỗi ngày: The classrooms are cleaned."
     },
     {
-      "id": "pv-r3", "version": 1, "type": "choice", "stage": "recognize",
+      "id": "pv-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
       "task": "Who does the action?",
-      "prompt": "\"The village is protected by an old robot.\"",
+      "prompt": "The village is protected by an old robot.",
       "options": [
-        { "text": "the robot", "why": "Đúng: sau by là người (vật) làm hành động." },
-        { "text": "the village", "why": "Ngôi làng được bảo vệ, nó chịu hành động." },
-        { "text": "nobody", "why": "Có người làm: xem cụm từ sau \"by\"." },
-        { "text": "the visitors", "why": "Câu không nhắc tới khách." }
+        {
+          "text": "the robot",
+          "why": "Đúng rồi! Sau \"by\" là người làm."
+        },
+        {
+          "text": "the village",
+          "why": "Ngôi làng được bảo vệ, nó không tự làm."
+        },
+        {
+          "text": "nobody",
+          "why": "Có người làm đấy. Em xem từ sau \"by\"."
+        },
+        {
+          "text": "the visitors",
+          "why": "Câu này không nhắc tới khách."
+        }
       ],
-      "answers": ["the robot"],
-      "hints": ["Chủ điểm: đọc hiểu câu bị động.", "Chủ ngữ + be + V3 + by + người làm.", "Tìm từ đứng sau \"by\"."],
-      "explain": "Người làm hành động đứng sau by: by an old robot."
+      "answers": [
+        "the robot"
+      ],
+      "hints": [
+        "Dịch thử: \"Ngôi làng được bảo vệ bởi...\"",
+        "by + người làm.",
+        "Tìm từ đứng sau \"by\"."
+      ],
+      "explain": "Người làm đứng sau \"by\": by an old robot (bởi một con robot già)."
     },
     {
-      "id": "pv-c1", "version": 1, "type": "gap", "stage": "construct",
+      "id": "pv-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
       "task": "Use the passive (Present Simple).",
       "prompt": "English _____ (speak) in many countries.",
-      "answers": ["is spoken"],
-      "slots": { "object": "English", "sb": "English is", "v3": "spoken", "verb": "speak" },
-      "hints": ["Chủ điểm: câu bị động Present Simple.", "is / are + V3.", "speak - spoke - ... ? Và English là số ít."],
-      "explain": "English là số ít nên is; V3 của speak là spoken."
+      "answers": [
+        "is spoken"
+      ],
+      "slots": {
+        "object": "English",
+        "sb": "English is",
+        "v3": "spoken",
+        "verb": "speak"
+      },
+      "hints": [
+        "Tiếng Anh \"được nói\" ở nhiều nước.",
+        "is / are + V3.",
+        "speak là từ đặc biệt: speak, spoke, ...? English là một thứ tiếng."
+      ],
+      "explain": "Tiếng Anh được nói ở nhiều nước. Một thứ tiếng: is. V3 của speak là spoken."
     },
     {
-      "id": "pv-c2", "version": 1, "type": "gap", "stage": "construct",
+      "id": "pv-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
       "task": "Use the passive (Present Simple).",
       "prompt": "These robots _____ (make) in Viet Nam.",
-      "answers": ["are made"],
-      "slots": { "object": "these robots", "sb": "these robots are", "v3": "made", "verb": "make" },
-      "hints": ["Chủ điểm: câu bị động Present Simple.", "is / are + V3.", "make - made - ... ? Và these robots là số nhiều."],
-      "explain": "These robots là số nhiều nên are; V3 của make là made."
+      "answers": [
+        "are made"
+      ],
+      "slots": {
+        "object": "these robots",
+        "sb": "these robots are",
+        "v3": "made",
+        "verb": "make"
+      },
+      "hints": [
+        "Những con robot này \"được làm\" ở Việt Nam.",
+        "is / are + V3.",
+        "make là từ đặc biệt: make, made, ...? These robots là nhiều con."
+      ],
+      "explain": "Nhiều con robot: are. V3 của make là made."
     },
     {
-      "id": "pv-c3", "version": 1, "type": "build", "stage": "construct",
+      "id": "pv-c3",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
       "task": "Write a PASSIVE sentence (Present Simple).",
-      "prompt": "Viết thông báo cho cổng trường.",
-      "cues": ["school gate", "open", "six o'clock", "every morning"],
+      "prompt": "Viết thông báo: cổng trường được mở lúc nào?",
+      "cues": [
+        "school gate",
+        "open",
+        "six o'clock",
+        "every morning"
+      ],
       "answers": [
         "The school gate is opened at {six o'clock|six} every morning",
         "The school gate is opened every morning at {six o'clock|six}",
@@ -115,69 +291,174 @@
         "At {six o'clock|six} every morning the school gate is opened",
         "Our school gate is opened at {six o'clock|six} every morning"
       ],
-      "must": ["six", "every morning"],
-      "slots": { "object": "school gate", "sb": "school gate is", "v3": "opened", "verb": "open" },
-      "hints": ["Chủ điểm: câu bị động Present Simple.", "Thứ chịu hành động + is / are + V3 + lúc mấy giờ + khi nào.", "Cần thêm: the ở đầu, is + V3 của open, và giới từ chỉ giờ."],
-      "explain": "The school gate IS OPENED AT six o'clock every morning."
+      "must": [
+        "six",
+        "every morning"
+      ],
+      "slots": {
+        "object": "school gate",
+        "sb": "school gate is",
+        "v3": "opened",
+        "verb": "open"
+      },
+      "hints": [
+        "Cổng \"được mở\" lúc 6 giờ mỗi sáng.",
+        "Cái gì + is / are + V3 + lúc mấy giờ + khi nào.",
+        "Em cần thêm: \"the\" ở đầu câu, \"is opened\", và \"at\" trước giờ."
+      ],
+      "explain": "Cổng trường được mở (is opened) lúc 6 giờ (at six o'clock) mỗi sáng."
     },
     {
-      "id": "pv-a1", "version": 1, "type": "transform", "stage": "apply",
+      "id": "pv-a1",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
       "task": "Rewrite in the passive voice. Keep the meaning.",
-      "prompt": "Bắt đầu bằng thứ chịu hành động.",
+      "prompt": "Câu mới kể về phòng học, không kể về người dọn.",
       "source": "They clean the classroom every day.",
-      "answers": ["The classroom is cleaned {|by them }every day", "The classroom is cleaned every day by them", "Every day the classroom is cleaned {|by them}"],
-      "must": ["the classroom", "every day"],
-      "slots": { "object": "classroom", "sb": "classroom is", "v3": "cleaned", "verb": "clean" },
-      "hints": ["Chủ điểm: đổi chủ động sang bị động.", "Thứ chịu hành động + is / are + V3 + khi nào.", "Cái gì được dọn? The classroom là số ít."],
-      "explain": "The classroom is cleaned every day. \"by them\" không cần thiết vì không nói rõ ai."
+      "answers": [
+        "The classroom is cleaned {|by them }every day",
+        "The classroom is cleaned every day by them",
+        "Every day the classroom is cleaned {|by them}"
+      ],
+      "must": [
+        "the classroom",
+        "every day"
+      ],
+      "slots": {
+        "object": "classroom",
+        "sb": "classroom is",
+        "v3": "cleaned",
+        "verb": "clean"
+      },
+      "hints": [
+        "Dịch thử: \"Phòng học được dọn...\"",
+        "Cái gì + is / are + V3 + khi nào.",
+        "Bắt đầu bằng \"The classroom\". Một phòng thì dùng is."
+      ],
+      "explain": "Phòng học được dọn mỗi ngày. Không cần \"by them\" vì không rõ họ là ai."
     },
     {
-      "id": "pv-a2", "version": 1, "type": "transform", "stage": "apply",
+      "id": "pv-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
       "task": "Rewrite in the passive voice. Keep the meaning.",
-      "prompt": "Bắt đầu bằng thứ chịu hành động.",
+      "prompt": "Câu mới kể về những cái cây. Nhớ nói ai tưới.",
       "source": "The students water the trees every morning.",
       "answers": [
         "The trees are watered by the students every morning",
         "The trees are watered every morning by the students",
         "Every morning the trees are watered by the students"
       ],
-      "must": ["the trees", "by the students", "every morning"],
-      "slots": { "object": "trees", "sb": "trees are", "v3": "watered", "verb": "water" },
-      "hints": ["Chủ điểm: đổi chủ động sang bị động.", "Thứ chịu hành động + is / are + V3 + by + người làm + khi nào.", "The trees là số nhiều. Đừng bỏ mất người làm: by ..."],
-      "explain": "The trees are watered BY THE STUDENTS every morning. Người làm cụ thể nên giữ lại."
+      "must": [
+        "the trees",
+        "by the students",
+        "every morning"
+      ],
+      "slots": {
+        "object": "trees",
+        "sb": "trees are",
+        "v3": "watered",
+        "verb": "water"
+      },
+      "hints": [
+        "Dịch thử: \"Cây được học sinh tưới...\"",
+        "Cái gì + is / are + V3 + by + ai + khi nào.",
+        "Bắt đầu bằng \"The trees\". Nhiều cây thì dùng are."
+      ],
+      "explain": "Nhiều cây: are watered. Câu gốc nói rõ học sinh tưới, nên giữ lại: by the students."
     },
     {
-      "id": "pv-a3", "version": 1, "type": "transform", "stage": "apply",
+      "id": "pv-a3",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
       "task": "Rewrite in the passive voice. Keep the meaning.",
-      "prompt": "Câu gốc là câu phủ định.",
+      "prompt": "Câu mới kể về cây cầu. Câu gốc nói \"không\", nên câu mới cũng vậy.",
       "source": "People don't use this old bridge.",
-      "answers": ["This old bridge is not used {|by people|by anyone}"],
-      "must": ["this old bridge"],
-      "slots": { "object": "old bridge", "sb": "old bridge is not", "v3": "used", "verb": "use" },
-      "hints": ["Chủ điểm: bị động phủ định.", "Thứ chịu hành động + is / are + not + V3.", "This old bridge là số ít. \"not\" đứng ngay sau is."],
-      "explain": "This old bridge is not (isn't) used. Vẫn giữ nghĩa phủ định của câu gốc."
+      "answers": [
+        "This old bridge is not used {|by people|by anyone}"
+      ],
+      "must": [
+        "this old bridge"
+      ],
+      "slots": {
+        "object": "old bridge",
+        "sb": "old bridge is not",
+        "v3": "used",
+        "verb": "use"
+      },
+      "hints": [
+        "Dịch thử: \"Cây cầu cũ này không được dùng.\"",
+        "Cái gì + is / are + not + V3.",
+        "Bắt đầu bằng \"This old bridge\". Đặt not ngay sau is."
+      ],
+      "explain": "Cây cầu cũ này không được dùng: is not used (viết tắt: isn't used)."
     },
     {
-      "id": "pv-m1", "version": 1, "type": "transform", "stage": "apply", "mission": true,
+      "id": "pv-m1",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "mission": true,
       "task": "The robot only understands PASSIVE sentences.",
-      "prompt": "Đổi lệnh này sang câu bị động để thắp đèn lồng.",
+      "prompt": "Robot chỉ hiểu câu passive. Viết lại câu này để thắp đèn. Bắt đầu bằng những chiếc đèn lồng.",
       "source": "Mia lights the lanterns every night.",
-      "answers": ["The lanterns are lit by Mia every night", "The lanterns are lit every night by Mia", "Every night the lanterns are lit by Mia"],
-      "must": ["the lanterns", "by Mia", "every night"],
-      "slots": { "object": "lanterns", "sb": "lanterns are", "v3": "lit", "verb": "light" },
-      "hints": ["Chủ điểm: đổi chủ động sang bị động.", "Thứ chịu hành động + is / are + V3 + by + người làm + khi nào.", "The lanterns là số nhiều. light - lit - lit."],
-      "explain": "The lanterns are lit by Mia every night. Robot đã hiểu!"
+      "answers": [
+        "The lanterns are lit by Mia every night",
+        "The lanterns are lit every night by Mia",
+        "Every night the lanterns are lit by Mia"
+      ],
+      "must": [
+        "the lanterns",
+        "by Mia",
+        "every night"
+      ],
+      "slots": {
+        "object": "lanterns",
+        "sb": "lanterns are",
+        "v3": "lit",
+        "verb": "light"
+      },
+      "hints": [
+        "Dịch thử: \"Đèn lồng được Mia thắp sáng mỗi tối.\"",
+        "Cái gì + is / are + V3 + by + ai + khi nào.",
+        "Nhiều đèn thì dùng are. light là từ đặc biệt: light, lit, lit."
+      ],
+      "explain": "Đèn lồng được Mia thắp sáng mỗi tối. Robot hiểu rồi!"
     },
     {
-      "id": "pv-m2", "version": 1, "type": "transform", "stage": "apply", "mission": true,
+      "id": "pv-m2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "mission": true,
       "task": "One more rule for the robot. Use the passive voice.",
-      "prompt": "Đổi lệnh này sang câu bị động để mở cổng.",
+      "prompt": "Viết lại câu này để mở cổng. Bắt đầu bằng cái cổng.",
       "source": "The robot opens the gate for the festival.",
-      "answers": ["The gate is opened by the robot for the festival", "The gate is opened for the festival by the robot", "For the festival the gate is opened by the robot"],
-      "must": ["the gate", "by the robot", "for the festival"],
-      "slots": { "object": "gate", "sb": "gate is", "v3": "opened", "verb": "open" },
-      "hints": ["Chủ điểm: đổi chủ động sang bị động.", "Thứ chịu hành động + is / are + V3 + by + người làm + ...", "The gate là số ít. Giữ đủ: by the robot, for the festival."],
-      "explain": "The gate is opened by the robot for the festival. Cổng đang mở!"
+      "answers": [
+        "The gate is opened by the robot for the festival",
+        "The gate is opened for the festival by the robot",
+        "For the festival the gate is opened by the robot"
+      ],
+      "must": [
+        "the gate",
+        "by the robot",
+        "for the festival"
+      ],
+      "slots": {
+        "object": "gate",
+        "sb": "gate is",
+        "v3": "opened",
+        "verb": "open"
+      },
+      "hints": [
+        "Dịch thử: \"Cổng được robot mở cho lễ hội.\"",
+        "Cái gì + is / are + V3 + by + ai + ...",
+        "Một cái cổng thì dùng is. Giữ đủ: \"by the robot\" và \"for the festival\"."
+      ],
+      "explain": "Cổng được robot mở cho lễ hội. Cổng đang mở kìa!"
     }
   ]
 }

@@ -1,7 +1,8 @@
 /** A mission is data: ordered goals, each finished at one place in the world. */
 export type Scene =
   | { who: string; say: string; vi?: string }
-  | { lesson: string }
+  /** `cards` shows only the parts needed right now. The full lesson stays in the Dojo. */
+  | { lesson: string; cards?: number[] }
   | { exercise: string }
   | { effect: string }
   | { notice: true };

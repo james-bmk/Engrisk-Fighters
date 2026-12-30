@@ -40,6 +40,9 @@ Learn → Recognize → Build → Use → Remember. Mỗi bước giữa cần *
 ## A7. Hint và feedback
 Hint 1 nhắc chủ điểm, 2 cấu trúc, 3 thành phần thiếu, lần bấm thứ 4 hiện đáp án. Bài sai nói rõ sai gì. Câu không chắc chắn hiện *Needs review*, kèm câu tham khảo và được giữ lại cho giáo viên.
 
+### Cách viết lời giải thích (theo góp ý 2026-12-30)
+Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một ý, bắt đầu từ cách nói tiếng Việt ("định", "sắp", "được"), có ví dụ ngay. Không dùng thuật ngữ như "ngôi thứ ba số ít", "nguyên mẫu", "trợ động từ"; nếu phải dùng (V3, passive) thì giải thích trước. Bài học chỉ dạy điều mà bài tập sẽ hỏi. Toàn bộ chữ dùng một font, Be Vietnam Pro; font pixel chỉ dành cho logo.
+
 ## A8. Hướng mở rộng
 Navigation Missions (giới từ), Word Forge (từ loại), Messenger Missions (Reported Speech), Elite và Boss dùng bài viết câu. Chưa làm trong Phase 2A.
 

@@ -55,7 +55,7 @@ test('Adventure: the whole mission, from the first talk to the reward', async ({
   await talk(page, 3);
   await lesson(page);
   await type(page, 'I will open the festival gate tonight');
-  await expect(page.getByTestId('feedback')).toContainText('be going to');
+  await expect(page.getByTestId('feedback')).toContainText('luyện "going to"');
   await type(page, "I'm going to open the festival gate tonight.");
   await expect(page.getByTestId('verdict')).toContainText('You fixed it');
   await page.keyboard.press('Enter');
@@ -89,6 +89,7 @@ test('Adventure: the whole mission, from the first talk to the reward', async ({
 
   await walkTo(page, 'mia', [[166, 70], [166, 119], [95, 119]]);
   await talk(page, 1);
+  await lesson(page);
   await type(page, "It's going to rain soon!");
   await page.getByTestId('continue').click();
   await talk(page, 2);

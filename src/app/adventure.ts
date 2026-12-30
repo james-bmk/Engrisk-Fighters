@@ -38,7 +38,7 @@ export function createAdventure(content: LearningContent, study: Study, village:
     if ('effect' in scene) return village.effect(scene.effect);
     if ('notice' in scene) return new Promise<void>((resolve) => screen.show(noticeScreen(mission.notice, resolve)));
     if ('lesson' in scene) {
-      await study.lesson(content.concepts.find((c) => c.id === scene.lesson)!, false);
+      await study.lesson(content.concepts.find((c) => c.id === scene.lesson)!, false, scene.cards);
       return;
     }
     const { concept, exercise } = findExercise(content, scene.exercise)!;

@@ -52,7 +52,7 @@ export function topicScreen(concept: Concept, branches: SkillBranch[], progress:
   const due = dueForRetain(concept, progress, now).length;
   const step = (name: string, state: string, done: boolean, action: HTMLElement | string, about: string) =>
     el('li', { className: done ? 'done' : '' }, el('i', {}, done ? '★' : ''), el('b', {}, name), el('span', { lang: 'vi' }, about), el('em', {}, state), action);
-  const about: Record<Stage, string> = { recognize: 'Nhận ra đáp án đúng', construct: 'Tự gõ từ và tự viết câu', apply: 'Dùng trong tình huống mới, viết lại câu' };
+  const about: Record<Stage, string> = { recognize: 'Chọn đáp án đúng', construct: 'Tự gõ từ, tự viết câu', apply: 'Dùng trong tình huống mới' };
   return el('div', { className: 'screen page', testid: 'topic' },
     el('header', {}, button(S.back, on.back, 'back', 'chip'), el('h1', {}, concept.name), el('span', { testid: 'topic-level' }, MASTERY_NAMES[m.level]!)),
     vi(concept.summary, 'vi big'),
@@ -60,8 +60,8 @@ export function topicScreen(concept: Concept, branches: SkillBranch[], progress:
     el('ol', { className: 'path' },
       step(S.stages.learn, m.learned ? '✓' : '', m.learned, button(S.readLesson, on.learn, 'learn', m.learned ? 'chip' : 'primary small'), 'Đọc giải thích và ví dụ'),
       ...STAGES.map((s) => step(S.stages[s], `${Math.min(m.stages[s], NEEDED)}/${NEEDED}`, m.stages[s] >= NEEDED, button(S.train, () => on.train(s), `train-${s}`, 'chip'), about[s])),
-      step(S.stages.retain, due ? `${due}` : '', m.retained, due ? button(S.train, () => on.train('retain'), 'train-retain', 'chip') : '', 'Làm lại sau 3 ngày mà vẫn nhớ')),
-    vi('Mỗi bước cần 2 bài khác nhau tự làm đúng ngay lần đầu, không xem gợi ý.', 'vi muted'),
+      step(S.stages.retain, due ? `${due}` : '', m.retained, due ? button(S.train, () => on.train('retain'), 'train-retain', 'chip') : '', 'Sau 3 ngày làm lại, vẫn nhớ')),
+    vi('Để qua một bước, em cần tự làm đúng 2 bài ngay lần đầu, không xem gợi ý.', 'vi muted'),
   );
 }
 
@@ -75,11 +75,11 @@ function lessonBody(card: LessonCard) {
   ];
 }
 
-export function lessonScreen(concept: Concept, index: number, on: { next(): void; back?: (() => void) | undefined }) {
+export function lessonScreen(name: string, cards: LessonCard[], index: number, on: { next(): void; back?: (() => void) | undefined }) {
   return el('div', { className: 'screen dim', testid: 'lesson' },
     el('div', { className: 'window lesson' },
-      el('div', { className: 'title' }, el('span', {}, `${S.stages.learn}: ${concept.name}`), el('span', {}, `${index + 1} / ${concept.lesson.length}`)),
-      ...lessonBody(concept.lesson[index]!),
+      el('div', { className: 'title' }, el('span', {}, `${S.stages.learn}: ${name}`), el('span', {}, `${index + 1} / ${cards.length}`)),
+      ...lessonBody(cards[index]!),
       el('div', { className: 'row end' }, ...(on.back ? [button(S.back, on.back, 'lesson-back', 'chip')] : []), button(S.continueKey, on.next, 'lesson-next', 'primary small'))),
   );
 }
