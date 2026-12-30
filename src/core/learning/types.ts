@@ -55,6 +55,8 @@ export interface Concept {
   summary: string;
   lesson: LessonCard[];
   checks: Check[];
+  /** Size of a word list. Mastery then needs most of the words, not two exercises. */
+  words?: number;
   exercises: Exercise[];
 }
 

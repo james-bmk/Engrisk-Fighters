@@ -71,7 +71,7 @@
   ],
   "checks": [
     {
-      "avoid": "going to",
+      "avoid": "{I am|I am not|robots are|team is} going to",
       "say": "Bài này luyện will, không dùng \"going to\". Đây là điều em vừa nghĩ ra, hứa, hoặc đoán."
     },
     {
@@ -285,7 +285,7 @@
       ],
       "must": [
         "lunch",
-        "with you"
+        "you"
       ],
       "slots": {
         "core": "I will share"
@@ -483,7 +483,7 @@
       ],
       "must": [
         "window",
-        "for you"
+        "you"
       ],
       "slots": {
         "core": "I will close"

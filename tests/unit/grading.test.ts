@@ -155,6 +155,102 @@ describe('new topics', () => {
   ])('%s accepts "%s"', (id, answer) => expect(check(id, answer).verdict).toBe('correct'));
 });
 
+describe('EF-004: a correct sentence is never called wrong', () => {
+  it.each([
+    ['gt-c2', 'My friends from school and I are going to play golf next weekend.'],
+    ['gt-c2', 'Next weekend, my school friends and I are going to play golf.'],
+    ['gt-c2', 'My friends from my school and I are going to play golf next weekend.'],
+    ['gt-a2', 'This weekend, my brother and I are going to play badminton.'],
+    ['sb-c2', 'My sister does her homework each evening.'],
+  ])('%s accepts "%s"', (id, answer) => expect(check(id, answer).verdict).toBe('correct'));
+
+  it.each([
+    ['gt-c2', 'Two school friends and I are going to play golf next weekend.'],
+    ['gt-c2', 'We are going to play golf with our school friends next weekend.'],
+    ['gt-c2', 'I am really going to play golf with my school friends next weekend.'],
+    ['gt-c7', 'My older sister is going to learn guitar this summer.'],
+    ['gt-c7', 'My sister and I are going to learn guitar this summer.'],
+    ['gt-c7', 'My sister is going to start to learn guitar this summer.'],
+    ['gt-a1', 'The boy is going to fall.'],
+    ['gt-a1', 'He is going to slip and fall.'],
+    ['gt-a2', 'I plan to play badminton with my brother this weekend.'],
+    ['sb-c2', 'My younger sister does her homework every evening.'],
+    ['sb-c3', 'She often walks to school with her brother every day.'],
+    ['sb-a1', 'My father always drinks coffee in the kitchen every morning.'],
+    ['sb-a2', 'We never watch TV in the morning.'],
+    ['sb-a3', 'My mother rides her bike to the market every morning.'],
+    ['ps-c4', 'Lan always reads a book before bed.'],
+    ['ps-c5', 'Does your little sister like cats?'],
+    ['pc-a1', 'The boys are swimming in the river.'],
+    ['pc-a1', 'There are two boys swimming in the river.'],
+    ['pc-a2', 'She is making a cake at the moment.'],
+    ['gt-a5', 'The little girl is going to start crying.'],
+    ['pv-a3', 'This old bridge is never used.'],
+    ['pt-a1', 'He was going to the library yesterday.'],
+    ['pt-a1', 'He did go to the library yesterday.'],
+    ['pt-c5', 'Lan and her mother made a cake last night.'],
+    ['pt-c5', 'A cake was made by Lan for her mother last night.'],
+    ['pt-m4', 'The cat never broke the drum.'],
+    ['pv-a1', 'The classroom in our school is cleaned every day.'],
+    ['pv-a1', 'The classroom gets cleaned every day.'],
+    ['pv-a1', 'The classroom is always cleaned every day.'],
+    ['pv-a1', 'Our classroom is cleaned every day.'],
+    ['pv-m1', 'The lanterns in the village are lit by Mia every night.'],
+    ['cm-c5', 'Cats are not as big as tigers.'],
+    ['cm-c5', 'Tigers are bigger than cats.'],
+    ['cm-a1', 'Volt is not as fast as Blaze.'],
+    ['cm-a3', 'I find English the most interesting subject.'],
+    ['cm-a3', 'English is more interesting than other subjects.'],
+    ['pr-c5', 'We have English every Tuesday.'],
+    ['pr-a1', 'My grandmother gets up at about five in the morning.'],
+    ['wl-a3', 'I will close the window because you are cold.'],
+    ['wl-a3', 'I will close the window because you are going to catch a cold.'],
+    ['wl-c3', 'I think robots will be able to clean our houses in the future.'],
+    ['wl-c3', 'I think most robots will clean our houses in the future.'],
+  ])('%s sends "%s" to review', (id, answer) => {
+    const g = check(id, answer);
+    expect(g.verdict, g.feedback).toBe('review');
+  });
+
+  it.each([
+    ['gt-c7', 'My sister are going to learn guitar this summer.', 'He, she, it đi với is'],
+    ['gt-c7', 'My older sister is going to learns guitar this summer.', 'giữ nguyên động từ'],
+    ['gt-c2', 'My school friends and I is going to play golf next weekend.', 'đi với are'],
+    ['gt-c2', 'I am going to play golf to my school friends next weekend.', 'with'],
+    ['sb-c5', 'They plays football in the park after school.', 'Xem lại'],
+    ['sb-a2', 'We not watch TV in the morning.', "don't"],
+    ['sb-a3', 'My mother go to the market by bike every morning.', 'thêm -s'],
+    ['pc-a1', 'Two boys is swimming in the river.', 'He, she, it đi với is'],
+    ['pc-a2', 'She is make a cake now.', '-ing'],
+    ['pc-c4', 'What you are doing now?', 'lên tr'],
+    ['ps-c5', 'Do your sister like cats?', 'Does'],
+    ['ps-a1', "My friends doesn't like horror films.", "don't"],
+    ['pt-a1', 'He goes to the library yesterday.', 'quá khứ'],
+    ['pt-a2', "They didn't saw the robot.", 'giữ nguyên'],
+    ['pt-m3', 'Why you took the drum?', 'Did đứng trước'],
+    ['pv-a2', 'The trees is watered by the students every morning.', 'is hay are'],
+    ['pv-a5', 'This letter is wrote by a robot every month.', 'V3'],
+    ['cm-c5', 'Cats are more small than tigers.', 'so sánh'],
+    ['cm-a3', 'English is most interesting subject.', 'cần the'],
+    ['pr-c5', 'We have English in Tuesday.', 'on + ngày'],
+    ['wl-c3', 'I think robots will cleaning our houses in the future.', 'giữ nguyên'],
+  ])('%s still rejects "%s"', (id, answer, says) => {
+    const g = check(id, answer);
+    expect(g.verdict).toBe('incorrect');
+    expect(g.feedback).toContain(says);
+  });
+});
+
+describe('EF-005: brackets in the learner answer', () => {
+  it('strips the cue from the question only', () => {
+    const { exercise } = findExercise(content, 'gt-c1')!;
+    expect(fullSentence(exercise, 'is going to visit (maybe)')).toBe('My sister is going to visit (maybe) our uncle this Sunday. She has her ticket.');
+    expect(fullSentence(exercise, '$& (x)')).toContain('$& (x)');
+  });
+  it.each([['gt-c1', 'is going to visit (will visit)'], ['ps-c1', 'watches (watch)'], ['pr-c1', 'in (on)']])('%s does not accept "%s"', (id, answer) =>
+    expect(check(id, answer).verdict).toBe('incorrect'));
+});
+
 describe('uncertain answers', () => {
   it.each([
     ['gt-c2', 'I am going to play golf with my best school friends next weekend.'],

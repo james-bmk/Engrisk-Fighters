@@ -364,7 +364,29 @@
         "Ai + động từ quá khứ + cái gì + cho ai + khi nào.",
         "make đổi thành made. \"Cho mẹ\" là \"for her mother\"."
       ],
-      "explain": "make thành made: Lan made a cake for her mother last night."
+      "explain": "make thành made: Lan made a cake for her mother last night.",
+      "checks": [
+        {
+          "avoid": "did not $past",
+          "say": "Sau didn't, giữ nguyên động từ: $verb."
+        },
+        {
+          "avoid": "did {you|he|she|it|they|we|the cat|Lan} $past",
+          "say": "Câu hỏi đã có Did rồi, nên giữ nguyên động từ: $verb."
+        },
+        {
+          "avoid": "Lan {am|is|are|was|were} {$verb|$past}",
+          "say": "Bỏ am, is, are, was, were đi. Câu này chỉ cần động từ ở dạng quá khứ."
+        },
+        {
+          "needs": "{$past|did}",
+          "say": "Chuyện này đã qua rồi, nên \"$verb\" phải đổi sang dạng quá khứ. Từ này thêm -ed hay là từ đặc biệt?"
+        },
+        {
+          "needs": "$core",
+          "say": "Xem lại thứ tự: ai + động từ quá khứ. Nói \"không\": didn't + động từ giữ nguyên. Câu hỏi: Did đứng trước \"ai\"."
+        }
+      ]
     },
     {
       "id": "pt-a1",

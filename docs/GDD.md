@@ -35,16 +35,16 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 Trống vàng biến mất sau lễ hội. Em dùng Past Simple để kể điều đã thấy, sửa bộ nhớ của robot, đọc bản báo cáo để lần theo con mèo, hỏi mèo vì sao lấy trống, rồi báo lại cho Mia.
 
 ### Daily Warm-up
-Lần đầu mở game trong ngày (khi đã học từ hôm trước), Mia mời em ôn: một câu nói to từ trí nhớ, rồi tối đa 5 bài. Có nút Later, không ép. Bài chọn theo thứ tự: đến hạn và yếu nhất trước, trộn nhiều chủ điểm. Lịch: 1, 3, 7, 14, 30 ngày; cần trợ giúp thì lùi hai bậc và quay lại ngày mai. Không có streak hay hình phạt khi bỏ một ngày. Thưởng 10 Fighter XP.
+Lần đầu mở game trong ngày (khi đã học từ hôm trước), Mia mời em ôn: một câu nói to từ trí nhớ, rồi tối đa 5 bài. Có nút Later, không ép. Bài đến hạn luôn được chọn trước bài mới, yếu nhất trước; trộn chủ điểm chỉ trong từng nhóm đó. Lịch: 1, 3, 7, 14, 30 ngày; cần trợ giúp thì lùi hai bậc và quay lại ngày mai. Không có streak hay hình phạt khi bỏ một ngày. Thưởng 10 Fighter XP.
 
 ## A5. English Mastery tách khỏi Fighter Level
-Learn → Recognize → Build → Use → Remember. Mỗi bước giữa cần **2 bài khác nhau tự làm đúng ngay lần đầu, không gợi ý**. Remember: tự gõ đúng lại một bài sau ít nhất 3 ngày không gặp nó. Đúng sau gợi ý, đúng sau khi sửa và đã xem đáp án đều được ghi riêng, không tính là thành thạo. Trả lời sai không làm mất gì. Fighter XP chỉ đến từ nhiệm vụ và trận đấu.
+Learn → Recognize → Build → Use → Remember. Mỗi bước giữa cần **2 bài khác nhau tự làm đúng ngay lần đầu, không gợi ý**. Remember: đã đạt bước Use, và tự gõ đúng lại một bài sau ít nhất 3 ngày không gặp nó. Đúng sau gợi ý, đúng sau khi sửa và đã xem đáp án đều được ghi riêng, không tính là thành thạo. Mức hiện tại dựa trên kết quả mới nhất của từng bài: lỗi gần đây (trong 5 bài mới nhất của bước đó) làm mức tạm giảm, làm lại đúng thì mức trở lại. Với danh sách từ vựng, mỗi bước cần 80% số từ (16/20) và Remember cần nhớ lại một nửa số từ. Trả lời sai không làm mất XP. Fighter XP chỉ đến từ nhiệm vụ và trận đấu.
 
 ## A6. Skill Tree
 8 nhánh. Chủ điểm chưa có bài hiện Coming Soon. Thứ tự chỉ là gợi ý, không khóa. Giáo viên mở chủ điểm bằng cách thêm một file nội dung.
 
 ## A7. Hint và feedback
-Hint 1 nhắc chủ điểm, 2 cấu trúc, 3 thành phần thiếu, lần bấm thứ 4 hiện đáp án. Bài sai nói rõ sai gì. Câu không chắc chắn hiện *Needs review*, kèm câu tham khảo và được giữ lại cho giáo viên.
+Hint 1 nhắc chủ điểm, 2 cấu trúc, 3 thành phần thiếu, lần bấm thứ 4 hiện đáp án. Bài sai nói rõ sai gì. Câu tự viết chỉ bị chấm Incorrect khi thấy đúng lỗi đó, hoặc thiếu từ hay cấu trúc mà đề yêu cầu. Câu không chắc chắn hiện *Needs review*, kèm câu tham khảo và được giữ lại cho giáo viên.
 
 ### Cách viết lời giải thích (theo góp ý 2026-12-30)
 Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một ý, bắt đầu từ cách nói tiếng Việt ("định", "sắp", "được"), có ví dụ ngay. Không dùng thuật ngữ như "ngôi thứ ba số ít", "nguyên mẫu", "trợ động từ"; nếu phải dùng (V3, passive) thì giải thích trước. Bài học chỉ dạy điều mà bài tập sẽ hỏi. Toàn bộ chữ dùng một font, Be Vietnam Pro; font pixel chỉ dành cho logo.

@@ -47,11 +47,14 @@ export function warmupPicks(concepts: readonly Concept[], progress: Progress, no
     .sort((a, b) => { const [x, y] = [cards.get(a.exercise.id)!, cards.get(b.exercise.id)!]; return x.box - y.box || x.due - y.due; });
   const fresh = all.filter((p) => !cards.has(p.exercise.id));
   const picks: Pick[] = [];
-  // Mix topics: at most two from one topic, unless there is nothing else.
-  for (const perTopic of [2, size]) {
-    for (const p of [...due, ...fresh]) {
-      if (picks.length >= size) break;
-      if (!picks.includes(p) && picks.filter((q) => q.concept === p.concept).length < perTopic) picks.push(p);
+  // Everything due comes before anything new. Inside each group, mix topics:
+  // at most two from one topic, unless there is nothing else in that group.
+  for (const group of [due, fresh]) {
+    for (const perTopic of [2, size]) {
+      for (const p of group) {
+        if (picks.length >= size) break;
+        if (!picks.includes(p) && picks.filter((q) => q.concept === p.concept).length < perTopic) picks.push(p);
+      }
     }
   }
   return picks;

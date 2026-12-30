@@ -60,6 +60,38 @@ describe('English mastery', () => {
   });
 });
 
+describe('EF-003: mastery follows the evidence', () => {
+  const build = [record('gt-c1'), record('gt-c2')];
+  const use = [record('gt-a1'), record('gt-a2')];
+  const wrong = (id: string, at: number) => record(id, { at, verdict: 'incorrect', support: 'revealed' });
+
+  it('does not give the top level without application evidence', () => {
+    expect(level([...build, record('gt-c1', { at: 4 * DAY })])).toBe(3);
+    expect(level([...build, record('gt-a1'), record('gt-c1', { at: 4 * DAY })])).toBe(3);
+    expect(level([...build, ...use, record('gt-c1', { at: 4 * DAY })])).toBe(5);
+  });
+  it('goes down after recent mistakes and comes back once they are fixed', () => {
+    const top = [...build, ...use, record('gt-a1', { at: 4 * DAY })];
+    expect(level([...top, wrong('gt-a1', 5 * DAY)])).toBe(3);
+    expect(level([...top, wrong('gt-a3', 5 * DAY)])).toBe(3);
+    expect(level([...top, wrong('gt-a3', 5 * DAY), record('gt-a3', { at: 6 * DAY })])).toBe(5);
+    expect(level([...use, wrong('gt-c1', DAY)])).toBe(2);
+  });
+  it('is not changed by an answer the game could not judge', () => {
+    expect(level([...build, record('gt-c1', { at: DAY, verdict: 'review' })])).toBe(3);
+  });
+  it('needs most of the words before vocabulary counts as mastered', () => {
+    const vocabulary = content.concepts.find((c) => c.id === 'vocabulary-basic')!;
+    const of = (stage: string, n: number, at = 0) => vocabulary.exercises.filter((e) => e.stage === stage).slice(0, n).map((e) => record(e.id, { at }));
+    const vocabLevel = (answers: AnswerRecord[]) => masteryOf(vocabulary, { ...emptyProgress(), lessons: [vocabulary.id], answers }).level;
+    expect(vocabLevel([...of('recognize', 2), ...of('construct', 2), ...of('apply', 2), ...of('apply', 1, 4 * DAY)])).toBe(1);
+    expect(vocabLevel(of('construct', 15))).toBe(1);
+    expect(vocabLevel(of('construct', 16))).toBe(3);
+    expect(vocabLevel([...of('apply', 16), ...of('apply', 1, 4 * DAY)])).toBe(4);
+    expect(vocabLevel([...of('apply', 16), ...of('apply', 10, 4 * DAY)])).toBe(5);
+  });
+});
+
 describe('review list', () => {
   it('keeps helped answers until they are done alone, and unsure answers for the teacher', () => {
     const helped = record('gt-c1', { support: 'hint' });
@@ -148,5 +180,15 @@ describe('review schedule', () => {
     expect(picks.some((x) => x.exercise.mission)).toBe(false);
     expect(warmupPicks(content.concepts, emptyProgress(), at(1))).toEqual([]);
     expect([warmupReady(p, at(0)), warmupReady(p, at(1)), warmupReady({ ...p, warmup: dayOf(at(1)) }, at(1))]).toEqual([false, true, false]);
+  });
+  it('EF-006: due exercises are never displaced by new ones', () => {
+    const due = ['gt-r1', 'gt-r2', 'gt-c1', 'gt-c3', 'gt-c5'];
+    const p = { ...emptyProgress(), lessons: ['be-going-to', 'will-future', 'past-simple'], answers: due.map((id) => record(id, { at: at(0) })) };
+    expect(warmupPicks(content.concepts, p, at(1)).map((x) => x.exercise.id).sort()).toEqual([...due].sort());
+    // Topics are still mixed among the due ones.
+    const mixed = { ...p, answers: [...p.answers, record('wl-c1', { at: at(0) }), record('pt-c1', { at: at(0) })] };
+    const picks = warmupPicks(content.concepts, mixed, at(1));
+    expect(picks.map((x) => x.exercise.id)).toEqual(expect.arrayContaining(['wl-c1', 'pt-c1']));
+    expect(picks.every((x) => [...due, 'wl-c1', 'pt-c1'].includes(x.exercise.id))).toBe(true);
   });
 });
