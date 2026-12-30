@@ -278,6 +278,66 @@ describe('match', () => {
     expect(has([...run(s, 1, { attack: true }), ...run(s, 40)], 'enraged')).toBe(false);
   });
 
+  // EF-007: the Ultimate used to take a boss below the line without making it angry.
+  describe.each(['volt', 'grumble', 'vesper'])('EF-007 %s gets angry below the line', (id) => {
+    const setup = setupFor(id);
+    const nearLine = () => {
+      const s = close(setup);
+      s.opponent.hp = Math.floor(s.opponent.maxHp * combat.boss.enrageAt) + 1;
+      return s;
+    };
+    const angry = (events: CombatEvent[]) => events.filter((e) => e.type === 'enraged').length;
+
+    it.each([1, 0.8, 0.5])('after an Ultimate at power %s, and stays angry in the next round', (power) => {
+      const s = nearLine();
+      s.player.energy = combat.energy.max;
+      run(s, 1, { ultimate: true }, {}, setup);
+      resolveUltimate(s, power);
+      expect(angry(run(s, combat.ultimate.duration + combat.countdownTicks, {}, {}, setup))).toBe(1);
+      expect([s.phase, s.opponent.enraged]).toEqual(['fight', true]);
+      s.opponent.rest = 0; // skip the short pause before its first move
+      const move = createBossAi(setup, createRng(1))(s).move;
+      expect(setup.boss.moves.find((m) => m.id === move)?.enragedOnly).toBe(true);
+    });
+
+    it('after a punch, a power hit, a jump kick or a fireball', () => {
+      for (const press of ['attack', 'heavy', 'fireball'] as const) {
+        const s = nearLine();
+        expect(angry([...run(s, 1, { [press]: true }, {}, setup), ...run(s, 60, {}, {}, setup)]), press).toBe(1);
+      }
+      const s = nearLine();
+      Object.assign(s.player, { action: 'jump', y: 60 });
+      expect(angry([...run(s, 1, { attack: true }, {}, setup), ...run(s, 30, {}, {}, setup)])).toBe(1);
+    });
+
+    it('after a reflected shot', () => {
+      const s = nearLine();
+      s.hazards.push({ id: 99, owner: 'player', kind: 'rock', x: s.opponent.x - 80, y: 70, vx: 8, damage: 13, unblockable: false, delay: 0, ttl: 60 });
+      expect(angry(run(s, 20, {}, {}, setup))).toBe(1);
+    });
+
+    it('while stunned, without ending the stun early', () => {
+      const s = nearLine();
+      s.opponent.action = 'stunned';
+      s.opponent.actionTick = 0;
+      expect(angry([...run(s, 1, { attack: true }, {}, setup), ...run(s, 20, {}, {}, setup)])).toBe(1);
+      expect(s.opponent.action).toBe('stunned');
+    });
+
+    it('but not above the line, and not when knocked out', () => {
+      const ultimate = (hp: number) => {
+        const s = close(setup);
+        s.opponent.hp = hp;
+        s.player.energy = combat.energy.max;
+        run(s, 1, { ultimate: true }, {}, setup);
+        resolveUltimate(s, 1);
+        return angry(run(s, combat.ultimate.duration, {}, {}, setup));
+      };
+      expect(ultimate(setup.boss.hp)).toBe(0);
+      expect(ultimate(10)).toBe(0);
+    });
+  });
+
   it('declares a winner on knockout and then stops', () => {
     const s = close();
     s.opponent.hp = 1;

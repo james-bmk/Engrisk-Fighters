@@ -8,6 +8,7 @@ Mỗi Phase một branch và một PR; không tự chuyển Phase; không merge 
 | 2A | Pivot: Main Menu, Skill Tree 10 chủ điểm, hai Adventure Mission, Dojo 4 dạng bài, Daily Warm-up với lịch ôn, tiến trình tạm | Acceptance Criteria trong brief 2A | Chờ duyệt |
 | 2C | Boss Arena: ba boss, combat sâu hơn, vẽ lại nhân vật (James yêu cầu 2026-12-30) | Học sinh đọc được cảnh báo và thắng Volt ở Easy | Chờ duyệt |
 | 2B (đề xuất) | Sửa theo phản hồi chơi thử; Navigation Mission | Học sinh tự viết được câu mới sau vài ngày | Chưa duyệt |
+| Sau (EF-008) | Tách Boss Arena thành Free Battle và Learning Campaign, xem GDD A10 | James duyệt thiết kế trước | Chỉ mới ghi tài liệu |
 | 3 | Supabase: migrations, auth, RLS, chấm ở server, backup | RLS test qua; không mất dữ liệu | Chưa |
 | 4 | Thêm Sentence Ordering, Error Correction, Word Formation | Đáp án hợp lệ không bị từ chối | Chưa |
 | 5 | Teacher Mode: câu cần duyệt, lỗi hay mắc, mức thành thạo, thêm nội dung | Thêm Unit mới không cần code | Chưa |

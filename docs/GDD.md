@@ -78,6 +78,26 @@ Mục tiêu: trận đấu phải đọc được và có lựa chọn, không c
 
 **Cân bằng** (mô phỏng 40 trận mỗi mức): chỉ bấm J thắng được ở Easy với Volt và Grumble, phần lớn thua ở Normal, gần như luôn thua ở Hard. Người chơi biết đỡ và nhảy thắng đa số trận ở Normal. Số thật phải lấy từ chơi thử.
 
+## A10. Hướng tương lai: Free Battle và Learning Campaign (chưa làm, EF-008)
+Hiện Boss Arena là **một** chế độ dùng chung cho cả giải trí lẫn ôn tập. Về sau nên tách thành hai, vì hai mục tiêu cần luật khác nhau.
+
+| | Free Battle | Learning Campaign |
+| --- | --- | --- |
+| Mục đích | Chơi vì thích, tập tay | Dùng tiếng Anh để đi tiếp |
+| Câu hỏi | Tắt được; không bắt buộc | Có mục tiêu học rõ cho từng trận, lấy từ chủ điểm đang học và bài đến hạn ôn |
+| Chọn boss, độ khó | Tự do | Theo lộ trình; độ khó chiến đấu vẫn do người chơi chọn |
+| Điều kiện đi tiếp | Không có | Bằng chứng học tập (tự làm đúng, đúng ở ngữ cảnh mới), không phải số lần thắng |
+| Thua trận | Chơi lại | Chơi lại, không mất tiến độ học |
+| Ghi nhận | Fighter XP, dấu sao boss | Thêm câu trả lời vào lịch sử học |
+
+Nguyên tắc giữ cho cả hai:
+- Thắng boss không bao giờ được tính là thành thạo tiếng Anh, và trả lời sai không làm thua trận.
+- Độ khó của boss không phụ thuộc trình độ tiếng Anh.
+- Câu hỏi chỉ xuất hiện khi trận đã dừng.
+- Cùng Combat Engine và boss; khác nhau ở cấu hình trận và nơi chọn câu hỏi, không viết engine thứ hai.
+
+Cần James quyết định trước khi làm: Campaign có khóa boss theo chủ điểm không, và Free Battle có mặc định tắt câu hỏi không.
+
 # B. Battle Arena (Phase 1)
 
 Triết lý: **game first, education integrated**.

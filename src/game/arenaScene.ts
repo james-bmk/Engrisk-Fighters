@@ -272,7 +272,7 @@ export class ArenaScene extends Phaser.Scene {
     } else if (e.type === 'enraged') {
       shake(500, 0.01);
       this.cameras.main.flash(260, 255, 70, 40);
-      this.popup(b.x, FLOOR - 280, S.enraged, '#ff7a5c', 34);
+      this.popup(b.x, FLOOR - 325, S.enraged, '#ff7a5c', 34);
     } else if (e.type === 'land') {
       if (e.kind === 'bolt') this.cameras.main.flash(70, 170, 200, 255);
       shake(110, e.kind === 'boulder' ? 0.01 : 0.005);

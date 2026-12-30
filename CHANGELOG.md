@@ -5,6 +5,7 @@
 - Blaze trong trận được vẽ lại, cùng tóc, băng đầu, khăn và quần áo như ở Adventure.
 - Combat mới: combo J J J, Power Hit, Fireball, nhảy và đá trên không, Perfect Block, phá thế thủ, thanh trắng (làm boss choáng), boss nổi giận khi còn nửa máu.
 - Boss luôn báo trước đòn: vàng đỡ được, đỏ phải nhảy hoặc né.
+- EF-007: boss nổi giận với mọi nguồn sát thương khi còn nửa máu, kể cả Ultimate.
 - Ultimate mới: Phoenix Strike. Số câu hỏi trong trận không tăng.
 
 ## 0.3.0 (chờ duyệt)

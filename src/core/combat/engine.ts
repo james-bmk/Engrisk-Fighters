@@ -215,14 +215,14 @@ function damageBoss(state: MatchState, hit: { damage: number; poise: number; pus
   events.push({ type: 'hit', target: 'opponent', damage, blocked, heavy: hit.heavy, combo: p.combo });
   // Punching without a break provokes the boss into attacking sooner.
   b.rest = blocked ? 0 : Math.max(0, b.rest - config.boss.provokedTicks);
-  if (blocked) return;
+  if (blocked) return checkRage(state, config, events);
   // Bosses are heavy: only a stunned one is pushed back by every hit.
   b.x += hit.from * (stunned ? hit.push : hit.push * 0.3);
   if (guarded) {
     events.push({ type: 'guardBreak' });
     hurtPoise(state, boss.poise * 0.5, setup, events, true);
   } else if (!stunned && b.action !== 'enrage') hurtPoise(state, hit.poise * (open ? 1.5 : 1), setup, events);
-  if (!b.enraged && b.hp > 0 && b.hp <= b.maxHp * config.boss.enrageAt && b.action !== 'stunned') enrage(state, events);
+  checkRage(state, config, events);
 }
 
 /** `stagger` interrupts the boss: a broken guard or a perfect block. */
@@ -242,12 +242,16 @@ function hurtPoise(state: MatchState, amount: number, { boss }: MatchSetup, even
   events.push({ type: 'stunned' });
 }
 
-function enrage(state: MatchState, events: CombatEvent[]) {
+/** Call after anything that lowers the boss's health. It happens once per match. */
+function checkRage(state: MatchState, config: CombatConfig, events: CombatEvent[]) {
   const b = state.opponent;
+  if (b.enraged || b.hp <= 0 || b.hp > b.maxHp * config.boss.enrageAt) return;
   b.enraged = true;
+  events.push({ type: 'enraged' });
+  // A stun runs its course, and the Ultimate keeps its own animation.
+  if (state.phase !== 'fight' || b.action === 'stunned') return;
   b.move = null;
   act(b, 'enrage');
-  events.push({ type: 'enraged' });
 }
 
 interface Blow { damage: number; unblockable: boolean; from: number; hazard?: Hazard }
@@ -388,8 +392,7 @@ function advanceBoss(state: MatchState, setup: MatchSetup, events: CombatEvent[]
     act(b, 'idle');
   } else if (b.action === 'stunned' && b.actionTick >= config.boss.stunTicks) {
     b.rest = 20;
-    if (!b.enraged && b.hp <= b.maxHp * config.boss.enrageAt) enrage(state, events);
-    else act(b, 'idle');
+    act(b, 'idle');
   } else if (b.action === 'hit' && b.actionTick >= config.boss.staggerTicks) act(b, 'idle');
   else if (b.action === 'enrage' && b.actionTick >= config.boss.enrageTicks) {
     b.rest = 10;
@@ -479,6 +482,7 @@ export function step(state: MatchState, inputs: { player: InputFrame; opponent: 
       state.opponent.hp = Math.max(0, state.opponent.hp - damage);
       act(state.opponent, 'hit');
       events.push({ type: 'ultimateHit', damage, power: state.ultimatePower });
+      checkRage(state, config, events);
     }
     if (state.phaseTick >= config.ultimate.duration) {
       checkKnockout(state, events);
