@@ -1,0 +1,430 @@
+{
+  "id": "present-continuous",
+  "name": "Present Continuous",
+  "summary": "Kể việc đang xảy ra ngay lúc này.",
+  "lesson": [
+    {
+      "title": "Right now",
+      "text": "Dùng khi việc đang xảy ra lúc em nói. Tiếng Việt mình nói \"đang\". Hay đi với now, Look!, Listen!",
+      "examples": [
+        {
+          "en": "I am playing a game now.",
+          "vi": "Tớ đang chơi game."
+        },
+        {
+          "en": "Look! The cat is climbing the tree.",
+          "vi": "Nhìn kìa! Con mèo đang trèo cây."
+        }
+      ]
+    },
+    {
+      "title": "Two pieces",
+      "text": "1. am, is hoặc are\n2. động từ thêm -ing",
+      "parts": [
+        {
+          "text": "The cat",
+          "role": "who"
+        },
+        {
+          "text": "is",
+          "role": "extra"
+        },
+        {
+          "text": "climbing",
+          "role": "verb"
+        },
+        {
+          "text": "the tree",
+          "role": "what"
+        }
+      ],
+      "mistake": {
+        "wrong": "She reading a book.",
+        "right": "She is reading a book.",
+        "why": "Câu sai thiếu \"is\"."
+      }
+    },
+    {
+      "title": "Adding -ing",
+      "text": "Đa số chỉ thêm -ing: play thành playing.\nTừ kết thúc bằng e: bỏ e rồi thêm -ing.\nMột số từ ngắn: viết đôi chữ cuối.",
+      "examples": [
+        {
+          "en": "write, writing",
+          "vi": "viết"
+        },
+        {
+          "en": "make, making",
+          "vi": "làm"
+        },
+        {
+          "en": "run, running",
+          "vi": "chạy"
+        },
+        {
+          "en": "swim, swimming",
+          "vi": "bơi"
+        }
+      ]
+    },
+    {
+      "title": "Say \"not\" and ask",
+      "text": "Nói \"không\": thêm not sau am, is, are.\nHỏi: đưa am, is, are lên đầu câu.",
+      "examples": [
+        {
+          "en": "He is not sleeping.",
+          "vi": "Cậu ấy không ngủ."
+        },
+        {
+          "en": "Are you listening?",
+          "vi": "Cậu có đang nghe không?"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "needs": "{am|is|are}",
+      "say": "Câu của em thiếu am, is hoặc are. \"Đang làm\" luôn cần nó."
+    },
+    {
+      "needs": "$ing",
+      "say": "Động từ \"$verb\" cần thêm -ing. Kiểm tra xem có phải bỏ e hay viết đôi chữ cuối không."
+    },
+    {
+      "needs": "$sb",
+      "say": "Xem lại am, is, are: I đi với am. He, she, it đi với is. You, we, they đi với are. Câu hỏi thì đưa nó lên trước."
+    },
+    {
+      "needs": "$sb $ing",
+      "say": "Từ có -ing đứng ngay sau phần \"ai\" và am, is, are."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pc-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "What is happening now?",
+      "prompt": "Câu nào kể việc đang xảy ra?",
+      "options": [
+        {
+          "text": "\"She sings every Sunday.\"",
+          "why": "Đây là việc tuần nào cũng làm."
+        },
+        {
+          "text": "\"She sang last night.\"",
+          "why": "Đây là việc tối qua."
+        },
+        {
+          "text": "\"She is going to sing.\"",
+          "why": "Câu này nói bạn ấy sắp hát, chưa hát."
+        },
+        {
+          "text": "\"Listen! Somebody is singing.\"",
+          "why": "Đúng rồi! \"Listen!\" (nghe kìa) là việc đang xảy ra."
+        }
+      ],
+      "answers": [
+        "\"Listen! Somebody is singing.\""
+      ],
+      "hints": [
+        "Tìm câu có nghĩa \"đang\".",
+        "am / is / are + động từ có -ing.",
+        "\"Listen!\" nghĩa là \"Nghe kìa!\"."
+      ],
+      "explain": "Somebody is singing: có ai đó đang hát."
+    },
+    {
+      "id": "pc-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "Be quiet! The baby _____.",
+      "options": [
+        {
+          "text": "is sleeping",
+          "why": "Đúng rồi! Em bé đang ngủ."
+        },
+        {
+          "text": "sleeping",
+          "why": "Thiếu is."
+        },
+        {
+          "text": "are sleeping",
+          "why": "Một em bé thì dùng is."
+        },
+        {
+          "text": "is sleep",
+          "why": "sleep phải thêm -ing."
+        }
+      ],
+      "answers": [
+        "is sleeping"
+      ],
+      "hints": [
+        "\"Be quiet!\" là \"Trật tự nào!\". Vì sao?",
+        "is + động từ có -ing.",
+        "The baby là một em bé."
+      ],
+      "explain": "The baby is sleeping: em bé đang ngủ."
+    },
+    {
+      "id": "pc-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which word is spelled correctly?",
+      "prompt": "He is _____ a letter.",
+      "options": [
+        {
+          "text": "writeing",
+          "why": "Phải bỏ chữ e trước khi thêm -ing."
+        },
+        {
+          "text": "writing",
+          "why": "Đúng rồi! write bỏ e rồi thêm -ing."
+        },
+        {
+          "text": "writting",
+          "why": "Chỉ có một chữ t."
+        },
+        {
+          "text": "write",
+          "why": "Thiếu -ing."
+        }
+      ],
+      "answers": [
+        "writing"
+      ],
+      "hints": [
+        "write kết thúc bằng chữ e.",
+        "Bỏ e rồi thêm -ing.",
+        "Chỉ viết một chữ t."
+      ],
+      "explain": "write thành writing."
+    },
+    {
+      "id": "pc-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Now or every day?",
+      "prompt": "Look! They _____ football in the rain.",
+      "options": [
+        {
+          "text": "play",
+          "why": "\"Look!\" cho biết việc đang xảy ra, nên cần are playing."
+        },
+        {
+          "text": "played",
+          "why": "Việc này chưa qua. Em đang nhìn thấy."
+        },
+        {
+          "text": "are playing",
+          "why": "Đúng rồi! \"Look!\" là việc đang thấy."
+        },
+        {
+          "text": "is playing",
+          "why": "They là nhiều người, nên dùng are."
+        }
+      ],
+      "answers": [
+        "are playing"
+      ],
+      "hints": [
+        "\"Look!\" nghĩa là \"Nhìn kìa!\".",
+        "are + động từ có -ing.",
+        "They đi với are."
+      ],
+      "explain": "Look! They are playing: nhìn kìa, họ đang chơi."
+    },
+    {
+      "id": "pc-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Present Continuous.",
+      "prompt": "Mum _____ (cook) dinner now.",
+      "answers": [
+        "is cooking"
+      ],
+      "slots": {
+        "sb": "mum is",
+        "verb": "cook",
+        "ing": "cooking"
+      },
+      "hints": [
+        "Mẹ \"đang nấu\".",
+        "am / is / are + động từ có -ing.",
+        "Mẹ là một người: is."
+      ],
+      "explain": "Mum is cooking: mẹ đang nấu ăn."
+    },
+    {
+      "id": "pc-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Present Continuous.",
+      "prompt": "Look! The dog _____ (run) to us.",
+      "answers": [
+        "is running"
+      ],
+      "slots": {
+        "sb": "the dog is",
+        "verb": "run",
+        "ing": "running"
+      },
+      "hints": [
+        "Con chó \"đang chạy\".",
+        "am / is / are + động từ có -ing.",
+        "run là từ ngắn, viết đôi chữ n."
+      ],
+      "explain": "run thành running (hai chữ n): is running."
+    },
+    {
+      "id": "pc-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Present Continuous in the negative.",
+      "prompt": "I _____ (not / play) games. I am studying!",
+      "answers": [
+        "am not playing"
+      ],
+      "slots": {
+        "sb": "I am not",
+        "verb": "play",
+        "ing": "playing"
+      },
+      "hints": [
+        "Em \"không chơi\" lúc này.",
+        "am + not + động từ có -ing.",
+        "Có thể viết I'm not playing."
+      ],
+      "explain": "I am not playing: tớ không chơi đâu."
+    },
+    {
+      "id": "pc-c4",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Ask a QUESTION about right now.",
+      "prompt": "Gọi điện cho bạn, hỏi xem bạn đang làm gì.",
+      "cues": [
+        "what",
+        "you",
+        "do",
+        "now",
+        "?"
+      ],
+      "answers": [
+        "What are you doing {now|right now}"
+      ],
+      "must": [
+        "what",
+        "now"
+      ],
+      "slots": {
+        "sb": "are you",
+        "verb": "do",
+        "ing": "doing"
+      },
+      "hints": [
+        "Đây là câu hỏi \"đang làm gì\".",
+        "What + are + you + động từ có -ing?",
+        "do thành doing."
+      ],
+      "explain": "What are you doing now? Cậu đang làm gì đấy?"
+    },
+    {
+      "id": "pc-a1",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Look at the picture in your head. What are they doing?",
+      "prompt": "Hai bạn đang bơi ở sông. Viết một câu.",
+      "cues": [
+        "two boys",
+        "swim",
+        "river"
+      ],
+      "answers": [
+        "Two boys are swimming in the river {|now|right now}",
+        "The two boys are swimming in the river"
+      ],
+      "must": [
+        "in the river"
+      ],
+      "slots": {
+        "sb": "two boys are",
+        "verb": "swim",
+        "ing": "swimming"
+      },
+      "hints": [
+        "Hai bạn \"đang bơi\".",
+        "Nhiều người: are + động từ có -ing.",
+        "swim viết đôi chữ m. \"Ở sông\" là \"in the river\"."
+      ],
+      "explain": "Two boys are swimming in the river."
+    },
+    {
+      "id": "pc-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Change this habit to something happening NOW.",
+      "prompt": "Bỏ \"every day\", thay bằng \"now\".",
+      "source": "She makes a cake every day.",
+      "answers": [
+        "She is making a cake now",
+        "She is making a cake right now",
+        "Now she is making a cake"
+      ],
+      "must": [
+        "a cake",
+        "now"
+      ],
+      "slots": {
+        "sb": "she is",
+        "verb": "make",
+        "ing": "making"
+      },
+      "hints": [
+        "Đổi \"ngày nào cũng làm\" thành \"đang làm\".",
+        "She + is + động từ có -ing + ... + now.",
+        "make bỏ e rồi thêm -ing."
+      ],
+      "explain": "She is making a cake now: bạn ấy đang làm bánh."
+    },
+    {
+      "id": "pc-a3",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Make this sentence a question.",
+      "prompt": "Đổi thành câu hỏi: \"Có phải ... không?\"",
+      "source": "They are waiting for the bus.",
+      "answers": [
+        "Are they waiting for the bus"
+      ],
+      "must": [
+        "the bus",
+        "for the bus"
+      ],
+      "slots": {
+        "sb": "are they",
+        "verb": "wait",
+        "ing": "waiting"
+      },
+      "hints": [
+        "Câu hỏi thì đổi chỗ phần đầu.",
+        "Are + they + động từ có -ing...?",
+        "Đưa \"are\" lên trước \"they\"."
+      ],
+      "explain": "Đưa are lên đầu: Are they waiting for the bus?"
+    }
+  ]
+}

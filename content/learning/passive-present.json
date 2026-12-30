@@ -397,6 +397,278 @@
       "explain": "Cây cầu cũ này không được dùng: is not used (viết tắt: isn't used)."
     },
     {
+      "id": "pv-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "What does this sentence mean?",
+      "prompt": "\"The door is painted every year.\"",
+      "options": [
+        {
+          "text": "Cửa sơn mỗi năm.",
+          "why": "Cửa không tự sơn. Nó được sơn."
+        },
+        {
+          "text": "Cửa được sơn mỗi năm.",
+          "why": "Đúng rồi! Cái cửa \"được sơn\"."
+        },
+        {
+          "text": "Cửa đã được sơn năm ngoái.",
+          "why": "\"every year\" là năm nào cũng vậy."
+        },
+        {
+          "text": "Cửa không được sơn.",
+          "why": "Câu này không có \"not\"."
+        }
+      ],
+      "answers": [
+        "Cửa được sơn mỗi năm."
+      ],
+      "hints": [
+        "Cái cửa tự làm, hay được làm?",
+        "is + V3: được làm gì.",
+        "\"painted\" là V3 của \"paint\" (sơn)."
+      ],
+      "explain": "is painted: được sơn."
+    },
+    {
+      "id": "pv-r5",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "These books _____ in many schools.",
+      "options": [
+        {
+          "text": "is used",
+          "why": "These books là nhiều cuốn, nên dùng are."
+        },
+        {
+          "text": "are using",
+          "why": "Sách không tự dùng cái gì. Nó được dùng: used."
+        },
+        {
+          "text": "are used",
+          "why": "Đúng rồi! Nhiều cuốn sách: are + used."
+        },
+        {
+          "text": "use",
+          "why": "Sách không tự dùng. Cần are + used."
+        }
+      ],
+      "answers": [
+        "are used"
+      ],
+      "hints": [
+        "Sách \"được dùng\".",
+        "is / are + V3.",
+        "These books là một hay nhiều?"
+      ],
+      "explain": "These books are used: những cuốn sách này được dùng."
+    },
+    {
+      "id": "pv-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the passive (Present Simple).",
+      "prompt": "The windows _____ (wash) every month.",
+      "answers": [
+        "are washed"
+      ],
+      "slots": {
+        "object": "the windows",
+        "sb": "the windows are",
+        "v3": "washed",
+        "verb": "wash"
+      },
+      "hints": [
+        "Cửa sổ \"được rửa\" mỗi tháng.",
+        "is / are + V3.",
+        "Nhiều cửa sổ thì dùng are. wash thêm -ed."
+      ],
+      "explain": "Nhiều cửa sổ: are washed (được rửa)."
+    },
+    {
+      "id": "pv-c5",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the passive (Present Simple).",
+      "prompt": "Rice _____ (grow) in many parts of Viet Nam.",
+      "answers": [
+        "is grown"
+      ],
+      "slots": {
+        "object": "rice",
+        "sb": "rice is",
+        "v3": "grown",
+        "verb": "grow"
+      },
+      "hints": [
+        "Lúa \"được trồng\" ở nhiều nơi.",
+        "is / are + V3.",
+        "grow là từ đặc biệt: grow, grew, grown. \"Rice\" dùng is."
+      ],
+      "explain": "Rice is grown: lúa được trồng. V3 của grow là grown."
+    },
+    {
+      "id": "pv-c6",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the passive in the negative.",
+      "prompt": "This room _____ (not / use) on Sundays.",
+      "answers": [
+        "is not used"
+      ],
+      "slots": {
+        "object": "this room",
+        "sb": "this room is not",
+        "v3": "used",
+        "verb": "use"
+      },
+      "hints": [
+        "Phòng này \"không được dùng\".",
+        "is / are + not + V3.",
+        "Một phòng thì dùng is. V3 của use là used."
+      ],
+      "explain": "is not used (isn't used): không được dùng."
+    },
+    {
+      "id": "pv-c7",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Write a PASSIVE sentence (Present Simple).",
+      "prompt": "Bữa trưa được nấu lúc nào? Viết câu đầy đủ.",
+      "cues": [
+        "lunch",
+        "cook",
+        "eleven o'clock",
+        "every day"
+      ],
+      "answers": [
+        "Lunch is cooked at {eleven o'clock|eleven} every day",
+        "Lunch is cooked every day at {eleven o'clock|eleven}",
+        "Every day lunch is cooked at {eleven o'clock|eleven}"
+      ],
+      "must": [
+        "eleven",
+        "every day"
+      ],
+      "slots": {
+        "object": "lunch",
+        "sb": "lunch is",
+        "v3": "cooked",
+        "verb": "cook"
+      },
+      "hints": [
+        "Bữa trưa \"được nấu\".",
+        "Cái gì + is / are + V3 + lúc mấy giờ + khi nào.",
+        "Em cần thêm \"is\", -ed cho \"cook\", và \"at\" trước giờ."
+      ],
+      "explain": "Lunch is cooked at eleven o'clock every day."
+    },
+    {
+      "id": "pv-a4",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite in the passive voice. Keep the meaning.",
+      "prompt": "Câu mới kể về những chiếc xe. Nhớ nói ai sửa.",
+      "source": "My uncle repairs the bikes every weekend.",
+      "answers": [
+        "The bikes are repaired by my uncle every weekend",
+        "The bikes are repaired every weekend by my uncle",
+        "Every weekend the bikes are repaired by my uncle"
+      ],
+      "must": [
+        "the bikes",
+        "by my uncle",
+        "every weekend"
+      ],
+      "slots": {
+        "object": "bikes",
+        "sb": "bikes are",
+        "v3": "repaired",
+        "verb": "repair"
+      },
+      "hints": [
+        "Dịch thử: \"Xe đạp được chú tớ sửa...\"",
+        "Cái gì + is / are + V3 + by + ai + khi nào.",
+        "Bắt đầu bằng \"The bikes\". Nhiều xe thì dùng are."
+      ],
+      "explain": "The bikes are repaired by my uncle: xe đạp được chú tớ sửa."
+    },
+    {
+      "id": "pv-a5",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite in the passive voice. Keep the meaning.",
+      "prompt": "Câu mới kể về bức thư. Nhớ nói ai viết.",
+      "source": "A robot writes this letter every month.",
+      "answers": [
+        "This letter is written by a robot every month",
+        "This letter is written every month by a robot",
+        "Every month this letter is written by a robot"
+      ],
+      "must": [
+        "this letter",
+        "by a robot",
+        "every month"
+      ],
+      "slots": {
+        "object": "letter",
+        "sb": "letter is",
+        "v3": "written",
+        "verb": "write"
+      },
+      "hints": [
+        "Dịch thử: \"Bức thư này được một con robot viết...\"",
+        "Cái gì + is / are + V3 + by + ai + khi nào.",
+        "write là từ đặc biệt: write, wrote, written."
+      ],
+      "explain": "This letter is written by a robot. V3 của write là written."
+    },
+    {
+      "id": "pv-a6",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite in the ACTIVE voice. Keep the meaning.",
+      "prompt": "Lần này đổi ngược lại: bắt đầu bằng người làm.",
+      "source": "The dogs are fed by Nam every evening.",
+      "answers": [
+        "Nam feeds the dogs every evening",
+        "Every evening Nam feeds the dogs"
+      ],
+      "must": [
+        "the dogs",
+        "every evening"
+      ],
+      "slots": {
+        "sv": "Nam feeds"
+      },
+      "checks": [
+        {
+          "avoid": "{are|is} fed",
+          "say": "Câu này vẫn là câu passive. Lần này em kể về Nam: Nam làm gì?"
+        },
+        {
+          "needs": "$sv",
+          "say": "Bắt đầu bằng Nam, rồi đến việc Nam làm. Nam là một người, nên động từ thêm -s."
+        }
+      ],
+      "hints": [
+        "Ai cho chó ăn?",
+        "Ai + làm gì + cái gì + khi nào.",
+        "Người làm đứng sau \"by\". feed (cho ăn) thêm -s vì Nam là một người."
+      ],
+      "explain": "Nam feeds the dogs: Nam cho chó ăn. V3 của feed là fed."
+    },
+    {
       "id": "pv-m1",
       "version": 1,
       "type": "transform",

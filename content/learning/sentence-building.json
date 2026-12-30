@@ -356,6 +356,194 @@
         "\"Vào buổi sáng\" là \"in the morning\"."
       ],
       "explain": "Nói \"không làm\": thêm don't trước động từ. We don't watch TV in the morning."
+    },
+    {
+      "id": "sb-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which sentence is correct?",
+      "prompt": "Chọn câu đúng.",
+      "options": [
+        {
+          "text": "My sister cooks dinner in the kitchen.",
+          "why": "Đúng rồi! Ai, làm gì, cái gì, ở đâu."
+        },
+        {
+          "text": "My sister cook dinner in the kitchen.",
+          "why": "My sister là một người, nên cook phải thêm -s."
+        },
+        {
+          "text": "My sister dinner cooks in the kitchen.",
+          "why": "\"cooks\" phải đứng ngay sau \"My sister\"."
+        },
+        {
+          "text": "My sister cooks dinner the kitchen.",
+          "why": "Thiếu từ nhỏ nghĩa là \"ở trong\" trước \"the kitchen\"."
+        }
+      ],
+      "answers": [
+        "My sister cooks dinner in the kitchen."
+      ],
+      "hints": [
+        "Kiểm tra hai thứ: thứ tự và chữ -s.",
+        "Xếp theo thứ tự: Ai? Làm gì? Cái gì? Với ai? Ở đâu? Khi nào?",
+        "My sister = she, nên cần \"cooks\"."
+      ],
+      "explain": "My sister cooks (có -s) dinner in the kitchen (ở trong bếp)."
+    },
+    {
+      "id": "sb-r5",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct word.",
+      "prompt": "He _____ like coffee. He drinks milk.",
+      "options": [
+        {
+          "text": "don't",
+          "why": "don't đi với I, you, we, they. He thì dùng doesn't."
+        },
+        {
+          "text": "doesn't",
+          "why": "Đúng rồi! He đi với doesn't."
+        },
+        {
+          "text": "isn't",
+          "why": "\"isn't\" không đứng trước động từ \"like\"."
+        },
+        {
+          "text": "not",
+          "why": "\"not\" không đứng một mình được. Cần doesn't."
+        }
+      ],
+      "answers": [
+        "doesn't"
+      ],
+      "hints": [
+        "Câu này nói \"không thích\".",
+        "I, you, we, they: don't. He, she, it: doesn't.",
+        "He đi với từ nào?"
+      ],
+      "explain": "He doesn't like coffee: anh ấy không thích cà phê."
+    },
+    {
+      "id": "sb-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Type one small word.",
+      "prompt": "I play badminton _____ my cousin on Sundays.",
+      "answers": [
+        "with"
+      ],
+      "checks": [],
+      "hints": [
+        "Em chơi cùng một người.",
+        "play + môn chơi + ... + người chơi cùng.",
+        "Từ này nghĩa là \"với\", có 4 chữ cái."
+      ],
+      "explain": "with my cousin: với anh (em) họ của tớ."
+    },
+    {
+      "id": "sb-c5",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Write a full sentence about a habit (Present Simple).",
+      "prompt": "Thêm từ còn thiếu để thành câu đầy đủ.",
+      "cues": [
+        "they",
+        "play",
+        "football",
+        "park",
+        "after school"
+      ],
+      "answers": [
+        "They play football in {the|a} park after school",
+        "They play football after school in {the|a} park",
+        "After school they play football in {the|a} park",
+        "They play football at the park after school"
+      ],
+      "must": [
+        "football",
+        "{in the park|in a park|at the park}",
+        "after school"
+      ],
+      "slots": {
+        "sv": "they play"
+      },
+      "hints": [
+        "Kể một việc các bạn ấy hay làm.",
+        "Xếp theo thứ tự: Ai? Làm gì? Cái gì? Với ai? Ở đâu? Khi nào?",
+        "They là nhiều người, giữ nguyên \"play\". \"Ở trong công viên\" cần 2 từ nhỏ trước \"park\"."
+      ],
+      "explain": "They play football in the park (ở trong công viên) after school."
+    },
+    {
+      "id": "sb-a3",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Describe this habit (Present Simple).",
+      "prompt": "Mẹ em hay đi chợ bằng xe đạp mỗi sáng. Viết một câu kể lại.",
+      "cues": [
+        "my mother",
+        "go",
+        "market",
+        "bike",
+        "every morning"
+      ],
+      "answers": [
+        "My mother goes to the market by bike every morning",
+        "Every morning my mother goes to the market by bike",
+        "My mother goes to the market every morning by bike"
+      ],
+      "must": [
+        "to the market",
+        "by bike",
+        "every morning"
+      ],
+      "slots": {
+        "sv": "my mother goes"
+      },
+      "hints": [
+        "Kể một việc mẹ làm mỗi sáng.",
+        "Ai? Đi đâu? Bằng gì? Khi nào?",
+        "\"go\" thành \"goes\". \"Đến chợ\" là \"to the market\". \"Bằng xe đạp\" là \"by bike\"."
+      ],
+      "explain": "My mother goes to the market (đến chợ) by bike (bằng xe đạp) every morning."
+    },
+    {
+      "id": "sb-a4",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Write a NEGATIVE sentence about a habit.",
+      "prompt": "Anh trai em không ăn sáng ở nhà. Viết câu nói điều đó.",
+      "cues": [
+        "my brother",
+        "not",
+        "eat",
+        "breakfast",
+        "home"
+      ],
+      "answers": [
+        "My brother does not eat {|his }breakfast at home"
+      ],
+      "must": [
+        "breakfast",
+        "at home"
+      ],
+      "slots": {
+        "sv": "my brother does not eat"
+      },
+      "hints": [
+        "Câu này nói \"không làm\".",
+        "He, she, it + doesn't + động từ giữ nguyên.",
+        "\"Ở nhà\" là \"at home\"."
+      ],
+      "explain": "My brother doesn't eat breakfast at home. Sau doesn't giữ nguyên eat."
     }
   ]
 }

@@ -12,17 +12,18 @@ export const button = (label: string, onclick: () => void, testid: string, class
 const vi = (text: string, className = 'vi') => el('p', { className, lang: 'vi' }, text);
 const face = (who: string) => { const c = portrait(who); c.className = 'face'; return c; };
 
-export function homeScreen(progress: Progress, concepts: Concept[], badge: string | null, sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook'): void; sound(): void }) {
+export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup'): void; sound(): void }) {
   const card = (mode: 'adventure' | 'dojo' | 'arena') =>
     el('button', { type: 'button', className: `mode ${mode}`, testid: `mode-${mode}`, onclick: () => on.open(mode) }, el('i'), el('b', {}, S.modes[mode][0]), el('span', {}, S.modes[mode][1]));
   const known = concepts.filter((c) => masteryOf(c, progress).level >= 3).length;
   return el('div', { className: 'screen home', testid: 'home' },
     el('h1', { className: 'logo' }, 'ENGRISK', el('br'), 'FIGHTERS'),
     el('div', { className: 'modes' }, card('adventure'), card('dojo'), card('arena')),
+    ...(warmup === 'ready' ? [button(S.warmup, () => on.open('warmup'), 'open-warmup', 'primary small')] : warmup === 'done' ? [el('span', { className: 'gold done-today', testid: 'warmup-done' }, `✓ ${S.warmupDone}`)] : []),
     el('div', { className: 'row status' },
       el('span', { testid: 'fighter-level' }, `${S.level} ${fighterLevel(progress.xp)}`),
-      el('span', {}, `English: ${known} of ${concepts.length} topics built`),
-      ...(badge ? [el('span', { className: 'gold', testid: 'badge' }, `★ ${badge}`)] : []),
+      el('span', {}, `Strong topics: ${known} of ${concepts.length}`),
+      ...(badges.length ? [el('span', { className: 'gold', testid: 'badge', title: badges.join(', ') }, `★ ${badges.length} ${badges.length > 1 ? 'badges' : 'badge'}`)] : []),
       button(S.notebook, () => on.open('notebook'), 'open-notebook', 'chip'),
       button(`${S.sound}: ${sound ? S.on : S.off}`, on.sound, 'home-sound', 'chip')),
   );
@@ -127,6 +128,52 @@ export function exerciseScreen({ heading, attempt: a, draft }: ExerciseView, on:
   );
 }
 
+/* Daily warm-up. */
+export function welcomeScreen(topics: string[], count: number, on: { start(): void; later(): void }) {
+  return el('div', { className: 'screen dim', testid: 'welcome' },
+    el('div', { className: 'window' },
+      el('div', { className: 'title' }, el('span', {}, S.warmup)),
+      el('div', { className: 'welcome' }, face('Mia'), el('div', {}, el('h2', {}, S.welcome),
+        vi(`Trước khi chơi, mình nhớ lại bài cũ một chút nhé. Chỉ ${count} câu thôi, khoảng 3 phút.`, 'vi big'),
+        el('p', { className: 'muted' }, topics.join('  ·  ')))),
+      el('div', { className: 'row end' }, button(S.later, on.later, 'warmup-later', 'chip'), button(S.warmupStart, on.start, 'warmup-start', 'primary small'))));
+}
+
+/** Say it aloud first, then check. Not graded: it only wakes the memory up. */
+export function recallScreen(sentence: { en: string; vi: string }, shown: boolean, on: { show(): void; done(remembered: boolean): void }) {
+  return el('div', { className: 'screen dim', testid: 'recall' },
+    el('div', { className: 'window' },
+      el('div', { className: 'title' }, el('span', {}, S.remember)),
+      vi('Nói to câu này bằng tiếng Anh, rồi bấm nút để xem em nói đúng chưa.'),
+      el('p', { className: 'source', lang: 'vi' }, sentence.vi),
+      ...(shown ? [el('p', { className: 'source right', testid: 'recall-answer' }, sentence.en)] : []),
+      el('div', { className: 'row end' }, ...(shown
+        ? [button(S.forgot, () => on.done(false), 'recall-no', 'chip'), button(S.gotIt, () => on.done(true), 'recall-yes', 'primary small')]
+        : [button(S.showIt, on.show, 'recall-show', 'primary small')]))));
+}
+
+export function warmupEndScreen(alone: number, all: number, tomorrow: number, xp: number, next: () => void) {
+  return el('div', { className: 'screen dim', testid: 'warmup-end' },
+    el('div', { className: 'window' },
+      el('div', { className: 'title' }, el('span', {}, S.warmupEnd)),
+      el('p', { className: 'prompt' }, `${S.aloneCount(alone, all)}  ·  +${xp} XP`),
+      vi(alone === all ? 'Em nhớ hết! Những câu này sẽ quay lại sau vài ngày để xem em còn nhớ không.' : 'Câu nào cần gợi ý sẽ quay lại vào ngày mai. Gặp lại vài lần là em nhớ thôi.'),
+      ...(tomorrow ? [vi(`Ngày mai có ${tomorrow} câu chờ em ôn lại.`)] : []),
+      el('div', { className: 'row end' }, button(S.continueKey, next, 'warmup-close', 'primary small'))));
+}
+
+export function missionList(missions: Mission[], progress: Progress, on: { start(m: Mission): void; back(): void }) {
+  return el('div', { className: 'screen page', testid: 'missions' },
+    el('header', {}, button(S.back, on.back, 'back', 'chip'), el('h1', {}, S.chooseMission)),
+    el('div', { className: 'missions' }, ...missions.map((m, i) => {
+      const saved = progress.mission[m.id];
+      return el('section', { className: 'branch' }, el('small', {}, `Chapter ${i + 1}`), el('h2', {}, m.name), el('p', {}, m.about),
+        el('p', { className: 'muted' }, `${S.practises}: ${m.practises}`),
+        el('p', { className: 'gold' }, saved?.done ? `★ ${m.badge}` : ''),
+        button(saved?.step ? S.continueMission : saved?.done ? S.replay : S.startMission, () => on.start(m), `mission-${m.id}`, 'primary small'));
+    })));
+}
+
 export function sessionScreen(concept: Concept, results: Attempt[], on: { again(): void; done(): void }) {
   const alone = results.filter((r) => r.done?.verdict === 'correct' && r.done.support === 'independent').length;
   return el('div', { className: 'screen dim', testid: 'session-done' },
@@ -173,16 +220,16 @@ export function noticeScreen(notice: Mission['notice'], close: () => void) {
     el('div', { className: 'notice' }, el('h2', {}, notice.title), ...notice.lines.map((l) => el('p', {}, l)), vi(notice.words), button(S.continueKey, close, 'notice-close', 'primary small')));
 }
 
-export function questHud(mission: Mission) {
+export function questHud() {
   const goal = el('p', { testid: 'goal' });
   const plan = el('p', { className: 'plan', testid: 'plan' });
   const prompt = el('div', { className: 'use', testid: 'use', hidden: true });
   const node = el('div', { className: 'quest', hidden: true }, el('div', { className: 'goal' }, el('b', {}, S.goal), goal, plan), prompt, el('div', { className: 'help' }, S.villageControls));
   return {
     node,
-    update(step: number, sentences: string[]) {
+    update(mission: Mission, step: number, sentences: string[]) {
       goal.textContent = mission.steps[step]?.goal ?? '';
-      plan.textContent = sentences[0] ? `My plan: ${sentences[0]}` : '';
+      plan.textContent = sentences[0] ? `You said: ${sentences[0]}` : '';
       plan.hidden = !sentences[0];
     },
     near(place: { label: string; x: number; y: number } | null, zoom: number) {

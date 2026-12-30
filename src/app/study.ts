@@ -1,10 +1,12 @@
 import { askHint, startAttempt, submit, type Attempt } from '../core/learning/attempt';
 import { shownAnswer } from '../core/learning/grade';
 import { emptyProgress, practiceOrder, dueForRetain, toRecord, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
+import { dayOf, recallCard, schedule, warmupPicks, warmupReady } from '../core/learning/schedule';
+import type { Question } from '../core/questions/types';
 import type { Concept, Exercise, Stage } from '../core/learning/types';
 import { findExercise, type LearningContent } from '../data/learningRepository';
 import type { ProgressRepository } from '../data/progressRepository';
-import { exerciseScreen, lessonScreen, notebookScreen, sessionScreen, skillTreeScreen, topicScreen } from '../ui/study';
+import { exerciseScreen, lessonScreen, notebookScreen, recallScreen, sessionScreen, skillTreeScreen, topicScreen, warmupEndScreen, welcomeScreen } from '../ui/study';
 
 export interface Screen {
   show(node: HTMLElement | null): void;
@@ -13,6 +15,11 @@ export interface Screen {
   good(): void;
   bad(): void;
 }
+
+/** Short rounds: the next round brings the exercises that are still open. */
+const ROUND = 6;
+/** Fighter XP for coming back to review. */
+const WARMUP_XP = 10;
 
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
 
@@ -72,7 +79,8 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
     });
   }
 
-  async function session(concept: Concept, exercises: Exercise[]): Promise<void> {
+  async function session(concept: Concept, pool: () => Exercise[]): Promise<void> {
+    const exercises = pool().slice(0, ROUND);
     const results: Attempt[] = [];
     for (const [i, ex] of exercises.entries()) {
       const a = await exercise(concept, ex, `${concept.name}  ${i + 1} / ${exercises.length}`, true);
@@ -80,7 +88,7 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
       results.push(a);
     }
     const again = await new Promise<boolean>((resolve) => screen.show(sessionScreen(concept, results, { again: () => resolve(true), done: () => resolve(false) })));
-    if (again) await session(concept, exercises);
+    if (again) await session(concept, pool);
   }
 
   function dojo(home: () => void) {
@@ -91,7 +99,7 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
         // New knowledge is always explained before it is asked about.
         if (!progress.lessons.includes(concept.id) && !(await lesson(concept, true))) return reopen();
         const pool = stage === 'retain' ? dueForRetain(concept, progress, Date.now()) : concept.exercises.filter((e) => e.stage === stage && !e.mission);
-        await session(concept, practiceOrder(pool, progress));
+        await session(concept, () => practiceOrder(pool, progress));
         reopen();
       };
       screen.show(topicScreen(concept, content.branches, progress, Date.now(), {
@@ -100,6 +108,64 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
         train: (stage) => void train(stage),
       }));
     };
+  }
+
+  const warmupState = () => (progress.warmup === dayOf(Date.now()) ? 'done' : warmupReady(progress, Date.now()) ? 'ready' : 'none');
+
+  /** A few old exercises before playing. The learner may always choose to do it later. */
+  async function warmup(home: () => void) {
+    const picks = warmupPicks(content.concepts, progress, Date.now());
+    if (!picks.length) return home();
+    const topics = [...new Set(picks.map((p) => p.concept.name))];
+    const go = await new Promise<boolean>((resolve) => screen.show(welcomeScreen(topics, picks.length, { start: () => resolve(true), later: () => resolve(false) })));
+    if (!go) return home();
+
+    const recall = recallCard(picks, Date.now());
+    if (recall) {
+      const remembered = await new Promise<boolean>((resolve) => screen.show(recallScreen(recall, false, {
+        done: resolve,
+        show: () => screen.show(recallScreen(recall, true, { show: () => undefined, done: resolve })),
+      })));
+      if (!remembered) await lesson(recall.concept, false, [recall.concept.lesson.indexOf(recall.card)]);
+    }
+    let alone = 0;
+    for (const [i, p] of picks.entries()) {
+      const a = await exercise(p.concept, p.exercise, `${p.concept.name}  ${i + 1} / ${picks.length}`, true);
+      if (!a) return home();
+      if (a.done?.verdict === 'correct' && a.done.support === 'independent') alone += 1;
+    }
+    const today = dayOf(Date.now());
+    progress.warmup = today;
+    progress.xp += WARMUP_XP;
+    save();
+    const tomorrow = [...schedule(progress.answers).values()].filter((c) => c.due === today + 1).length;
+    screen.show(warmupEndScreen(alone, picks.length, tomorrow, WARMUP_XP, home));
+  }
+
+  /** Battle Arena questions about topics learned in the Dojo, unsolved ones first. */
+  function arenaPool(): Question[] {
+    const learned = content.concepts.filter((c) => progress.lessons.includes(c.id));
+    return practiceOrder(learned.flatMap((c) => c.exercises.filter((e) => e.type === 'choice')), progress).map((e) => {
+      const { concept } = findExercise(content, e.id)!;
+      return {
+        id: e.id, conceptId: concept.id, category: concept.id.startsWith('vocabulary') ? 'vocabulary' : 'grammar',
+        focus: { name: concept.name, structure: '', task: e.task }, prompt: e.prompt, options: e.options!.map((o) => o.text),
+        answerIndex: e.options!.findIndex((o) => o.text === e.answers[0]), hint: e.hints[1], explanation: e.explain,
+      };
+    });
+  }
+
+  /** Answers given in the Arena count as evidence like any other. */
+  function recordArena(question: Question, result: { correct: boolean; power: number }, picks: number[], firstTry: boolean) {
+    const found = findExercise(content, question.id);
+    if (!found) return;
+    const { exercise: e, concept } = found;
+    progress.answers.push({
+      id: newId(), exerciseId: e.id, version: e.version, conceptId: concept.id, type: e.type, stage: e.stage,
+      answer: result.correct ? e.answers[0]! : question.options[picks.at(-1)!] ?? '', wrong: picks.map((i) => question.options[i]!),
+      verdict: result.correct ? 'correct' : 'incorrect', support: !result.correct ? 'revealed' : firstTry ? 'independent' : picks.length ? 'retry' : 'hint', at: Date.now(),
+    });
+    save();
   }
 
   function notebook(home: () => void) {
@@ -124,6 +190,6 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
     }));
   }
 
-  return { progress, save, lesson, exercise, dojo, notebook };
+  return { progress, save, lesson, exercise, dojo, notebook, warmup, warmupState, arenaPool, recordArena };
 }
 export type Study = ReturnType<typeof createStudy>;

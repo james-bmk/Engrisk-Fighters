@@ -44,10 +44,9 @@ describe('exercise content', () => {
   });
 
   it('never accepts the bare cues or the original sentence', () => {
-    for (const { concept, exercise: e } of all) {
-      if (e.cues) expect(grade(e, concept.checks, e.cues.join(' ')).verdict, e.id).toBe('incorrect');
-      if (e.source) expect(grade(e, concept.checks, e.source).verdict, e.id).toBe('incorrect');
-    }
+    const slipped = all.flatMap(({ concept, exercise: e }) =>
+      [e.cues?.filter((c) => c !== '?').join(' '), e.source].filter((t) => t && grade(e, concept.checks, t).verdict !== 'incorrect').map((t) => `${e.id}: ${t}`));
+    expect(slipped).toEqual([]);
   });
 
   it('shows a natural model answer without pattern symbols', () => {
@@ -58,7 +57,7 @@ describe('exercise content', () => {
     const topics = content.branches.flatMap((b) => b.topics);
     for (const c of content.concepts) expect(topics.map((t) => t.id)).toContain(c.id);
     for (const t of topics) for (const a of t.after ?? []) expect(topics.map((x) => x.id)).toContain(a);
-    for (const s of content.mission.steps.flatMap((x) => x.scenes)) {
+    for (const s of content.missions.flatMap((m) => m.steps).flatMap((x) => x.scenes)) {
       if ('exercise' in s) expect(findExercise(content, s.exercise), s.exercise).not.toBeNull();
       if ('lesson' in s) expect(content.concepts.some((c) => c.id === s.lesson)).toBe(true);
     }
@@ -133,6 +132,27 @@ describe('mistakes that must be caught and explained', () => {
     expect(g.verdict).toBe('incorrect');
     expect(g.feedback).toContain(says);
   });
+});
+
+describe('new topics', () => {
+  it.each([
+    ['ps-c1', 'watch', 'thêm -s'], ['ps-c2', "don't like", "doesn't"], ['ps-c2', "doesn't likes", 'giữ nguyên'], ['ps-c2', 'is not like', 'Bỏ am, is, are'],
+    ['pc-c1', 'cooking', 'thiếu am, is'], ['pc-c2', 'is runing', '-ing'], ['pc-c1', 'are cooking', 'He, she, it đi với is'],
+    ['pt-c1', 'clean', 'quá khứ'], ['pt-c2', 'buyed', 'quá khứ'], ['pt-c3', "didn't ate", 'giữ nguyên'], ['pt-c4', 'did you went', 'giữ nguyên'], ['pt-c1', 'was clean', 'Bỏ am, is'],
+    ['pt-m3', 'Why did you took the drum?', 'giữ nguyên'], ['pt-m3', 'Why you took the drum?', 'Did đứng trước'],
+    ['cm-c1', 'more taller than', 'một cách'], ['cm-c1', 'taller', 'than'], ['cm-c3', 'badder than', 'đặc biệt'], ['cm-c4', 'highest', 'the'],
+    ['pr-c1', 'on', 'in + tháng'], ['pr-c4', 'in', 'on + ngày'], ['v-donate-c', 'recycle', 'Hint'],
+  ])('%s explains "%s"', (id, answer, says) => {
+    const g = check(id, answer);
+    expect(g.verdict).toBe('incorrect');
+    expect(g.feedback).toContain(says);
+  });
+
+  it.each([
+    ['ps-c2', "doesn't like"], ['pc-c3', "'m not playing"], ['pt-c3', "didn't eat"], ['pt-m1', 'Last night, I saw the drum near the gate.'],
+    ['pt-m4', "The cat didn't break the drum!"], ['cm-a2', 'My bag is lighter than yours.'], ['pr-a2', 'The party starts at 7 on Saturday.'],
+    ['v-neighbour-c', 'neighbor'], ['v-popular-a', 'Popular'], ['pv-c7', 'Lunch is cooked at 11 every day.'],
+  ])('%s accepts "%s"', (id, answer) => expect(check(id, answer).verdict).toBe('correct'));
 });
 
 describe('uncertain answers', () => {

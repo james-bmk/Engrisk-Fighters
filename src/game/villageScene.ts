@@ -40,6 +40,8 @@ export class VillageScene extends Phaser.Scene {
   private night!: Phaser.GameObjects.Rectangle;
   private gate!: Phaser.GameObjects.Image;
   private robot!: Phaser.GameObjects.Image;
+  private cat!: Phaser.GameObjects.Image;
+  private drum!: Phaser.GameObjects.Image;
   private mia!: Phaser.GameObjects.Image;
   private lanterns: { post: Phaser.GameObjects.Image; light: Phaser.GameObjects.Image }[] = [];
   private clouds: Phaser.GameObjects.Image[] = [];
@@ -74,6 +76,8 @@ export class VillageScene extends Phaser.Scene {
     add('lantern-on', art.lantern(true));
     add('glow', art.glow(34, [255, 170, 70]));
     add('glow-blue', art.glow(24, [120, 230, 255]));
+    add('cat', art.cat());
+    add('drum', art.drum());
     add('mia', art.mia());
     add('robot-off', art.robot(false));
     add('robot-on', art.robot(true));
@@ -95,6 +99,8 @@ export class VillageScene extends Phaser.Scene {
     stand('board', 122, 88);
     this.robot = stand('robot-off', 190, 62);
     this.mia = stand('mia', 88, 109);
+    this.cat = stand('cat', 274, 169).setVisible(false);
+    this.drum = stand('drum', 104, 109).setVisible(false);
     for (const [x, y] of [[12, 76], [100, 74], [212, 70], [18, 168], [200, 172], [276, 72], [310, 74], [310, 128]] as const) stand('small-tree', x, y);
     for (const [x, y] of [[78, 72], [146, 172], [122, 170], [270, 172], [216, 160], [92, 164]] as const) stand('bush', x, y);
     for (let x = 10; x < 226; x += 20) stand('fence', x, 180);
@@ -125,6 +131,8 @@ export class VillageScene extends Phaser.Scene {
     this.gate.setTexture('gate0');
     this.robot.setTexture('robot-off').setY(62);
     this.mia.setY(109);
+    this.cat.setPosition(274, 169).setVisible(false);
+    this.drum.setVisible(false);
     this.night.setFillStyle(0x1a1450, 0.34);
     this.lanterns.forEach((l) => { l.post.setTexture('lantern-off'); l.light.setVisible(false); });
     this.clouds.forEach((c) => c.setVisible(false));
@@ -142,8 +150,13 @@ export class VillageScene extends Phaser.Scene {
     if (name === 'wake') {
       this.robot.setTexture('robot-on');
       if (!instant) this.burst(190, 50, 0x7ff5ff);
-    } else if (name === 'crystal' || name === 'key') {
-      if (!instant) this.burst(this.player.x, this.player.y - 16, name === 'key' ? 0xffd166 : 0xd58cff);
+    } else if (name === 'crystal' || name === 'key' || name === 'drum') {
+      if (!instant) this.burst(this.player.x, this.player.y - 16, name === 'crystal' ? 0xd58cff : 0xffd166);
+    } else if (name === 'cat') {
+      this.cat.setVisible(true);
+    } else if (name === 'drum-back') {
+      this.drum.setVisible(true);
+      this.cat.setPosition(120, 116);
     } else if (name === 'lanterns') {
       this.lanterns.forEach((l, i) => this.time.delayedCall(instant ? 0 : i * 130, () => {
         l.post.setTexture('lantern-on');

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { askHint, startAttempt, submit } from '../../src/core/learning/attempt';
 import { modelAnswer } from '../../src/core/learning/grade';
 import { emptyProgress, fighterLevel, forTeacher, masteryOf, practiceOrder, toRecord, toReview, type AnswerRecord } from '../../src/core/learning/progress';
+import { dayOf, schedule, warmupPicks, warmupReady } from '../../src/core/learning/schedule';
 import { effectsBefore, interact } from '../../src/core/mission/mission';
 import { findExercise, localLearningRepository } from '../../src/data/learningRepository';
 import { createLocalProgressRepository } from '../../src/data/progressRepository';
@@ -92,8 +93,7 @@ describe('local trial progress', () => {
   });
 });
 
-describe('mission', () => {
-  const m = content.mission;
+describe.each(content.missions)('mission $id', (m) => {
   it('moves on only at the right place and answers everywhere else', () => {
     m.steps.forEach((s, i) => {
       expect(interact(m, i, s.at).advance).toBe(true);
@@ -110,7 +110,43 @@ describe('mission', () => {
     }
   });
   it('restores world changes when a saved mission is opened again', () => {
-    expect(effectsBefore(m, 0)).toEqual([]);
-    expect(effectsBefore(m, 5)).toEqual(['crystal', 'key', 'wake', 'lanterns', 'gate', 'clouds']);
+    expect(effectsBefore(m, 0)).toEqual(m.start ?? []);
+    if (m.id === 'lantern-gate') expect(effectsBefore(m, 5)).toEqual(['crystal', 'key', 'wake', 'lanterns', 'gate', 'clouds']);
+  });
+});
+
+describe('review schedule', () => {
+  const at = (day: number) => new Date(2027, 0, 1 + day, 19).getTime();
+  const card = (...answers: AnswerRecord[]) => schedule(answers).get('gt-c1')!;
+  const start = dayOf(at(0));
+
+  it('comes back after 1, 3, 7, 14 and 30 days when remembered', () => {
+    const answers: AnswerRecord[] = [];
+    let day = 0;
+    for (const wait of [1, 3, 7, 14, 30, 30]) {
+      answers.push(record('gt-c1', { at: at(day) }));
+      expect(card(...answers).due).toBe(start + day + wait);
+      day += wait;
+    }
+  });
+  it('does not move up when practised early, and comes back tomorrow after needing help', () => {
+    const first = record('gt-c1', { at: at(0) });
+    expect(card(first, record('gt-c1', { at: at(0) }))).toMatchObject({ box: 1, due: start + 1 });
+    expect(card(first, record('gt-c1', { at: at(1), support: 'hint' }))).toMatchObject({ box: 0, due: start + 2 });
+  });
+  it('picks weak and due exercises first and skips what is not due', () => {
+    const p = { ...emptyProgress(), lessons: ['be-going-to'], answers: [record('gt-r1', { at: at(0) }), record('gt-c1', { at: at(0), support: 'retry' })] };
+    const picks = warmupPicks(content.concepts, p, at(1)).map((x) => x.exercise.id);
+    expect(picks).toHaveLength(5);
+    expect(picks.slice(0, 2)).toEqual(['gt-c1', 'gt-r1']);
+    expect(warmupPicks(content.concepts, p, at(0)).map((x) => x.exercise.id)).not.toContain('gt-r1');
+  });
+  it('mixes topics, never asks about unknown ones, and opens once on a new day', () => {
+    const p = { ...emptyProgress(), lessons: ['be-going-to', 'will-future', 'past-simple'], answers: [record('gt-r1', { at: at(0) })] };
+    const picks = warmupPicks(content.concepts, p, at(1));
+    expect(new Set(picks.map((x) => x.concept.id)).size).toBe(3);
+    expect(picks.some((x) => x.exercise.mission)).toBe(false);
+    expect(warmupPicks(content.concepts, emptyProgress(), at(1))).toEqual([]);
+    expect([warmupReady(p, at(0)), warmupReady(p, at(1)), warmupReady({ ...p, warmup: dayOf(at(1)) }, at(1))]).toEqual([false, true, false]);
   });
 });

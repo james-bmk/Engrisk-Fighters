@@ -22,6 +22,11 @@ Mở Preview URL trong Pull Request bằng Chrome hoặc Edge trên máy tính. 
 - [ ] Bấm Hint bốn lần: ba gợi ý rồi đáp án. Bài đó nằm trong Notebook và không tăng mastery.
 - [ ] Battle Arena vẫn chơi như Phase 1.
 
+## Daily Warm-up
+- [ ] Làm vài bài trong Dojo, hôm sau mở lại game: Mia mời ôn. Để thử ngay, đổi ngày của máy tính sang ngày mai rồi tải lại trang.
+- [ ] Bấm Later: nút Daily Warm-up nằm ở màn hình chính. Làm xong thì hôm đó không hỏi lại.
+- [ ] Học xong một chủ điểm ở Dojo rồi vào Battle Arena: câu hỏi đầu tiên thuộc chủ điểm đó.
+
 ## Quan sát học sinh
 1. Em có tự đọc bảng thông báo để tìm đồ không, hay đi thử từng chỗ?
 2. Chỗ nào em bỏ qua không đọc?

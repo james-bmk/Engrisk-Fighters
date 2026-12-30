@@ -27,6 +27,9 @@ Không thêm dependency. Combat Engine không đổi.
 ### Thêm chủ điểm mới
 Chép một file trong `content/learning/`, sửa `id` cho trùng `id` trong `skill-tree.json`, chạy `npm test`. Test tự kiểm tra mọi đáp án được chấp nhận, không đáp án nào vi phạm luật của chính nó, và gợi ý thô không được chấm đúng.
 
+### Lịch ôn và từ vựng
+`schedule.ts` tính lịch Leitner trực tiếp từ lịch sử trả lời nên không cần lưu thêm dữ liệu. `vocabulary.ts` tự tạo ba bài cho mỗi từ trong `content/vocabulary.json`; thêm từ mới cần có `example` chứa đúng từ đó và `use` là câu mới có `_____`.
+
 ### Dữ liệu tạm và Phase 3
 Tiến trình nằm trong `localStorage` (`engrisk-fighters:trial-progress:v1`), chấm ở client, học sinh sửa được, nên **không phải hồ sơ chính thức**. Mỗi bài xong là một `AnswerRecord` có id riêng, phiên bản câu hỏi, câu trả lời, các lần sai, kết quả và mức trợ giúp, khớp với `answer_history`. Phase 3 thay ProgressRepository bằng bản Supabase và chuyển chấm lên server.
 

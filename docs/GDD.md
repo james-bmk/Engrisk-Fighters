@@ -19,9 +19,9 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 ## A3. Ba chế độ
 | Chế độ | Vai trò | Phase 2A |
 | --- | --- | --- |
-| Adventure | Khám phá, dùng tiếng Anh để hoàn thành nhiệm vụ | Nhiệm vụ "The Lantern Gate" |
-| Dojo | Chọn chủ điểm, học và luyện, không cần đánh nhau | Skill Tree, 4 chủ điểm, 4 dạng bài |
-| Battle Arena | Vận dụng qua chiến đấu | Giữ nguyên Phase 1 |
+| Adventure | Khám phá, dùng tiếng Anh để hoàn thành nhiệm vụ | Hai nhiệm vụ: The Lantern Gate, The Golden Drum |
+| Dojo | Chọn chủ điểm, học và luyện, không cần đánh nhau | Skill Tree, 10 chủ điểm, 4 dạng bài |
+| Battle Arena | Vận dụng qua chiến đấu | Combat như Phase 1; cứ hai câu thì một câu lấy từ chủ điểm đã học ở Dojo |
 
 ## A4. Nhiệm vụ "The Lantern Gate"
 1. Mia hỏi kế hoạch. Học *be going to*, tự viết kế hoạch; câu đó hiện trên màn hình suốt nhiệm vụ.
@@ -30,6 +30,12 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 4. Robot chỉ hiểu câu bị động. Viết đúng thì đèn lồng sáng, cổng mở.
 5. Mây đen kéo tới: dùng *be going to* cho dự đoán (ngữ cảnh mới), rồi trời mưa thật.
 6. Lễ hội bắt đầu: Lantern Badge, Fighter XP và danh sách câu em đã viết.
+
+### Nhiệm vụ "The Golden Drum"
+Trống vàng biến mất sau lễ hội. Em dùng Past Simple để kể điều đã thấy, sửa bộ nhớ của robot, đọc bản báo cáo để lần theo con mèo, hỏi mèo vì sao lấy trống, rồi báo lại cho Mia.
+
+### Daily Warm-up
+Lần đầu mở game trong ngày (khi đã học từ hôm trước), Mia mời em ôn: một câu nói to từ trí nhớ, rồi tối đa 5 bài. Có nút Later, không ép. Bài chọn theo thứ tự: đến hạn và yếu nhất trước, trộn nhiều chủ điểm. Lịch: 1, 3, 7, 14, 30 ngày; cần trợ giúp thì lùi hai bậc và quay lại ngày mai. Không có streak hay hình phạt khi bỏ một ngày. Thưởng 10 Fighter XP.
 
 ## A5. English Mastery tách khỏi Fighter Level
 Learn → Recognize → Build → Use → Remember. Mỗi bước giữa cần **2 bài khác nhau tự làm đúng ngay lần đầu, không gợi ý**. Remember: tự gõ đúng lại một bài sau ít nhất 3 ngày không gặp nó. Đúng sau gợi ý, đúng sau khi sửa và đã xem đáp án đều được ghi riêng, không tính là thành thạo. Trả lời sai không làm mất gì. Fighter XP chỉ đến từ nhiệm vụ và trận đấu.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (chờ duyệt)
+- Daily Warm-up khi mở game vào ngày mới, theo lịch 1, 3, 7, 14, 30 ngày.
+- 5 chủ điểm mới (Present Simple, Present Continuous, Past Simple, Comparatives, At/On/In), luyện 20 từ vựng, thêm bài cho 4 chủ điểm cũ.
+- Nhiệm vụ thứ hai "The Golden Drum". Battle Arena hỏi kiến thức đã học trong Dojo.
+
 ## 0.2.0 (Phase 2A, chờ duyệt)
 - Main Menu ba chế độ: Adventure, Dojo, Battle Arena.
 - Adventure Mission "The Lantern Gate" trên bản đồ pixel art mới.

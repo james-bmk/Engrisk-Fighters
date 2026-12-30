@@ -16,7 +16,7 @@ import { el } from './ui/dom';
 import { createHud } from './ui/hud';
 import { challengeScreen, menuScreen, pauseScreen, resultsScreen } from './ui/screens';
 import { createSound } from './ui/sound';
-import { homeScreen, questHud } from './ui/study';
+import { homeScreen, missionList, questHud } from './ui/study';
 
 /** Fighter XP for finishing a match. It never changes English mastery. */
 const MATCH_XP = { win: 20, other: 10 };
@@ -29,7 +29,17 @@ async function start() {
   const params = new URLSearchParams(location.search);
   const seed = Number(params.get('seed')) || Date.now();
   // One picker per browser session, so questions do not repeat across rematches.
-  const nextQuestion = createPicker(content, createRng(seed));
+  const basicQuestion = createPicker(content, createRng(seed));
+  let turn = 0;
+  const asked = new Set<string>();
+  /** Every other question comes from topics learned in the Dojo, once there are any. */
+  const nextQuestion = () => {
+    const pool = study.arenaPool();
+    const question = turn++ % 2 === 0 ? pool.find((q) => !asked.has(q.id)) : undefined;
+    if (!question) return basicQuestion();
+    asked.add(question.id);
+    return question;
+  };
   const budget = params.get('questions');
   const settings: Settings = {
     difficulty: 'easy',
@@ -41,7 +51,7 @@ async function start() {
   const input = createKeyboardInput();
   const sound = createSound();
   const hud = createHud();
-  const quest = questHud(learning.mission);
+  const quest = questHud();
   const layer = el('div');
   const cover = el('div');
   const game = el('div', { id: 'game' });
@@ -107,9 +117,10 @@ async function start() {
     scene.resetEffects();
     world('village');
     village.reset(['wake', 'lanterns', 'gate']);
-    screen.show(homeScreen(progress, learning.concepts, progress.mission[learning.mission.id]?.done ? learning.mission.badge : null, sound.enabled, {
+    screen.show(homeScreen(progress, learning.concepts, learning.missions.filter((m) => progress.mission[m.id]?.done).map((m) => m.badge), study.warmupState(), sound.enabled, {
       open(mode) {
-        if (mode === 'adventure') adventure.start();
+        if (mode === 'adventure') screen.show(missionList(learning.missions, progress, { start: (m) => adventure.start(m), back: home }));
+        else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
         else if (mode === 'notebook') study.notebook(home);
         else menu();
@@ -161,6 +172,7 @@ async function start() {
       answer(index) {
         controller?.answer(index);
         const result = controller?.challenge?.result;
+        if (result) study.recordArena(c.question, result, controller!.challenge!.wrongPicks, result.power === 1);
         sound.beep(result?.correct ? 660 : 300, 160, 'square', result?.correct ? 990 : 260);
         renderChallenge();
       },
@@ -187,7 +199,11 @@ async function start() {
   };
 
   const scene = new ArenaScene({
-    ready: () => home(),
+    ready: () => {
+      home();
+      // The first thing after opening the game on a new day.
+      if (study.warmupState() === 'ready') void study.warmup(home);
+    },
     controller: () => controller,
     paused: () => paused,
     tick() {

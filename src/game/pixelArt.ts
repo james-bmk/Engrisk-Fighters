@@ -164,17 +164,40 @@ export const blazeFrames = (): Record<string, Canvas> =>
 export const mia = () => sprite([...MIA_ROWS, ...LEGS.down[0]!], MIA);
 export const robot = (awake: boolean) => sprite(ROBOT_ROWS, awake ? ROBOT_ON : ROBOT);
 
+const CAT_ROWS = [
+  '..kk......kk....',
+  '.kook....kook...',
+  '.koookkkkoook...',
+  '.kooooooooook...',
+  '.kokkoookkook...',
+  '.koooowoooook.k.',
+  '..kowwwwwook.kok',
+  '...kkkkkkkkkkook',
+  '..koooowoooooook',
+  '.koobooboobooook',
+  '.kwwoooooooowwk.',
+  '..kkkkkkkkkkkk..',
+];
+const CAT: Colors = { k: '#2a1838', o: '#f0a04b', w: '#fff1d6', b: '#c26f2e' };
+export const cat = () => sprite(CAT_ROWS, CAT);
+export const drum = () => canvas(18, 16, (c) => {
+  const px = (x: number, y: number, color: string, w: number, h: number) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
+  px(1, 1, '#2a1838', 16, 14); px(2, 2, '#fff1d6', 14, 3); px(2, 5, '#ffd166', 14, 9); px(2, 5, '#fff0a8', 3, 9); px(13, 5, '#d99a3a', 3, 9);
+  px(2, 6, '#c22f3a', 14, 1); px(2, 12, '#c22f3a', 14, 1); for (const x of [4, 8, 12]) px(x, 7, '#c22f3a', 1, 5);
+});
+
 /** Head and shoulders for the dialogue box. */
 export function portrait(who: string): Canvas {
   const [rows, colors, bg] = who === 'Mia' ? [MIA_ROWS, MIA, '#24506b'] as const
     : who === 'Robot' ? [ROBOT_ROWS.slice(2, 18), ROBOT_ON, '#3a2b5e'] as const
+    : who === 'Cat' ? [CAT_ROWS, CAT, '#2f5d50'] as const
     : [BLAZE_ROWS.down, BLAZE, '#5a2a4d'] as const;
   return canvas(24, 20, (c) => {
     c.fillStyle = bg;
     c.fillRect(0, 0, 24, 20);
     c.fillStyle = 'rgba(255,255,255,0.10)';
     for (let i = 0; i < 24; i++) c.fillRect(i, 19 - ((i * 7) % 11), 1, 20);
-    c.drawImage(sprite([...rows], colors), who === 'Robot' ? 2 : 4, 4);
+    c.drawImage(sprite([...rows], colors), who === 'Robot' ? 2 : 4, who === 'Cat' ? 8 : 4);
   });
 }
 

@@ -1,0 +1,452 @@
+{
+  "id": "comparatives",
+  "name": "Comparatives",
+  "summary": "So sánh: cao hơn, nhanh hơn, nhanh nhất.",
+  "lesson": [
+    {
+      "title": "Bigger, faster, stronger",
+      "text": "Tiếng Việt mình thêm \"hơn\" ở sau. Tiếng Anh thêm -er vào từ ngắn. Rồi thêm than + thứ em so sánh.",
+      "parts": [
+        {
+          "text": "Blaze",
+          "role": "who"
+        },
+        {
+          "text": "is",
+          "role": "extra"
+        },
+        {
+          "text": "faster",
+          "role": "verb"
+        },
+        {
+          "text": "than",
+          "role": "extra"
+        },
+        {
+          "text": "Volt",
+          "role": "what"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Blaze is faster than Volt.",
+          "vi": "Blaze nhanh hơn Volt."
+        }
+      ]
+    },
+    {
+      "title": "Long words use \"more\"",
+      "text": "Từ dài thì không thêm -er. Em đặt more ở trước.",
+      "examples": [
+        {
+          "en": "This phone is more expensive than that one.",
+          "vi": "Điện thoại này đắt hơn cái kia."
+        }
+      ],
+      "mistake": {
+        "wrong": "She is more taller than me.",
+        "right": "She is taller than me.",
+        "why": "taller đã là \"cao hơn\" rồi, không thêm more nữa."
+      }
+    },
+    {
+      "title": "Watch the spelling",
+      "text": "big thành bigger (hai chữ g). happy thành happier (y đổi thành i).\nHai từ đặc biệt:",
+      "examples": [
+        {
+          "en": "good, better",
+          "vi": "tốt, tốt hơn"
+        },
+        {
+          "en": "bad, worse",
+          "vi": "tệ, tệ hơn"
+        }
+      ]
+    },
+    {
+      "title": "The best of all",
+      "text": "Muốn nói \"nhất\": the + từ ngắn thêm -est, hoặc the most + từ dài.",
+      "examples": [
+        {
+          "en": "He is the tallest boy in my class.",
+          "vi": "Cậu ấy cao nhất lớp tớ."
+        },
+        {
+          "en": "It is the most popular game.",
+          "vi": "Đó là trò chơi phổ biến nhất."
+        },
+        {
+          "en": "She is the best player.",
+          "vi": "Bạn ấy là người chơi giỏi nhất."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "avoid": "{more|most} {$comp}",
+      "say": "Chỉ dùng một cách thôi: thêm vào đuôi từ, hoặc đặt more, most ở trước."
+    },
+    {
+      "needs": "$comp",
+      "say": "Từ so sánh chưa đúng. \"Hơn\": từ ngắn thêm -er, từ dài đặt more ở trước. \"Nhất\": -est hoặc most. good và bad là từ đặc biệt."
+    },
+    {
+      "needs": "$full",
+      "say": "Nói \"hơn\" thì cần than ở sau. Nói \"nhất\" thì cần the ở trước."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "cm-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "An elephant is _____ than a horse.",
+      "options": [
+        {
+          "text": "bigger",
+          "why": "Đúng rồi! big thêm -er, viết hai chữ g."
+        },
+        {
+          "text": "biger",
+          "why": "Phải viết hai chữ g: bigger."
+        },
+        {
+          "text": "more big",
+          "why": "big là từ ngắn, nên thêm -er."
+        },
+        {
+          "text": "biggest",
+          "why": "\"biggest\" là to nhất. Ở đây có \"than\" nên cần \"hơn\"."
+        }
+      ],
+      "answers": [
+        "bigger"
+      ],
+      "hints": [
+        "Có \"than\", tức là so sánh \"hơn\".",
+        "Từ ngắn thêm -er.",
+        "big viết đôi chữ g."
+      ],
+      "explain": "bigger than: to hơn."
+    },
+    {
+      "id": "cm-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "This book is _____ than that one.",
+      "options": [
+        {
+          "text": "interestinger",
+          "why": "Từ dài không thêm -er."
+        },
+        {
+          "text": "more interesting",
+          "why": "Đúng rồi! interesting là từ dài."
+        },
+        {
+          "text": "most interesting",
+          "why": "most là \"nhất\". Ở đây cần \"hơn\"."
+        },
+        {
+          "text": "interesting",
+          "why": "Có \"than\" thì phải nói \"hơn\"."
+        }
+      ],
+      "answers": [
+        "more interesting"
+      ],
+      "hints": [
+        "interesting là từ dài.",
+        "more + từ dài + than.",
+        "Tìm câu có \"more\"."
+      ],
+      "explain": "more interesting than: thú vị hơn."
+    },
+    {
+      "id": "cm-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Who is the tallest?",
+      "prompt": "Nam is taller than Minh. Minh is taller than Huy.",
+      "options": [
+        {
+          "text": "Minh",
+          "why": "Minh thấp hơn Nam."
+        },
+        {
+          "text": "Huy",
+          "why": "Huy thấp nhất."
+        },
+        {
+          "text": "Nam",
+          "why": "Đúng rồi! Nam cao hơn Minh, mà Minh cao hơn Huy."
+        },
+        {
+          "text": "We do not know.",
+          "why": "Em so từng cặp là biết được đấy."
+        }
+      ],
+      "answers": [
+        "Nam"
+      ],
+      "hints": [
+        "Vẽ ba bạn ra giấy thử xem.",
+        "taller than: cao hơn.",
+        "Nam cao hơn Minh."
+      ],
+      "explain": "Nam cao hơn Minh, Minh cao hơn Huy, nên Nam cao nhất."
+    },
+    {
+      "id": "cm-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "She is _____ student in my class.",
+      "options": [
+        {
+          "text": "the goodest",
+          "why": "good là từ đặc biệt: the best."
+        },
+        {
+          "text": "better",
+          "why": "better là \"giỏi hơn\". Ở đây là \"nhất\"."
+        },
+        {
+          "text": "the most good",
+          "why": "good là từ đặc biệt: the best."
+        },
+        {
+          "text": "the best",
+          "why": "Đúng rồi! good thành the best: giỏi nhất."
+        }
+      ],
+      "answers": [
+        "the best"
+      ],
+      "hints": [
+        "Câu này nói \"giỏi nhất lớp\".",
+        "good là từ đặc biệt.",
+        "good, better, the ...?"
+      ],
+      "explain": "the best: giỏi nhất."
+    },
+    {
+      "id": "cm-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Compare. Add \"than\".",
+      "prompt": "My brother is _____ (tall) me.",
+      "answers": [
+        "taller than"
+      ],
+      "slots": {
+        "comp": "taller",
+        "full": "taller than"
+      },
+      "hints": [
+        "Anh trai \"cao hơn\" em.",
+        "Từ ngắn: thêm -er, rồi than.",
+        "Viết 2 từ."
+      ],
+      "explain": "taller than me: cao hơn tớ."
+    },
+    {
+      "id": "cm-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Compare. Add \"than\".",
+      "prompt": "Health is _____ (important) money.",
+      "answers": [
+        "more important than"
+      ],
+      "slots": {
+        "comp": "more important",
+        "full": "more important than"
+      },
+      "hints": [
+        "Sức khỏe \"quan trọng hơn\" tiền.",
+        "Từ dài: more + từ đó + than.",
+        "Viết 3 từ."
+      ],
+      "explain": "more important than: quan trọng hơn."
+    },
+    {
+      "id": "cm-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Compare. Add \"than\".",
+      "prompt": "Today the weather is _____ (bad) yesterday.",
+      "answers": [
+        "worse than"
+      ],
+      "slots": {
+        "comp": "worse",
+        "full": "worse than"
+      },
+      "hints": [
+        "Hôm nay thời tiết \"tệ hơn\".",
+        "bad là từ đặc biệt.",
+        "bad đổi thành \"w...\", rồi thêm than."
+      ],
+      "explain": "bad thành worse: worse than yesterday."
+    },
+    {
+      "id": "cm-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Say who is number one.",
+      "prompt": "Mount Everest is _____ (high) mountain in the world.",
+      "answers": [
+        "the highest"
+      ],
+      "slots": {
+        "comp": "highest",
+        "full": "the highest"
+      },
+      "hints": [
+        "Núi này \"cao nhất\".",
+        "the + từ ngắn thêm -est.",
+        "Viết 2 từ, bắt đầu bằng \"the\"."
+      ],
+      "explain": "the highest: cao nhất."
+    },
+    {
+      "id": "cm-c5",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Compare two things.",
+      "prompt": "So sánh hai con vật. Thêm các từ còn thiếu.",
+      "cues": [
+        "cats",
+        "small",
+        "tigers"
+      ],
+      "answers": [
+        "Cats are smaller than tigers"
+      ],
+      "must": [
+        "cats",
+        "tigers"
+      ],
+      "slots": {
+        "comp": "smaller",
+        "full": "smaller than"
+      },
+      "hints": [
+        "Mèo \"nhỏ hơn\" hổ.",
+        "Cái gì + are + từ có -er + than + cái gì.",
+        "Đừng quên \"are\" và \"than\"."
+      ],
+      "explain": "Cats are smaller than tigers: mèo nhỏ hơn hổ."
+    },
+    {
+      "id": "cm-a1",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite the sentence. Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"Volt\". Đổi \"nhanh\" thành \"chậm\".",
+      "source": "Blaze is faster than Volt.",
+      "answers": [
+        "Volt is slower than Blaze"
+      ],
+      "must": [
+        "Volt",
+        "Blaze"
+      ],
+      "slots": {
+        "comp": "slower",
+        "full": "slower than"
+      },
+      "hints": [
+        "Blaze nhanh hơn, vậy Volt thế nào?",
+        "Trái nghĩa của fast (nhanh) là slow (chậm).",
+        "Volt is + từ có -er + than + Blaze."
+      ],
+      "explain": "Blaze nhanh hơn Volt, tức là Volt chậm hơn Blaze."
+    },
+    {
+      "id": "cm-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite the sentence. Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"My bag\". Đổi \"nặng\" thành \"nhẹ\".",
+      "source": "Your bag is heavier than my bag.",
+      "answers": [
+        "My bag is lighter than {your bag|yours}"
+      ],
+      "must": [
+        "my bag",
+        "{your bag|yours}"
+      ],
+      "slots": {
+        "comp": "lighter",
+        "full": "lighter than"
+      },
+      "hints": [
+        "Cặp của bạn nặng hơn, vậy cặp của em thế nào?",
+        "Trái nghĩa của heavy (nặng) là light (nhẹ).",
+        "My bag is + từ có -er + than + ..."
+      ],
+      "explain": "Cặp cậu nặng hơn, tức là cặp tớ nhẹ hơn: My bag is lighter than your bag."
+    },
+    {
+      "id": "cm-a3",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Say which one is number one.",
+      "prompt": "Theo em, tiếng Anh là môn thú vị nhất. Viết câu nói điều đó.",
+      "cues": [
+        "English",
+        "interesting",
+        "subject"
+      ],
+      "answers": [
+        "English is the most interesting subject {|of all|at school|at my school|for me|to me}",
+        "I think {that |}English is the most interesting subject"
+      ],
+      "must": [
+        "subject"
+      ],
+      "slots": {
+        "comp": "most interesting",
+        "full": "the most interesting"
+      },
+      "checks": [
+        {
+          "needs": "{is|are}",
+          "say": "Câu còn thiếu \"is\"."
+        },
+        {
+          "needs": "$comp",
+          "say": "\"Thú vị nhất\": interesting là từ dài, nên đặt most ở trước."
+        },
+        {
+          "needs": "$full",
+          "say": "Nói \"nhất\" thì cần the ở trước."
+        }
+      ],
+      "hints": [
+        "Câu này nói \"nhất\".",
+        "the most + từ dài.",
+        "Đừng quên \"is\" và \"the\"."
+      ],
+      "explain": "the most interesting subject: môn thú vị nhất."
+    }
+  ]
+}

@@ -70,7 +70,7 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
     { className: 'card' },
     el('h2', {}, S.challengeTitle[question.category]),
     ...(question.focus
-      ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${S.useStructure}: ${question.focus.structure}`)]
+      ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${question.focus.task ?? `${S.useStructure}: ${question.focus.structure}`}`)]
       : []),
     el('p', { className: 'prompt', testid: 'prompt' }, question.prompt),
     el('div', { className: 'options' }, ...options),

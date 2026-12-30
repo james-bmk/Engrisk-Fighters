@@ -84,7 +84,7 @@ p.vi, .vi { font: 500 16px/1.5 var(--text); color: #d6d0f5; text-align: left; al
 .mode.arena i { box-shadow: 0 0, 3px 3px, 6px 6px, 9px 9px, 12px 12px, 15px 15px, 18px 18px, 24px 24px, 27px 0, 24px 3px, 21px 6px, 18px 9px, 15px 12px, 12px 15px, 9px 18px, 3px 24px, 6px 21px, 21px 21px, 3px 18px, 24px 18px, 9px 24px, 18px 24px; }
 .status { background: rgba(16, 9, 44, 0.8); padding: 8px 18px; gap: 20px; }
 
-.page { background: #1a1240 repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 6px); justify-content: flex-start; padding: 14px 26px; }
+.page { background: #1a1240 repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 6px); justify-content: flex-start; padding: 9px 26px; }
 .page header { display: flex; align-items: center; gap: 18px; align-self: stretch; }
 .page header h1 { font-size: 24px; white-space: nowrap; text-shadow: 2px 2px 0 #7a1f10; }
 .page header span { margin-left: auto; color: #c5bcf0; }
@@ -163,3 +163,8 @@ textarea { align-self: stretch; font: 500 14px/1.4 var(--text); color: #fff; bac
 .vi { white-space: pre-line; }
 .example b, .source, .speech p, .task, .cues span, .parts span, .option, .node b, button.primary { font-weight: 700; }
 .task { font-weight: 500; }
+.welcome { display: flex; gap: 20px; align-items: center; } .welcome > div { display: flex; flex-direction: column; gap: 8px; } .welcome .muted { text-align: left; }
+.done-today { background: rgba(16, 9, 44, 0.8); padding: 6px 16px; }
+.missions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: stretch; margin-top: 12px; }
+.missions .branch { padding: 20px 22px; gap: 10px; } .missions h2 { font-size: 22px; } .missions p { text-align: left; } .missions small { color: #a79fd0; } .missions button { align-self: flex-start; margin-top: 6px; }
+.missions .gold:empty { display: none; }

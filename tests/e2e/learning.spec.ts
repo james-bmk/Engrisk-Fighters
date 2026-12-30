@@ -49,6 +49,7 @@ const lesson = async (page: Page) => {
 test('Adventure: the whole mission, from the first talk to the reward', async ({ page }) => {
   const errors = await open(page);
   await page.getByTestId('mode-adventure').click();
+  await page.getByTestId('mission-lantern-gate').click();
   await expect(page.getByTestId('goal')).toContainText('Mia');
 
   await walkTo(page, 'mia', [[95, 119]]);
@@ -112,6 +113,7 @@ test('Adventure keeps the finished steps after closing the page, and Esc pauses 
   });
   await page.reload();
   await page.getByTestId('mode-adventure').click();
+  await page.getByTestId('mission-lantern-gate').click();
   await expect(page.getByTestId('goal')).toContainText('crystal');
   await walkTo(page, 'mia', [[95, 119]]);
   await page.keyboard.press('Escape');
@@ -127,7 +129,7 @@ test('Adventure keeps the finished steps after closing the page, and Esc pauses 
 test('Dojo: a new topic is explained first, then all four exercise types work', async ({ page }) => {
   const errors = await open(page);
   await page.getByTestId('mode-dojo').click();
-  await expect(page.getByTestId('topic-past-simple')).toContainText('Coming Soon');
+  await expect(page.getByTestId('topic-present-perfect')).toContainText('Coming Soon');
   await page.getByTestId('topic-be-going-to').click();
   await page.getByTestId('train-recognize').click();
   await lesson(page);
@@ -185,4 +187,107 @@ test('Dojo: a new topic is explained first, then all four exercise types work', 
   await page.getByTestId('quit').click();
   await expect(page.getByTestId('review-list').locator('li')).toHaveCount(1);
   expect(errors).toEqual([]);
+});
+
+/** Puts the player next to a place. The first mission already proves that walking works. */
+async function goTo(page: Page, place: string, x: number, y: number) {
+  await page.evaluate(([x, y]) => window.__test.teleport(x, y), [x, y] as const);
+  await expect.poll(async () => (await page.evaluate(() => window.__test.village())).near).toBe(place);
+  await page.keyboard.press('KeyE');
+}
+
+test('Adventure: the second mission can be finished', async ({ page }) => {
+  const errors = await open(page);
+  await page.getByTestId('mode-adventure').click();
+  await page.getByTestId('mission-golden-drum').click();
+  await goTo(page, 'mia', 95, 118);
+  await talk(page, 2);
+  await lesson(page);
+  await type(page, 'I saw the drum at the gate last night.');
+  await page.getByTestId('continue').click();
+  await talk(page, 1);
+  await goTo(page, 'robot', 186, 70);
+  await talk(page, 1);
+  await type(page, 'taked');
+  await expect(page.getByTestId('feedback')).toContainText('quá khứ');
+  await type(page, 'took');
+  await page.getByTestId('continue').click();
+  await talk(page, 1);
+  await goTo(page, 'board', 121, 98);
+  await page.getByTestId('notice-close').click();
+  await goTo(page, 'barrels', 285, 164);
+  await expect(page.getByTestId('speech')).toContainText('the drum is not here');
+  await talk(page, 1);
+  await goTo(page, 'tree', 287, 106);
+  await talk(page, 1);
+  await goTo(page, 'barrels', 285, 164);
+  await talk(page, 1);
+  await lesson(page);
+  await type(page, 'Why did you take the drum?');
+  await page.getByTestId('continue').click();
+  await talk(page, 2);
+  await goTo(page, 'mia', 95, 118);
+  await talk(page, 1);
+  await type(page, "The cat didn't break the drum.");
+  await page.getByTestId('continue').click();
+  await talk(page, 2);
+  await expect(page.getByTestId('mission-done')).toContainText('Detective Badge');
+  expect(errors).toEqual([]);
+});
+
+const DAY = 86_400_000;
+const seedProgress = (page: Page, daysAgo: number) =>
+  page.evaluate((at) => {
+    const record = (exerciseId: string, type: string, stage: string, support: string) => ({
+      id: exerciseId, exerciseId, version: 1, conceptId: 'be-going-to', type, stage, answer: '', wrong: [], verdict: 'correct', support, at });
+    localStorage.setItem('engrisk-fighters:trial-progress:v1', JSON.stringify({
+      lessons: ['be-going-to'], xp: 0, mission: {}, answers: [record('gt-c1', 'gap', 'construct', 'hint'), record('gt-r1', 'choice', 'recognize', 'independent')] }));
+  }, Date.now() - daysAgo * DAY);
+
+test('Daily Warm-up opens on a new day, can be postponed, and is done once a day', async ({ page }) => {
+  const errors = await open(page);
+  await expect(page.getByTestId('open-warmup')).toHaveCount(0);
+  await seedProgress(page, 1);
+  await page.reload();
+  await expect(page.getByTestId('welcome')).toContainText('Be going to');
+  await page.getByTestId('warmup-later').click();
+  await page.getByTestId('open-warmup').click();
+  await page.getByTestId('warmup-start').click();
+  await page.getByTestId('recall-show').click();
+  await page.getByTestId('recall-yes').click();
+  // The exercise that needed a hint yesterday comes first.
+  await type(page, 'is going to visit');
+  await expect(page.getByTestId('verdict')).toContainText('alone');
+  await page.getByTestId('continue').click();
+  for (let i = 0; i < 4; i++) {
+    for (let h = 0; h < 4; h++) await page.getByTestId('hint').click();
+    await page.getByTestId('continue').click();
+  }
+  await expect(page.getByTestId('warmup-end')).toContainText('1 of 5');
+  await expect(page.getByTestId('warmup-end')).toContainText('+10 XP');
+  await page.getByTestId('warmup-close').click();
+  await expect(page.getByTestId('warmup-done')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('home')).toBeVisible();
+  await expect(page.getByTestId('welcome')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('Battle Arena asks about a topic learned in the Dojo and records the answer', async ({ page }) => {
+  await open(page);
+  await seedProgress(page, 0);
+  await page.reload();
+  await page.getByTestId('mode-arena').click();
+  await page.getByTestId('play').click();
+  await expect.poll(async () => page.evaluate(() => window.__test.state().phase)).toBe('fight');
+  await page.evaluate(() => window.__test.fillUltimate());
+  await expect(async () => {
+    await page.keyboard.press('KeyU');
+    await expect(page.getByTestId('challenge')).toBeVisible({ timeout: 300 });
+  }).toPass();
+  await expect(page.getByTestId('focus')).toContainText('Be going to');
+  const index = await page.evaluate(() => window.__test.challenge().question.answerIndex);
+  await page.getByTestId(`option-${index}`).click();
+  await expect(page.getByTestId('feedback')).toContainText('100%');
+  expect(await page.evaluate(() => window.__test.progress().answers.at(-1))).toMatchObject({ exerciseId: 'gt-r2', support: 'independent' });
 });

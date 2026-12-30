@@ -7,7 +7,7 @@ import type { Screen, Study } from './study';
 
 /** Runs the mission: walking, talking, and turning finished exercises into world changes. */
 export function createAdventure(content: LearningContent, study: Study, village: VillageScene, hud: ReturnType<typeof questHud>, screen: Screen, go: { home(): void; dojo(): void; arena(): void }) {
-  const mission: Mission = content.mission;
+  let mission: Mission = content.missions[0]!;
   let active = false;
   let busy = false;
   let paused = false;
@@ -17,10 +17,10 @@ export function createAdventure(content: LearningContent, study: Study, village:
 
   const state = () => (study.progress.mission[mission.id] ??= { step: 0, done: false, sentences: [] });
   const refresh = () => {
-    hud.update(state().step, state().sentences);
+    hud.update(mission, state().step, state().sentences);
     // The arrow points at people and signs only. Finding hidden things needs reading.
-    const at = mission.steps[state().step]?.at ?? null;
-    village.setTarget(at === 'bridge' || at === 'tree' ? null : at);
+    const goal = mission.steps[state().step];
+    village.setTarget(goal && !goal.hidden ? goal.at : null);
   };
 
   function say(scene: { who: string; say: string; vi?: string }): Promise<void> {
@@ -89,8 +89,9 @@ export function createAdventure(content: LearningContent, study: Study, village:
     use,
     stop,
     canMove: () => active && !busy && !paused,
-    start() {
+    start(chosen: Mission) {
       stop();
+      mission = chosen;
       active = true;
       village.reset(effectsBefore(mission, state().step));
       hud.node.hidden = false;

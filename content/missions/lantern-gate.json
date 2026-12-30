@@ -1,6 +1,8 @@
 {
   "id": "lantern-gate",
   "name": "The Lantern Gate",
+  "about": "The festival starts tonight, but the gate is closed.",
+  "practises": "Be going to, Passive",
   "xp": 100,
   "replayXp": 20,
   "badge": "Lantern Badge",
@@ -10,77 +12,177 @@
       "goal": "Talk to Mia, the inventor.",
       "at": "mia",
       "scenes": [
-        { "who": "Mia", "say": "Blaze! You are here! The Lantern Festival starts tonight.", "vi": "Blaze! Cậu đây rồi! Lễ hội Đèn lồng bắt đầu tối nay." },
-        { "who": "Mia", "say": "But the festival gate is closed, and the robot guard is asleep.", "vi": "Nhưng cổng lễ hội đang đóng, và robot gác cổng thì đang ngủ." },
-        { "who": "Mia", "say": "I am going to repair the lanterns. That is my plan. What about you?", "vi": "Tớ sẽ sửa đèn lồng. Kế hoạch của tớ là vậy. Còn cậu?" },
-        { "lesson": "be-going-to", "cards": [0, 1, 2] },
-        { "exercise": "gt-m1" },
-        { "who": "Mia", "say": "Great plan! The robot needs its crystal and its key. Read the notice board first.", "vi": "Kế hoạch hay lắm! Robot cần viên pha lê và chìa khóa của nó. Cậu đọc bảng thông báo trước nhé." }
+        {
+          "who": "Mia",
+          "say": "Blaze! You are here! The Lantern Festival starts tonight.",
+          "vi": "Blaze! Cậu đây rồi! Lễ hội Đèn lồng bắt đầu tối nay."
+        },
+        {
+          "who": "Mia",
+          "say": "But the festival gate is closed, and the robot guard is asleep.",
+          "vi": "Nhưng cổng lễ hội đang đóng, và robot gác cổng thì đang ngủ."
+        },
+        {
+          "who": "Mia",
+          "say": "I am going to repair the lanterns. That is my plan. What about you?",
+          "vi": "Tớ sẽ sửa đèn lồng. Kế hoạch của tớ là vậy. Còn cậu?"
+        },
+        {
+          "lesson": "be-going-to",
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "exercise": "gt-m1"
+        },
+        {
+          "who": "Mia",
+          "say": "Great plan! The robot needs its crystal and its key. Read the notice board first.",
+          "vi": "Kế hoạch hay lắm! Robot cần viên pha lê và chìa khóa của nó. Cậu đọc bảng thông báo trước nhé."
+        }
       ]
     },
     {
       "goal": "Read the notice board.",
       "at": "board",
       "scenes": [
-        { "who": "Blaze", "say": "Hmm. This notice uses passive sentences. I need to understand them.", "vi": "Hừm. Bảng này toàn câu kiểu 'được làm gì'. Mình cần hiểu nó." },
-        { "lesson": "passive-present", "cards": [0, 1, 2, 3] },
-        { "notice": true }
+        {
+          "who": "Blaze",
+          "say": "Hmm. This notice uses passive sentences. I need to understand them.",
+          "vi": "Hừm. Bảng này toàn câu kiểu 'được làm gì'. Mình cần hiểu nó."
+        },
+        {
+          "lesson": "passive-present",
+          "cards": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "notice": true
+        }
       ]
     },
     {
       "goal": "Find the light crystal. The notice tells you where.",
       "at": "bridge",
       "scenes": [
-        { "effect": "crystal" },
-        { "who": "Blaze", "say": "Yes! The crystal is kept under the bridge. I found it!", "vi": "Đây rồi! Viên pha lê được giữ dưới cây cầu. Mình tìm thấy rồi!" }
+        {
+          "effect": "crystal"
+        },
+        {
+          "who": "Blaze",
+          "say": "Yes! The crystal is kept under the bridge. I found it!",
+          "vi": "Đây rồi! Viên pha lê được giữ dưới cây cầu. Mình tìm thấy rồi!"
+        }
       ],
       "elsewhere": {
         "well": "Only clean water. The well is cleaned every Monday, but no crystal is kept here.",
         "barrels": "Only rice. These barrels are filled with rice.",
         "tree": "You see a small box, but the crystal is not here. Read the notice again.",
         "robot": "Zzz... The robot has no power."
-      }
+      },
+      "hidden": true
     },
     {
       "goal": "Find the robot's key. Read the notice again if you need it.",
       "at": "tree",
       "scenes": [
-        { "effect": "key" },
-        { "who": "Blaze", "say": "The key is hidden behind the big tree. Got it! Now, the robot.", "vi": "Chìa khóa được giấu sau cái cây lớn. Có rồi! Giờ tới chỗ robot." }
+        {
+          "effect": "key"
+        },
+        {
+          "who": "Blaze",
+          "say": "The key is hidden behind the big tree. Got it! Now, the robot.",
+          "vi": "Chìa khóa được giấu sau cái cây lớn. Có rồi! Giờ tới chỗ robot."
+        }
       ],
       "elsewhere": {
         "well": "Only clean water. Nothing is hidden here.",
         "barrels": "Rice, rice and more rice.",
         "bridge": "The crystal was here. The key is hidden in a different place.",
         "robot": "The crystal fits! But the robot needs its key too."
-      }
+      },
+      "hidden": true
     },
     {
       "goal": "Wake up the robot at the gate.",
       "at": "robot",
       "scenes": [
-        { "effect": "wake" },
-        { "who": "Robot", "say": "BEEP. Hello, visitor. My rule book is broken. I only understand passive sentences.", "vi": "BÍP. Xin chào vị khách. Sách luật của tôi bị hỏng. Tôi chỉ hiểu câu passive, kiểu 'cổng được mở'." },
-        { "exercise": "pv-m1" },
-        { "effect": "lanterns" },
-        { "who": "Robot", "say": "BEEP! Rule saved. The lanterns are lit!", "vi": "BÍP! Đã lưu luật. Đèn lồng được thắp sáng rồi!" },
-        { "exercise": "pv-m2" },
-        { "effect": "gate" },
-        { "who": "Robot", "say": "BEEP! The gate is opened. Please tell Mia.", "vi": "BÍP! Cổng đã được mở. Hãy báo cho Mia nhé." },
-        { "effect": "clouds" }
+        {
+          "effect": "wake"
+        },
+        {
+          "who": "Robot",
+          "say": "BEEP. Hello, visitor. My rule book is broken. I only understand passive sentences.",
+          "vi": "BÍP. Xin chào vị khách. Sách luật của tôi bị hỏng. Tôi chỉ hiểu câu passive, kiểu 'cổng được mở'."
+        },
+        {
+          "exercise": "pv-m1"
+        },
+        {
+          "effect": "lanterns"
+        },
+        {
+          "who": "Robot",
+          "say": "BEEP! Rule saved. The lanterns are lit!",
+          "vi": "BÍP! Đã lưu luật. Đèn lồng được thắp sáng rồi!"
+        },
+        {
+          "exercise": "pv-m2"
+        },
+        {
+          "effect": "gate"
+        },
+        {
+          "who": "Robot",
+          "say": "BEEP! The gate is opened. Please tell Mia.",
+          "vi": "BÍP! Cổng đã được mở. Hãy báo cho Mia nhé."
+        },
+        {
+          "effect": "clouds"
+        }
       ]
     },
     {
       "goal": "The sky is changing! Run to Mia.",
       "at": "mia",
       "scenes": [
-        { "who": "Mia", "say": "You did it! But wait... look at those black clouds!", "vi": "Cậu làm được rồi! Nhưng khoan... nhìn đám mây đen kia!" },
-        { "lesson": "be-going-to", "cards": [3] },
-        { "exercise": "gt-m2" },
-        { "effect": "rain" },
-        { "who": "Mia", "say": "You are right! Everybody, cover the lanterns!", "vi": "Cậu nói đúng! Mọi người ơi, che đèn lồng lại!" },
-        { "effect": "festival" },
-        { "who": "Mia", "say": "The rain is over and the lanterns are safe. Let the festival begin!", "vi": "Mưa tạnh rồi và đèn lồng vẫn an toàn. Lễ hội bắt đầu thôi!" }
+        {
+          "who": "Mia",
+          "say": "You did it! But wait... look at those black clouds!",
+          "vi": "Cậu làm được rồi! Nhưng khoan... nhìn đám mây đen kia!"
+        },
+        {
+          "lesson": "be-going-to",
+          "cards": [
+            3
+          ]
+        },
+        {
+          "exercise": "gt-m2"
+        },
+        {
+          "effect": "rain"
+        },
+        {
+          "who": "Mia",
+          "say": "You are right! Everybody, cover the lanterns!",
+          "vi": "Cậu nói đúng! Mọi người ơi, che đèn lồng lại!"
+        },
+        {
+          "effect": "festival"
+        },
+        {
+          "who": "Mia",
+          "say": "The rain is over and the lanterns are safe. Let the festival begin!",
+          "vi": "Mưa tạnh rồi và đèn lồng vẫn an toàn. Lễ hội bắt đầu thôi!"
+        }
       ]
     }
   ],
