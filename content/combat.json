@@ -1,0 +1,14 @@
+{
+  "stageMinX": 80,
+  "stageMaxX": 880,
+  "bodyWidth": 80,
+  "walkSpeed": 4,
+  "attack": { "startup": 8, "active": 4, "recovery": 14, "damage": 7, "range": 110 },
+  "block": { "damageFactor": 0.2, "pushback": 6 },
+  "dodge": { "duration": 16, "speed": 9, "invulnerable": 12, "cooldown": 48 },
+  "hitStun": 16,
+  "energy": { "max": 100, "onHit": 10, "onHurt": 6, "onBlock": 4 },
+  "ultimate": { "damage": 40, "duration": 60, "impactAt": 30 },
+  "countdownTicks": 90,
+  "suddenDeathDamageFactor": 2
+}
