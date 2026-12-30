@@ -1,0 +1,128 @@
+import { askHint, startAttempt, submit, type Attempt } from '../core/learning/attempt';
+import { shownAnswer } from '../core/learning/grade';
+import { emptyProgress, practiceOrder, dueForRetain, toRecord, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
+import type { Concept, Exercise, Stage } from '../core/learning/types';
+import { findExercise, type LearningContent } from '../data/learningRepository';
+import type { ProgressRepository } from '../data/progressRepository';
+import { exerciseScreen, lessonScreen, notebookScreen, sessionScreen, skillTreeScreen, topicScreen } from '../ui/study';
+
+export interface Screen {
+  show(node: HTMLElement | null): void;
+  /** Puts something on top without closing what is open. */
+  cover(node: HTMLElement | null): void;
+  good(): void;
+  bad(): void;
+}
+
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+
+/** Lessons, exercises and saved progress. Used by both the Dojo and Adventure. */
+export function createStudy(content: LearningContent, repo: ProgressRepository, progress: Progress, screen: Screen) {
+  const save = () => void repo.save(progress);
+
+  /** Shows the lesson. Resolves false if the learner goes back. */
+  function lesson(concept: Concept, canLeave: boolean): Promise<boolean> {
+    return new Promise((resolve) => {
+      const card = (i: number) => {
+        if (i >= concept.lesson.length) {
+          if (!progress.lessons.includes(concept.id)) progress.lessons.push(concept.id);
+          save();
+          return resolve(true);
+        }
+        screen.show(lessonScreen(concept, i, {
+          next: () => card(i + 1),
+          back: i > 0 ? () => card(i - 1) : canLeave ? () => resolve(false) : undefined,
+        }));
+      };
+      card(0);
+    });
+  }
+
+  /** Runs one exercise until it is solved, unsure or shown. Resolves null if the learner leaves. */
+  function exercise(concept: Concept, ex: Exercise, heading: string, canLeave: boolean): Promise<Attempt | null> {
+    return new Promise((resolve) => {
+      let attempt = startAttempt(ex);
+      let draft = '';
+      let recorded = false;
+      const record = () => {
+        if (recorded) return;
+        recorded = true;
+        progress.answers.push(toRecord(attempt, concept.id, newId(), Date.now()));
+        save();
+      };
+      const render = () => screen.show(exerciseScreen({ heading, attempt, draft }, {
+        draft: (text) => { draft = text; },
+        submit(answer) {
+          attempt = submit(attempt, concept.checks, answer);
+          if (attempt.done) record();
+          if (attempt.last?.verdict === 'incorrect') screen.bad();
+          else if (attempt.done) screen.good();
+          render();
+        },
+        hint() {
+          attempt = askHint(attempt);
+          if (attempt.done) record();
+          render();
+        },
+        next: () => resolve(attempt),
+        quit: canLeave ? () => { if (attempt.wrong.length || attempt.hints) record(); resolve(null); } : undefined,
+      }));
+      render();
+    });
+  }
+
+  async function session(concept: Concept, exercises: Exercise[]): Promise<void> {
+    const results: Attempt[] = [];
+    for (const [i, ex] of exercises.entries()) {
+      const a = await exercise(concept, ex, `${concept.name}  ${i + 1} / ${exercises.length}`, true);
+      if (!a) return;
+      results.push(a);
+    }
+    const again = await new Promise<boolean>((resolve) => screen.show(sessionScreen(concept, results, { again: () => resolve(true), done: () => resolve(false) })));
+    if (again) await session(concept, exercises);
+  }
+
+  function dojo(home: () => void) {
+    screen.show(skillTreeScreen(content.branches, content.concepts, progress, { back: home, topic: (c) => topic(c) }));
+    const topic = (concept: Concept) => {
+      const reopen = () => topic(concept);
+      const train = async (stage: Stage | 'retain') => {
+        // New knowledge is always explained before it is asked about.
+        if (!progress.lessons.includes(concept.id) && !(await lesson(concept, true))) return reopen();
+        const pool = stage === 'retain' ? dueForRetain(concept, progress, Date.now()) : concept.exercises.filter((e) => e.stage === stage && !e.mission);
+        await session(concept, practiceOrder(pool, progress));
+        reopen();
+      };
+      screen.show(topicScreen(concept, content.branches, progress, Date.now(), {
+        back: () => dojo(home),
+        learn: () => void lesson(concept, true).then(reopen),
+        train: (stage) => void train(stage),
+      }));
+    };
+  }
+
+  function notebook(home: () => void) {
+    const describe = (record: AnswerRecord) => {
+      const found = findExercise(content, record.exerciseId);
+      return found && { record, topic: found.concept.name, task: found.exercise.source ?? found.exercise.cues?.join(' / ') ?? found.exercise.prompt, model: shownAnswer(found.exercise), explain: found.exercise.explain };
+    };
+    screen.show(notebookScreen(progress, describe, {
+      back: home,
+      async practise() {
+        for (const r of toReview(progress).slice(0, 8)) {
+          const found = findExercise(content, r.exerciseId);
+          if (found && !(await exercise(found.concept, found.exercise, found.concept.name, true))) break;
+        }
+        notebook(home);
+      },
+      reset() {
+        Object.assign(progress, emptyProgress());
+        save();
+        notebook(home);
+      },
+    }));
+  }
+
+  return { progress, save, lesson, exercise, dojo, notebook };
+}
+export type Study = ReturnType<typeof createStudy>;

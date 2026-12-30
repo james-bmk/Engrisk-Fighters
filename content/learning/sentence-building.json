@@ -1,0 +1,152 @@
+{
+  "id": "sentence-building",
+  "name": "Building Sentences",
+  "summary": "Ghép ý thành một câu hoàn chỉnh: ai, làm gì, với ai, ở đâu, khi nào.",
+  "lesson": [
+    {
+      "title": "The sentence line",
+      "text": "Câu tiếng Anh đi theo một hàng cố định. Bắt đầu bằng AI, rồi LÀM GÌ, rồi mới tới các phần thêm.",
+      "parts": [
+        { "text": "I", "role": "who" },
+        { "text": "play", "role": "verb" },
+        { "text": "football", "role": "what" },
+        { "text": "with my friends", "role": "extra" },
+        { "text": "after school", "role": "extra" }
+      ],
+      "examples": [
+        { "en": "I play football with my friends after school.", "vi": "Tôi chơi bóng đá với bạn sau giờ học." }
+      ]
+    },
+    {
+      "title": "Small words matter",
+      "text": "Gợi ý như \"walk / school / brother\" chưa phải là câu. Em phải tự thêm từ nhỏ: to, with, at, my, the...",
+      "examples": [
+        { "en": "walk to school", "vi": "đi bộ đến trường" },
+        { "en": "with my brother", "vi": "với anh (em) trai của tôi" },
+        { "en": "in the kitchen", "vi": "ở trong bếp" }
+      ]
+    },
+    {
+      "title": "He, she, it: add -s",
+      "text": "Với thói quen, dùng Present Simple. Chủ ngữ he, she, it hoặc tên một người thì động từ thêm -s hoặc -es.",
+      "mistake": {
+        "wrong": "She walk to school every day.",
+        "right": "She walks to school every day.",
+        "why": "She là ngôi thứ ba số ít nên walk phải thành walks."
+      }
+    }
+  ],
+  "checks": [
+    { "needs": "$sv", "say": "Kiểm tra phần đầu câu: AI + LÀM GÌ. Chủ ngữ đứng ngay trước động từ, và với he, she, it hoặc một người thì động từ thêm -s/-es." }
+  ],
+  "exercises": [
+    {
+      "id": "sb-r1", "version": 1, "type": "choice", "stage": "recognize",
+      "task": "Which sentence is in the right order?",
+      "prompt": "Chọn câu có trật tự từ đúng.",
+      "options": [
+        { "text": "I play football with my friends after school.", "why": "Đúng: ai + làm gì + cái gì + với ai + khi nào." },
+        { "text": "I after school play football with my friends.", "why": "\"after school\" không chen giữa chủ ngữ và động từ. Để ở cuối câu." },
+        { "text": "I play with my friends football after school.", "why": "\"football\" phải đi ngay sau \"play\"." },
+        { "text": "Play I football with my friends after school.", "why": "Chủ ngữ \"I\" phải đứng trước động từ." }
+      ],
+      "answers": ["I play football with my friends after school."],
+      "hints": ["Chủ điểm: trật tự từ trong câu.", "Ai + làm gì + cái gì + với ai + khi nào.", "Tìm câu có \"play football\" đứng liền nhau và ngay sau \"I\"."],
+      "explain": "Trật tự chuẩn: ai + làm gì + cái gì + với ai + khi nào."
+    },
+    {
+      "id": "sb-r2", "version": 1, "type": "choice", "stage": "recognize",
+      "task": "Which word is missing?",
+      "prompt": "She goes _____ school by bike.",
+      "options": [
+        { "text": "to", "why": "Đúng: go TO + nơi đến." },
+        { "text": "at", "why": "\"at\" chỉ vị trí đang ở, còn \"go\" là di chuyển đến một nơi." },
+        { "text": "with", "why": "\"with\" nghĩa là \"cùng với\"." },
+        { "text": "on", "why": "\"on\" nghĩa là \"ở trên\"." }
+      ],
+      "answers": ["to"],
+      "hints": ["Chủ điểm: giới từ chỉ sự di chuyển.", "go + giới từ + nơi đến.", "Từ này có hai chữ cái, nghĩa là \"đến\"."],
+      "explain": "Di chuyển đến một nơi: go to school, walk to the park."
+    },
+    {
+      "id": "sb-r3", "version": 1, "type": "choice", "stage": "recognize",
+      "task": "Choose the correct verb.",
+      "prompt": "My brother _____ computer games every evening.",
+      "options": [
+        { "text": "plays", "why": "Đúng: my brother = he, nên play thêm -s." },
+        { "text": "play", "why": "My brother = he, động từ phải thêm -s." },
+        { "text": "playing", "why": "Thiếu is trước V-ing, và \"every evening\" là thói quen nên dùng Present Simple." },
+        { "text": "to play", "why": "Câu cần một động từ chính đã chia, không dùng to + V." }
+      ],
+      "answers": ["plays"],
+      "hints": ["Chủ điểm: Present Simple cho thói quen.", "He/she/it + V-s/es.", "\"My brother\" thay bằng \"he\". Động từ cần thêm gì?"],
+      "explain": "My brother = he, nên dùng plays."
+    },
+    {
+      "id": "sb-c1", "version": 1, "type": "gap", "stage": "construct",
+      "task": "Type one small word.",
+      "prompt": "We usually walk _____ school with our friends.",
+      "answers": ["to"],
+      "checks": [],
+      "hints": ["Chủ điểm: giới từ chỉ sự di chuyển.", "walk + giới từ + nơi đến.", "Từ này nghĩa là \"đến\"."],
+      "explain": "walk to school: đi bộ đến trường."
+    },
+    {
+      "id": "sb-c2", "version": 1, "type": "build", "stage": "construct",
+      "task": "Write a full sentence about a habit (Present Simple).",
+      "prompt": "Thêm các từ còn thiếu để thành câu hoàn chỉnh.",
+      "cues": ["my sister", "do", "homework", "every evening"],
+      "answers": ["My sister does {her|} homework every evening", "Every evening my sister does {her|} homework"],
+      "must": ["homework", "every evening"],
+      "slots": { "sv": "my sister does" },
+      "hints": ["Chủ điểm: trật tự câu, thói quen.", "My sister (= she) + V-s/es + cái gì + khi nào.", "do đổi thành gì khi đi với she? Bài tập của ai? Thêm một từ trước \"homework\"."],
+      "explain": "My sister = she nên do thành does; her homework là bài tập của chị (em) ấy. Thời gian \"every evening\" đặt ở cuối câu (hoặc đầu câu)."
+    },
+    {
+      "id": "sb-c3", "version": 1, "type": "build", "stage": "construct",
+      "task": "Write a full sentence about a habit (Present Simple).",
+      "prompt": "Thêm các từ còn thiếu và chia động từ.",
+      "cues": ["she", "walk", "school", "brother", "every day"],
+      "answers": [
+        "She walks to school with her {|little |younger |older |big |elder }brother every day",
+        "She walks to school every day with her {|little |younger |older |big |elder }brother",
+        "Every day she walks to school with her {|little |younger |older |big |elder }brother",
+        "She walks with her brother to school every day"
+      ],
+      "must": ["to school", "brother", "every day"],
+      "slots": { "sv": "she walks" },
+      "hints": ["Chủ điểm: trật tự câu, Present Simple.", "She + V-s + đến đâu + với ai + khi nào.", "Cần thêm hai giới từ (đến, với) và một từ nghĩa là \"của cô ấy\"."],
+      "explain": "She walks TO school WITH HER brother every day: walk thêm -s, và có đủ to, with, her."
+    },
+    {
+      "id": "sb-a1", "version": 1, "type": "build", "stage": "apply",
+      "task": "Describe this morning habit (Present Simple).",
+      "prompt": "Bố của em có một thói quen mỗi sáng. Viết một câu kể lại.",
+      "cues": ["my father", "drink", "coffee", "kitchen", "every morning"],
+      "answers": [
+        "My father drinks {|his |some |a cup of }coffee in {the|our|his} kitchen every morning",
+        "My father drinks {|his |some |a cup of }coffee every morning in {the|our|his} kitchen",
+        "Every morning my father drinks {|his |some |a cup of }coffee in {the|our|his} kitchen"
+      ],
+      "must": ["coffee", "kitchen", "every morning"],
+      "slots": { "sv": "my father drinks" },
+      "hints": ["Chủ điểm: trật tự câu, Present Simple.", "My father (= he) + V-s + cái gì + ở đâu + khi nào.", "Cần -s cho động từ, và cụm \"ở trong bếp\" có hai từ nhỏ trước \"kitchen\"."],
+      "explain": "My father = he nên drinks. Ở trong bếp: in the kitchen."
+    },
+    {
+      "id": "sb-a2", "version": 1, "type": "build", "stage": "apply",
+      "task": "Write a NEGATIVE sentence about a habit.",
+      "prompt": "Nhà em không xem TV vào buổi sáng. Viết câu nói điều đó.",
+      "cues": ["we", "not", "watch", "TV", "morning"],
+      "answers": ["We do not watch {TV|television} in the {morning|mornings}", "In the {morning|mornings} we do not watch {TV|television}", "We do not watch {TV|television} {every|in the early} morning"],
+      "must": ["{TV|television}", "{morning|mornings}"],
+      "checks": [
+        { "needs": "{do|does} not", "say": "Câu phủ định của động từ thường cần trợ động từ: do not (don't) hoặc does not (doesn't)." },
+        { "needs": "we do not", "say": "Với we, they, you, I ta dùng do not (don't), không dùng does not." },
+        { "needs": "not watch", "say": "Sau do not là động từ nguyên mẫu: watch." }
+      ],
+      "hints": ["Chủ điểm: câu phủ định, Present Simple.", "We + do not + động từ nguyên mẫu + ...", "Vào buổi sáng: in the ..."],
+      "explain": "We don't watch TV in the morning. Phủ định: do not + động từ nguyên mẫu."
+    }
+  ]
+}

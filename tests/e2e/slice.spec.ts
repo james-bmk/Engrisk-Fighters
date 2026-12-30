@@ -14,6 +14,7 @@ async function begin(page: Page, query = '?seed=5') {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(URL + query);
+  await page.getByTestId('mode-arena').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => (await state(page)).phase).toBe('fight');
   return errors;
@@ -100,6 +101,7 @@ test('two wrong answers still fire a weaker Ultimate; the second question is gra
 
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {
   await page.goto(URL);
+  await page.getByTestId('mode-arena').click();
   await page.getByTestId('toggle-challenges').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => (await state(page)).phase).toBe('fight');

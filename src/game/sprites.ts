@@ -2,7 +2,7 @@ import type * as Phaser from 'phaser';
 import type { FighterState, CombatConfig } from '../core/combat/types';
 
 /**
- * Placeholder pixel art drawn in code. It is original work with no third-party
+ * Simple pixel art drawn in code. It is original work with no third-party
  * licence. Real sprite sheets can replace it by providing the same frame names.
  */
 export interface Palette { body: string; trim: string; hair: string }
@@ -105,6 +105,14 @@ function draw(pose: Pose, palette: Palette, flat?: string): HTMLCanvasElement {
     ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
     ctx.fillStyle = flat ?? color;
     ctx.fillRect(x, y, w, h);
+    if (flat || w < 4 || h < 4) continue;
+    // Light from the upper left, shade below: gives flat shapes some volume.
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.fillRect(x, y, w - 1, 1);
+    ctx.fillRect(x, y, 1, h - 1);
+    ctx.fillStyle = 'rgba(20, 8, 50, 0.32)';
+    ctx.fillRect(x + 1, y + h - 1, w - 1, 1);
+    ctx.fillRect(x + w - 1, y + 1, 1, h - 1);
   }
   return canvas;
 }
