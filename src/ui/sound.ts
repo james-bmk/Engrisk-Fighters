@@ -28,7 +28,8 @@ export function createSound() {
     event(e: CombatEvent) {
       if (e.type === 'swing') sound.beep(420, 60, 'triangle', 180);
       else if (e.type === 'hit') sound.beep(e.blocked ? 600 : 160, 90, 'square', e.blocked ? 500 : 60);
-      else if (e.type === 'ultimateHit') sound.beep(90, 450, 'sawtooth', 700);
+      else if (e.type === 'ultimateReflected') sound.beep(900, 140, 'square', 500);
+      else if (e.type === 'ultimateHit' || e.type === 'ultimateBackfire') sound.beep(90, 450, 'sawtooth', 700);
     },
   };
   return sound;

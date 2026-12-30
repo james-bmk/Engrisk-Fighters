@@ -3,8 +3,8 @@ import bossList from '../../content/bosses.json';
 import combat from '../../content/combat.json';
 import matchRules from '../../content/match-rules.json';
 import { createBossAi, createRng } from '../core/ai/ai';
-import { answer, createChallenge, showHint, type Challenge } from '../core/challenge/challenge';
-import { canPress, createMatch, resolveUltimate, step, type MatchSetup } from '../core/combat/engine';
+import { answer, createChallenge, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
+import { canPress, createMatch, resolveUltimate, step, TICKS_PER_SECOND, type MatchSetup } from '../core/combat/engine';
 import type { BossConfig, CombatEvent, InputFrame, MatchRules, MatchState } from '../core/combat/types';
 import type { Question } from '../core/questions/types';
 
@@ -41,6 +41,8 @@ export class MatchController {
   challenge: Challenge | null = null;
   practised: Practised[] = [];
   private asked = 0;
+  /** Runs only while a question is waiting for an answer, not while its explanation is read. */
+  private answerTicks = 0;
   private think;
 
   constructor(
@@ -60,7 +62,12 @@ export class MatchController {
     return canPress(this.state, combat);
   }
 
+  get secondsLeft() {
+    return Math.ceil(this.answerTicks / TICKS_PER_SECOND);
+  }
+
   tick(input: InputFrame): CombatEvent[] {
+    if (this.challenge && !this.challenge.result && --this.answerTicks <= 0) this.settle(timeUp(this.challenge));
     const events = step(this.state, { player: input, opponent: this.think(this.state) }, this.setup);
     if (events.some((e) => e.type === 'ultimateRequested')) this.openChallenge();
     return events;
@@ -72,6 +79,7 @@ export class MatchController {
       return;
     }
     this.asked += 1;
+    this.answerTicks = this.rules.answerSeconds * TICKS_PER_SECOND;
     this.challenge = createChallenge(this.nextQuestion());
   }
 
@@ -82,16 +90,18 @@ export class MatchController {
   answer(index: number) {
     const before = this.challenge;
     if (!before || before.result) return;
-    this.challenge = answer(before, index);
-    if (this.challenge.result) {
-      this.practised.push({ question: before.question, correct: this.challenge.result.correct });
-    }
+    this.settle(answer(before, index));
+  }
+
+  private settle(next: Challenge) {
+    this.challenge = next;
+    if (next.result) this.practised.push({ question: next.question, correct: next.result.correct });
   }
 
   /** Closes a finished challenge and lets the Ultimate play. */
   finishChallenge() {
     if (!this.challenge?.result) return;
-    resolveUltimate(this.state, this.challenge.result.power);
+    resolveUltimate(this.state, this.challenge.result.power, this.challenge.result.timeUp);
     this.challenge = null;
   }
 }

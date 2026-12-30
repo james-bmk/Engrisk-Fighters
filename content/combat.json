@@ -19,7 +19,7 @@
   "safeAfterHit": 45,
   "comboWindow": 75,
   "energy": { "max": 100, "onHit": 4, "onHeavy": 8, "onHurt": 7, "onBlock": 5, "onParry": 14 },
-  "ultimate": { "damage": 60, "duration": 130, "impactAt": 84 },
+  "ultimate": { "damage": 60, "duration": 130, "impactAt": 84, "returnTicks": 26 },
   "boss": { "stunTicks": 150, "staggerTicks": 40, "provokedTicks": 10, "stunDamageFactor": 1.5, "guardDamageFactor": 0.2, "enrageAt": 0.5, "enrageTicks": 60, "enrageSpeed": 0.8 },
   "countdownTicks": 90,
   "suddenDeathDamageFactor": 2

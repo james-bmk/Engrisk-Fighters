@@ -3,6 +3,7 @@
     "maxHp": 200,
     "bossHpFactor": 1,
     "questionBudget": 3,
+    "answerSeconds": 30,
     "unchallengedPower": 0.8,
     "suddenDeathSeconds": 120,
     "timeLimitSeconds": 180
@@ -11,6 +12,7 @@
     "maxHp": 130,
     "bossHpFactor": 0.6,
     "questionBudget": 2,
+    "answerSeconds": 30,
     "unchallengedPower": 0.8,
     "suddenDeathSeconds": 45,
     "timeLimitSeconds": 80

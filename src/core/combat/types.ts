@@ -91,11 +91,13 @@ export type Phase = 'countdown' | 'fight' | 'challenge' | 'ultimate' | 'over';
 export interface MatchState {
   phase: Phase;
   phaseTick: number;
-  /** Ticks spent actually fighting. Questions and countdowns do not count. */
+  /** Ticks spent actually fighting. Questions and the opening countdown do not count. */
   combatTicks: number;
   suddenDeath: boolean;
   winner: Side | 'draw' | null;
   ultimatePower: number;
+  /** The boss throws this Ultimate back: the player takes the damage. */
+  ultimateReflected: boolean;
   player: PlayerState;
   opponent: BossState;
   hazards: Hazard[];
@@ -116,6 +118,8 @@ export type CombatEvent =
   | { type: 'land'; kind: HazardKind; x: number }
   | { type: 'ultimateRequested' }
   | { type: 'ultimateHit'; damage: number; power: number }
+  | { type: 'ultimateReflected' }
+  | { type: 'ultimateBackfire'; damage: number }
   | { type: 'suddenDeath' }
   | { type: 'matchOver'; winner: Side | 'draw' };
 
@@ -123,6 +127,8 @@ export interface MatchRules {
   maxHp: number;
   bossHpFactor: number;
   questionBudget: number;
+  /** Time to answer one Ultimate question, both tries together. */
+  answerSeconds: number;
   unchallengedPower: number;
   /** null disables the limit (for a later Free Battle mode). */
   suddenDeathSeconds: number | null;
@@ -147,7 +153,7 @@ export interface CombatConfig {
   safeAfterHit: number;
   comboWindow: number;
   energy: { max: number; onHit: number; onHeavy: number; onHurt: number; onBlock: number; onParry: number };
-  ultimate: { damage: number; duration: number; impactAt: number };
+  ultimate: { damage: number; duration: number; impactAt: number; /** Flight back to the player when it is reflected. */ returnTicks: number };
   boss: { stunTicks: number; staggerTicks: number; provokedTicks: number; stunDamageFactor: number; guardDamageFactor: number; enrageAt: number; enrageTicks: number; enrageSpeed: number };
   countdownTicks: number;
   suddenDeathDamageFactor: number;

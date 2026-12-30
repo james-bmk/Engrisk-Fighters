@@ -183,7 +183,7 @@ export class ArenaScene extends Phaser.Scene {
     if (this.shield.visible) this.shield.setPosition(p.x + p.facing * 58, FLOOR - 80).setFlipX(p.facing === -1).setAlpha(p.actionTick < combat.block.parryWindow ? 1 : 0.55);
 
     this.syncHazards(state.hazards, boss);
-    this.syncUltimate(state.phase === 'ultimate' ? tick : null, state.ultimatePower, p.x, b.x, p.facing);
+    this.syncUltimate(state.phase === 'ultimate' ? tick : null, state.ultimatePower, p.x, b.x, p.facing, state.ultimateReflected);
   }
 
   private syncHazards(list: Hazard[], boss: BossConfig) {
@@ -213,8 +213,8 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   /** The Ultimate is a short film: darkness, a close-up, then a bird of fire. */
-  private syncUltimate(tick: number | null, power: number, from: number, to: number, facing: number) {
-    const { impactAt, duration } = combat.ultimate;
+  private syncUltimate(tick: number | null, power: number, from: number, to: number, facing: number, reflected: boolean) {
+    const { impactAt, duration, returnTicks } = combat.ultimate;
     this.dark.setAlpha(tick === null ? 0 : tick < impactAt ? Math.min(0.72, tick / 14) : Math.max(0, 0.72 - (tick - impactAt) / 40));
     const closeUp = tick !== null && tick < 52;
     this.cutin.setVisible(closeUp);
@@ -224,14 +224,17 @@ export class ArenaScene extends Phaser.Scene {
       this.cutin.setPosition(WIDTH / 2 - enter * WIDTH + leave * WIDTH, 220).setScale(1, 1 - leave * 0.8);
     }
     const start = impactAt - 26;
-    const flying = tick !== null && tick >= start && tick < Math.min(duration, impactAt + 22);
+    const flying = tick !== null && tick >= start && tick < (reflected ? impactAt + returnTicks : Math.min(duration, impactAt + 22));
     this.phoenix.setVisible(flying);
     if (flying) {
-      const t = (tick - start) / 26;
+      const back = reflected && tick >= impactAt;
+      // Thrown back, it flies the same way in reverse.
+      const t = back ? 1 - (tick - impactAt) / returnTicks : (tick - start) / 26;
+      const heading = back ? -facing : facing;
       const size = (2.2 + power * 1.8) * Math.min(1, 0.4 + t);
-      this.phoenix.setTexture(`fx-phoenix-${Math.floor(tick / 4) % 4}`).setScale(size).setFlipX(facing === -1);
+      this.phoenix.setTexture(`fx-phoenix-${Math.floor(tick / 4) % 4}`).setScale(size).setFlipX(heading === -1);
       this.phoenix.setPosition(from + (to - from) * t, FLOOR - 110 - Math.sin(Math.min(1, t) * Math.PI) * 46);
-      if (tick % 2 === 0) this.ember(this.phoenix.x - facing * 60, this.phoenix.y);
+      if (tick % 2 === 0) this.ember(this.phoenix.x - heading * 60, this.phoenix.y);
     }
   }
 
@@ -278,7 +281,18 @@ export class ArenaScene extends Phaser.Scene {
       shake(110, e.kind === 'boulder' ? 0.01 : 0.005);
       this.sparks(e.x, FLOOR - 10, { bolt: 0x8ffcff, boulder: 0xb3a595, moonbeam: 0xff9ad0 }[e.kind as 'bolt'] ?? 0xffffff, 8);
     } else if (e.type === 'spawn' && e.kind === 'wave') shake(180, 0.01);
-    else if (e.type === 'ultimateHit') {
+    else if (e.type === 'ultimateReflected') {
+      this.freeze = 8;
+      this.burst('impact', b.x + b.facing * (boss.width / 2), FLOOR - 110 - b.y, 1, 2);
+      this.popup(b.x, FLOOR - 260, S.reflected, '#9fd8ff', 38);
+    } else if (e.type === 'ultimateBackfire') {
+      this.freeze = 10;
+      this.flash.player = 12;
+      shake(350, 0.016);
+      this.cameras.main.flash(160, 255, 110, 60);
+      this.burst('impact-hurt', p.x, FLOOR - 90, 1, 2);
+      this.popup(p.x, FLOOR - 210, `-${e.damage}`, '#ff8f7a', 52);
+    } else if (e.type === 'ultimateHit') {
       this.freeze = 12;
       this.flash.opponent = 14;
       shake(450, 0.02);

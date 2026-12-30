@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../../src/core/ai/ai';
-import { answer, createChallenge, POWER, showHint } from '../../src/core/challenge/challenge';
+import { answer, createChallenge, POWER, showHint, timeUp } from '../../src/core/challenge/challenge';
 import { buildVocabularyQuestion } from '../../src/core/questions/build';
 import { createPicker } from '../../src/core/questions/picker';
 import { localContentRepository } from '../../src/data/contentRepository';
@@ -85,6 +85,13 @@ describe('challenge power', () => {
     expect(once.result).toBeNull();
     expect(once.hintShown).toBe(true);
     expect(answer(once, c.question.answerIndex).result?.power).toBe(POWER.withHint);
+  });
+
+  it('ends with half power when time runs out, and never changes a finished answer', () => {
+    const c = make();
+    expect(timeUp(c).result).toEqual({ correct: false, power: POWER.missed, timeUp: true });
+    const done = answer(c, c.question.answerIndex);
+    expect(timeUp(done)).toBe(done);
   });
 
   it('still powers the Ultimate after two misses, and ignores repeat clicks', () => {
