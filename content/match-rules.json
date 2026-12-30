@@ -1,13 +1,15 @@
 {
   "standard": {
     "maxHp": 200,
+    "bossHpFactor": 1,
     "questionBudget": 3,
     "unchallengedPower": 0.8,
-    "suddenDeathSeconds": 90,
-    "timeLimitSeconds": 150
+    "suddenDeathSeconds": 120,
+    "timeLimitSeconds": 180
   },
   "quick": {
     "maxHp": 130,
+    "bossHpFactor": 0.6,
     "questionBudget": 2,
     "unchallengedPower": 0.8,
     "suddenDeathSeconds": 45,

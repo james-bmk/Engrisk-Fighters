@@ -168,3 +168,29 @@ textarea { align-self: stretch; font: 500 14px/1.4 var(--text); color: #fff; bac
 .missions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: stretch; margin-top: 12px; }
 .missions .branch { padding: 20px 22px; gap: 10px; } .missions h2 { font-size: 22px; } .missions p { text-align: left; } .missions small { color: #a79fd0; } .missions button { align-self: flex-start; margin-top: 6px; }
 .missions .gold:empty { display: none; }
+
+/* Boss Arena. */
+.arena-menu { gap: 9px; }
+.arena-menu header .options-row { margin-left: auto; } .arena-menu .chip { font-size: 15px; padding: 5px 12px 8px; }
+.bosses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-self: stretch; }
+.boss { position: relative; height: 236px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; padding: 0 10px 14px; background: linear-gradient(#120b30, color-mix(in srgb, var(--tone) 34%, #1a1240)); box-shadow: inset 0 0 0 2px #3a2f73; overflow: hidden; }
+.boss canvas { position: absolute; bottom: 72px; height: 178px; image-rendering: pixelated; transform: scaleX(-1); filter: brightness(0.62); }
+.boss.selected { box-shadow: inset 0 0 0 4px var(--tone); } .boss.selected canvas, .boss:hover canvas { filter: none; }
+.boss b { font: 700 20px/1.2 var(--text); color: #fff; z-index: 1; } .boss span { font-size: 14px; color: color-mix(in srgb, var(--tone) 60%, #fff); } .boss small { font-size: 14px; color: #d6d0f5; }
+.boss em { position: absolute; top: 10px; right: 12px; font-style: normal; font-size: 14px; color: var(--gold); }
+.boss-tip { align-self: stretch; background: var(--ink); border-left: 5px solid var(--gold); padding: 6px 14px; } .boss-tip b { font-weight: 700; } .screen.dim .boss-tip { align-self: center; max-width: 720px; }
+.arena-menu .controls { grid-template-columns: repeat(10, auto); gap: 4px 8px; font-size: 15px; } .arena-menu .controls dd { margin-right: 12px; }
+.arena-menu .colors { text-align: center; font-size: 14px; }
+.panel { display: flex; gap: 10px; width: 400px; } .panel.opponent { flex-direction: row-reverse; }
+.hud-portrait { width: 62px; height: 62px; background: #2c1f5c; box-shadow: 0 0 0 3px #fff; flex-shrink: 0; overflow: hidden; }
+.hud-face { width: 62px; height: 62px; image-rendering: pixelated; } .panel.opponent .hud-face { transform: scaleX(-1); }
+.bars { flex: 1; } .who-line { display: flex; justify-content: space-between; } .panel.opponent .who-line { flex-direction: row-reverse; }
+.bars .bar { margin-top: 2px; height: 18px; } .bars .bar.energy { height: 12px; width: 78%; }
+.bars .bar.poise { height: 9px; width: 78%; margin-left: auto; border-width: 2px; } .bar.poise i { background: #f1eeff; }
+.panel.stunned .bar.poise i { background: var(--gold); } .panel.enraged .hud-portrait { box-shadow: 0 0 0 3px #ff5a45; background: #6b1f2c; } .panel.enraged .bar.hp i { background: #ff7a5c; }
+.ultimate-prompt { top: 92px; left: 92px; font-size: 18px; text-shadow: 2px 2px 0 #1c1530; }
+.skill { position: absolute; left: 20px; bottom: 34px; padding: 3px 12px 5px; font-size: 15px; font-weight: 700; color: #a79fd0; background: linear-gradient(90deg, rgba(23, 16, 51, 0.92) var(--wait, 0%), rgba(140, 62, 34, 0.92) 0); box-shadow: 0 0 0 2px #6d5bb0; }
+.skill.ready { color: #fff; box-shadow: 0 0 0 2px var(--gold); } .skill b, .help b { color: var(--gold); }
+.combo { position: absolute; left: 24px; top: 130px; font: 700 34px/1 var(--text); color: #ffb84d; text-shadow: 3px 3px 0 #7a1f10; }
+.hud .help { white-space: pre; font-size: 14px; text-shadow: 2px 2px 0 #000, 0 0 4px #000; }
+.banner { white-space: pre-line; text-shadow: 4px 4px 0 #1c1530, 0 0 14px #1c1530; } .banner.intro { font-size: 40px; line-height: 1.2; }

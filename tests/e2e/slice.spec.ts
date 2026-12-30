@@ -48,6 +48,35 @@ test('controls move and attack', async ({ page }) => {
   await page.keyboard.down('KeyK');
   await expect.poll(async () => (await state(page)).player.action).toBe('block');
   await page.keyboard.up('KeyK');
+  await page.keyboard.press('KeyW');
+  await expect.poll(async () => (await state(page)).player.y).toBeGreaterThan(30);
+  expect(errors).toEqual([]);
+});
+
+test('choosing a boss: each one fights, and a win is remembered', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(URL + '?seed=5&mode=quick');
+  await page.getByTestId('mode-arena').click();
+  for (const [i, id] of ['volt', 'grumble', 'vesper'].entries()) {
+    await page.getByTestId(`boss-${id}`).click();
+    await page.getByTestId('play').click();
+    await expect.poll(async () => (await state(page)).phase).toBe('fight');
+    await expect(page.locator('.panel.opponent')).toContainText(id, { ignoreCase: true });
+    // Each boss warns before its first attack.
+    await expect.poll(async () => (await state(page)).opponent.move, { intervals: [50] }).not.toBeNull();
+    await page.evaluate(() => window.__test.setHp('opponent', 1));
+    await expect(async () => {
+      await page.keyboard.press('KeyO');
+      expect((await state(page)).winner).toBe('player');
+    }).toPass({ timeout: 20_000 });
+    await expect(page.getByTestId('results')).toBeVisible();
+    await page.getByTestId('to-bosses').click();
+    await expect(page.locator('[data-testid^=beaten-]')).toHaveCount(i + 1);
+  }
+  await page.reload();
+  await page.getByTestId('mode-arena').click();
+  await expect(page.getByTestId('beaten-vesper')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -58,7 +87,7 @@ test('a full match against the AI ends on its own, then restarts clean', async (
   expect((await state(page)).winner).toBe('opponent');
   await page.getByTestId('again').click();
   const fresh = await state(page);
-  expect([fresh.player.hp, fresh.opponent.hp, fresh.player.energy, fresh.winner]).toEqual([130, 130, 0, null]);
+  expect([fresh.player.hp, fresh.opponent.hp, fresh.player.energy, fresh.winner]).toEqual([130, 264, 0, null]);
   expect(errors).toEqual([]);
 });
 
@@ -71,7 +100,7 @@ test('correct answer: full power, and no damage while reading', async ({ page })
   expect([later.player, later.opponent, later.combatTicks]).toEqual([frozen.player, frozen.opponent, frozen.combatTicks]);
   await page.getByTestId(`option-${await correctIndex(page)}`).click();
   await expect(page.getByTestId('feedback')).toContainText('100%');
-  expect(await unleash(page)).toBe(40);
+  expect(await unleash(page)).toBe(60);
   expect(errors).toEqual([]);
 });
 
@@ -81,7 +110,7 @@ test('hint: reduced power', async ({ page }) => {
   await page.keyboard.press('KeyH');
   await expect(page.getByTestId('hint')).toBeVisible();
   await page.keyboard.press(`Digit${(await correctIndex(page)) + 1}`);
-  expect(await unleash(page)).toBe(32);
+  expect(await unleash(page)).toBe(48);
 });
 
 test('two wrong answers still fire a weaker Ultimate; the second question is grammar', async ({ page }) => {
@@ -92,7 +121,7 @@ test('two wrong answers still fire a weaker Ultimate; the second question is gra
   await page.getByTestId(`option-${a}`).click();
   await expect(page.getByTestId('hint')).toBeVisible();
   await page.getByTestId(`option-${b}`).click();
-  expect(await unleash(page)).toBe(20);
+  expect(await unleash(page)).toBe(30);
   await openUltimate(page);
   await expect(page.getByTestId('challenge')).toContainText('Grammar Power');
   await expect(page.getByTestId('focus')).toContainText('First Conditional');
@@ -108,7 +137,7 @@ test('with challenges off the fight still works and Ultimate fires', async ({ pa
   await page.evaluate(() => window.__test.fillUltimate());
   await expect(async () => {
     await page.keyboard.press('KeyU');
-    expect((await state(page)).opponent.hp).toBe(168);
+    expect((await state(page)).opponent.hp).toBe(440 - 48);
   }).toPass();
   await expect(page.getByTestId('challenge')).toHaveCount(0);
 });

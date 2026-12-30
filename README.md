@@ -1,7 +1,7 @@
 # Engrisk-Fighters
 For English learners
 
-A pixel art adventure RPG where the sentences you write change the world. Three modes: Adventure, Dojo and Battle Arena.
+A pixel art adventure RPG where the sentences you write change the world. Three modes: Adventure, Dojo and Boss Arena.
 
 ```bash
 npm ci
@@ -11,4 +11,4 @@ npm test         # unit tests
 npm run e2e      # browser tests (needs: npx playwright install chromium)
 ```
 
-Docs: [GDD](docs/GDD.md) · [TDD](docs/TDD.md) · [ERD](docs/ERD.md) · [Roadmap](docs/ROADMAP.md) · [Phase 1 play-test](docs/PHASE1-PLAYTEST.md) · [Phase 2A play-test](docs/PHASE2A-PLAYTEST.md) · [Assets](docs/ASSETS.md)
+Docs: [GDD](docs/GDD.md) · [TDD](docs/TDD.md) · [ERD](docs/ERD.md) · [Roadmap](docs/ROADMAP.md) · [Phase 1 play-test](docs/PHASE1-PLAYTEST.md) · [Phase 2A play-test](docs/PHASE2A-PLAYTEST.md) · [Boss Arena play-test](docs/BOSS-ARENA-PLAYTEST.md) · [Assets](docs/ASSETS.md)

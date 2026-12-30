@@ -1,5 +1,5 @@
 {
-  "easy": { "reactionTicks": 24, "aggression": 0.4, "blockChance": 0.2, "dodgeChance": 0.05 },
-  "normal": { "reactionTicks": 16, "aggression": 0.6, "blockChance": 0.4, "dodgeChance": 0.15 },
-  "hard": { "reactionTicks": 10, "aggression": 0.8, "blockChance": 0.6, "dodgeChance": 0.25 }
+  "easy": { "rest": 75, "windupFactor": 1.35, "damageFactor": 0.7, "guardFactor": 0.6 },
+  "normal": { "rest": 48, "windupFactor": 1, "damageFactor": 1, "guardFactor": 1 },
+  "hard": { "rest": 26, "windupFactor": 0.8, "damageFactor": 1.2, "guardFactor": 1.4 }
 }
