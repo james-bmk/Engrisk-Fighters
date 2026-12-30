@@ -141,7 +141,7 @@ Easy, Normal, Hard trong `content/ai.json`: độ trễ phản ứng, độ hung
 
 ## 8. Learning mechanics
 - Câu hỏi chỉ xuất hiện khi người chơi tự bấm Ultimate (và giữa round từ Phase 2+).
-- Trận đấu đóng băng khi trả lời. Có 30 giây cho cả hai lần chọn (`answerSeconds`); đồng hồ dừng khi hiện giải thích. Hết giờ: Ultimate 50% và hiện đáp án, không ghi là lỗi tiếng Anh nếu chưa chọn sai.
+- Trận đấu đóng băng khi trả lời. Có 30 giây cho cả hai lần chọn (`answerSeconds`); đồng hồ dừng khi hiện giải thích. Hết giờ: hiện đáp án, boss đánh bật Ultimate về và người chơi mất 50% sát thương Ultimate (30 HP, có thể thua); boss không mất máu. Không ghi là lỗi tiếng Anh nếu chưa chọn sai.
 - Ultimate xong thì đánh tiếp ngay tại chỗ, không đếm ngược. Boss nghỉ một nhịp ngắn trước khi hành động.
 - Đúng ngay: 100%. Dùng hint hoặc đúng lần hai: 80%. Sai hai lần: 50% và hiện giải thích.
 - Hết ngân sách câu hỏi hoặc tắt Learning Challenge: Ultimate 80%, không hỏi.

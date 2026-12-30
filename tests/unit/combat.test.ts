@@ -260,6 +260,33 @@ describe('ultimate', () => {
     expect(s.opponent.rest).toBeGreaterThan(20);
   });
 
+  it.each(['volt', 'grumble', 'vesper'])('%s throws it back when time ran out: half the damage to the player, none to the boss', (id) => {
+    const setup = setupFor(id);
+    const s = close(setup);
+    s.player.energy = combat.energy.max;
+    run(s, 1, { ultimate: true }, {}, setup);
+    resolveUltimate(s, 0.5, true);
+    const events = run(s, combat.ultimate.duration, {}, {}, setup);
+    expect(events.map((e) => e.type)).toEqual(['ultimateReflected', 'ultimateBackfire']);
+    expect([s.player.hp, s.opponent.hp]).toEqual([s.player.maxHp - combat.ultimate.damage / 2, s.opponent.maxHp]);
+    expect([s.phase, s.player.action, s.opponent.action, s.player.energy]).toEqual(['fight', 'idle', 'idle', 0]);
+    // The next one is a normal Ultimate again.
+    s.player.energy = combat.energy.max;
+    run(s, 1, { ultimate: true }, {}, setup);
+    resolveUltimate(s, 1);
+    run(s, combat.ultimate.duration, {}, {}, setup);
+    expect(s.opponent.hp).toBe(s.opponent.maxHp - combat.ultimate.damage);
+  });
+
+  it('can knock the player out when it is thrown back', () => {
+    const s = ready();
+    s.player.hp = 20;
+    run(s, 1, { ultimate: true });
+    resolveUltimate(s, 0.5, true);
+    run(s, combat.ultimate.duration);
+    expect([s.player.hp, s.winner]).toEqual([0, 'opponent']);
+  });
+
   it('can finish the match', () => {
     const s = ready();
     s.opponent.hp = 5;

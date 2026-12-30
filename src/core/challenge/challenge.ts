@@ -18,7 +18,7 @@ export function showHint(c: Challenge): Challenge {
   return c.result ? c : { ...c, hintShown: true };
 }
 
-/** The clock ran out. The Ultimate still fires, as after two misses. */
+/** The clock ran out. The Ultimate comes back at the player with this power. */
 export function timeUp(c: Challenge): Challenge {
   return c.result ? c : { ...c, result: { correct: false, power: POWER.missed, timeUp: true } };
 }

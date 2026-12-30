@@ -95,10 +95,10 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
   if (result) {
     const praise = result.timeUp ? S.timeUp : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
-      el('p', { className: 'praise', testid: 'feedback' }, `${praise} (${Math.round(result.power * 100)}%)`),
+      el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
       el('p', {}, `${S.answerIs}: ${question.options[question.answerIndex]}`),
       el('p', { className: 'hint', lang: 'vi' }, question.explanation),
-      button(S.unleash, actions.done, 'unleash', 'primary'),
+      button(result.timeUp ? S.brace : S.unleash, actions.done, 'unleash', 'primary'),
     );
   } else if (!c.hintShown) {
     card.append(button(S.hint, actions.hint, 'hint-button', 'chip'));

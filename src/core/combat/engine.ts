@@ -24,6 +24,7 @@ export function createMatch({ rules, config, boss }: MatchSetup): MatchState {
     suddenDeath: false,
     winner: null,
     ultimatePower: 0,
+    ultimateReflected: false,
     player: {
       x: config.stageMinX + 200, y: 0, vy: 0, facing: 1, hp: rules.maxHp, maxHp: rules.maxHp, energy: 0,
       action: 'idle', actionTick: 0, dodgeCooldown: 0, dodgeDir: -1, fireballCooldown: 0, safeTicks: 0,
@@ -92,12 +93,13 @@ function carryOn(state: MatchState, { boss }: MatchSetup) {
 }
 
 /** Called once the Learning Challenge (if any) is finished. `power` is 0..1. */
-export function resolveUltimate(state: MatchState, power: number) {
+export function resolveUltimate(state: MatchState, power: number, reflected = false) {
   if (state.phase !== 'challenge') return;
   state.ultimatePower = clamp(power, 0, 1);
+  state.ultimateReflected = reflected;
   setPhase(state, 'ultimate');
   act(state.player, 'ultimate');
-  act(state.opponent, 'idle');
+  act(state.opponent, reflected ? 'guard' : 'idle');
   state.opponent.move = null;
   state.hazards = [];
   state.player.facing = state.opponent.x >= state.player.x ? 1 : -1;
@@ -471,8 +473,15 @@ export function step(state: MatchState, inputs: { player: InputFrame; opponent: 
     state.player.actionTick += 1;
     state.opponent.actionTick += 1;
     state.player.y = 0;
-    if (state.phaseTick === config.ultimate.impactAt) {
-      const damage = Math.round(config.ultimate.damage * state.ultimatePower);
+    const damage = Math.round(config.ultimate.damage * state.ultimatePower);
+    if (state.ultimateReflected) {
+      if (state.phaseTick === config.ultimate.impactAt) events.push({ type: 'ultimateReflected' });
+      if (state.phaseTick === config.ultimate.impactAt + config.ultimate.returnTicks) {
+        state.player.hp = Math.max(0, state.player.hp - damage);
+        act(state.player, 'hit');
+        events.push({ type: 'ultimateBackfire', damage });
+      }
+    } else if (state.phaseTick === config.ultimate.impactAt) {
       state.opponent.hp = Math.max(0, state.opponent.hp - damage);
       act(state.opponent, 'hit');
       events.push({ type: 'ultimateHit', damage, power: state.ultimatePower });

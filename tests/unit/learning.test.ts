@@ -87,7 +87,7 @@ describe('challenge power', () => {
     expect(answer(once, c.question.answerIndex).result?.power).toBe(POWER.withHint);
   });
 
-  it('still powers the Ultimate when time runs out, and never changes a finished answer', () => {
+  it('ends with half power when time runs out, and never changes a finished answer', () => {
     const c = make();
     expect(timeUp(c).result).toEqual({ correct: false, power: POWER.missed, timeUp: true });
     const done = answer(c, c.question.answerIndex);

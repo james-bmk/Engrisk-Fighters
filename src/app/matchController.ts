@@ -101,7 +101,7 @@ export class MatchController {
   /** Closes a finished challenge and lets the Ultimate play. */
   finishChallenge() {
     if (!this.challenge?.result) return;
-    resolveUltimate(this.state, this.challenge.result.power);
+    resolveUltimate(this.state, this.challenge.result.power, this.challenge.result.timeUp);
     this.challenge = null;
   }
 }

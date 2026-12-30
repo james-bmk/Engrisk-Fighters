@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.4.1 (chờ duyệt)
-- Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì Ultimate vẫn ra với 50% sức mạnh và hiện đáp án.
+- Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì hiện đáp án, boss phản đòn và người chơi mất 50% sát thương của Ultimate.
 - Sau Ultimate trận đấu tiếp tục ngay, không đếm 3-2-1.
 
 ## 0.4.0 (chờ duyệt)
