@@ -7,6 +7,8 @@ export interface VocabularyItem {
   meaningVi: string;
   definitionEn: string;
   example: string;
+  /** A second, new sentence with a _____ gap. */
+  use: string;
   topic: string;
 }
 
@@ -38,5 +40,5 @@ export interface Question {
   hint: string;
   explanation: string;
   /** The grammar point being practised, shown with the question. */
-  focus?: { name: string; structure: string };
+  focus?: { name: string; structure: string; task?: string };
 }

@@ -1,0 +1,457 @@
+{
+  "id": "present-simple",
+  "name": "Present Simple",
+  "summary": "Kể việc làm hằng ngày, và điều luôn đúng.",
+  "lesson": [
+    {
+      "title": "Every day",
+      "text": "Dùng khi kể việc em làm đi làm lại, như mỗi sáng, mỗi tuần. Hay đi với every day, always, usually, often.",
+      "examples": [
+        {
+          "en": "I get up at six every day.",
+          "vi": "Ngày nào tớ cũng dậy lúc 6 giờ."
+        },
+        {
+          "en": "We often play chess.",
+          "vi": "Bọn tớ hay chơi cờ."
+        }
+      ]
+    },
+    {
+      "title": "He, she, it: add -s",
+      "text": "I, you, we, they: giữ nguyên động từ.\nHe, she, it, hoặc một người: thêm -s.\nTừ kết thúc bằng o, s, x, ch, sh thì thêm -es. have đổi thành has.",
+      "examples": [
+        {
+          "en": "He plays. She goes. It has.",
+          "vi": "plays, goes, has"
+        },
+        {
+          "en": "My father watches TV.",
+          "vi": "Bố tớ xem TV."
+        }
+      ],
+      "mistake": {
+        "wrong": "My father watch TV every night.",
+        "right": "My father watches TV every night.",
+        "why": "Bố là một người, nên watch phải thêm -es."
+      }
+    },
+    {
+      "title": "Say \"not\"",
+      "text": "Thêm don't hoặc doesn't trước động từ. Sau đó giữ nguyên động từ.",
+      "examples": [
+        {
+          "en": "I don't like fish.",
+          "vi": "Tớ không thích cá."
+        },
+        {
+          "en": "He doesn't like fish.",
+          "vi": "Cậu ấy không thích cá."
+        }
+      ],
+      "mistake": {
+        "wrong": "He doesn't likes fish.",
+        "right": "He doesn't like fish.",
+        "why": "doesn't đã có -es rồi, nên like không thêm -s nữa."
+      }
+    },
+    {
+      "title": "Ask a question",
+      "text": "Đặt Do hoặc Does lên đầu câu. Sau đó giữ nguyên động từ.",
+      "examples": [
+        {
+          "en": "Do you like music?",
+          "vi": "Cậu có thích nhạc không?"
+        },
+        {
+          "en": "Does she like music?",
+          "vi": "Bạn ấy có thích nhạc không?"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "avoid": "$who do not",
+      "say": "Với he, she, it hoặc một người, em dùng doesn't, không dùng don't."
+    },
+    {
+      "avoid": "{do|does} not $vs",
+      "say": "Sau don't hoặc doesn't, giữ nguyên động từ: $verb."
+    },
+    {
+      "avoid": "{am|is|are} {not |}$verb",
+      "say": "Bỏ am, is, are đi. Việc làm hằng ngày chỉ cần động từ. Nói \"không\" thì dùng don't, doesn't."
+    },
+    {
+      "needs": "$sv",
+      "say": "Xem lại \"ai\" và \"làm gì\". He, she, it: động từ thêm -s. Nói \"không\": don't, doesn't. Câu hỏi: Do, Does đứng đầu."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ps-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct verb.",
+      "prompt": "My mother _____ to work at seven.",
+      "options": [
+        {
+          "text": "go",
+          "why": "Mẹ là một người, nên go phải thêm -es."
+        },
+        {
+          "text": "going",
+          "why": "\"going\" không đứng một mình được."
+        },
+        {
+          "text": "gos",
+          "why": "Từ kết thúc bằng o thì thêm -es: goes."
+        },
+        {
+          "text": "goes",
+          "why": "Đúng rồi! Mẹ là một người: go thành goes."
+        }
+      ],
+      "answers": [
+        "goes"
+      ],
+      "hints": [
+        "Đây là việc mẹ làm hằng ngày.",
+        "He, she, it: thêm -s hoặc -es.",
+        "go kết thúc bằng chữ o."
+      ],
+      "explain": "My mother = she: goes."
+    },
+    {
+      "id": "ps-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which one is a habit?",
+      "prompt": "Câu nào kể việc làm hằng ngày?",
+      "options": [
+        {
+          "text": "\"I walk to school every day.\"",
+          "why": "Đúng rồi! \"every day\" là ngày nào cũng làm."
+        },
+        {
+          "text": "\"I am walking to school now.\"",
+          "why": "Câu này nói việc đang làm bây giờ."
+        },
+        {
+          "text": "\"I walked to school yesterday.\"",
+          "why": "Câu này nói việc hôm qua."
+        },
+        {
+          "text": "\"I will walk to school tomorrow.\"",
+          "why": "Câu này nói việc ngày mai."
+        }
+      ],
+      "answers": [
+        "\"I walk to school every day.\""
+      ],
+      "hints": [
+        "Tìm việc làm đi làm lại.",
+        "Dấu hiệu: every day, always, often.",
+        "\"now\" là bây giờ, \"yesterday\" là hôm qua, \"tomorrow\" là ngày mai."
+      ],
+      "explain": "Việc ngày nào cũng làm thì dùng Present Simple."
+    },
+    {
+      "id": "ps-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct word.",
+      "prompt": "_____ your brother play chess?",
+      "options": [
+        {
+          "text": "Do",
+          "why": "Do đi với you, we, they. Một người thì dùng Does."
+        },
+        {
+          "text": "Does",
+          "why": "Đúng rồi! Your brother là một người: Does."
+        },
+        {
+          "text": "Is",
+          "why": "Is không đi với động từ \"play\"."
+        },
+        {
+          "text": "Are",
+          "why": "Are không đi với động từ \"play\"."
+        }
+      ],
+      "answers": [
+        "Does"
+      ],
+      "hints": [
+        "Đây là câu hỏi về một việc hay làm.",
+        "Do hoặc Does + ai + động từ giữ nguyên.",
+        "Your brother = he."
+      ],
+      "explain": "Does + một người + động từ giữ nguyên: Does your brother play?"
+    },
+    {
+      "id": "ps-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which sentence is correct?",
+      "prompt": "Chọn câu đúng.",
+      "options": [
+        {
+          "text": "She doesn't eats meat.",
+          "why": "Sau doesn't giữ nguyên động từ: eat."
+        },
+        {
+          "text": "She don't eat meat.",
+          "why": "She đi với doesn't."
+        },
+        {
+          "text": "She doesn't eat meat.",
+          "why": "Đúng rồi! doesn't + eat giữ nguyên."
+        },
+        {
+          "text": "She not eats meat.",
+          "why": "Thiếu doesn't."
+        }
+      ],
+      "answers": [
+        "She doesn't eat meat."
+      ],
+      "hints": [
+        "Câu nói \"không làm\".",
+        "She + doesn't + động từ giữ nguyên.",
+        "Sau doesn't không có -s."
+      ],
+      "explain": "She doesn't eat meat: bạn ấy không ăn thịt."
+    },
+    {
+      "id": "ps-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Present Simple.",
+      "prompt": "My grandfather _____ (watch) the news every evening.",
+      "answers": [
+        "watches"
+      ],
+      "slots": {
+        "sv": "my grandfather watches",
+        "who": "my grandfather",
+        "verb": "watch",
+        "vs": "watches"
+      },
+      "hints": [
+        "Ông làm việc này mỗi tối.",
+        "He, she, it: thêm -s hoặc -es.",
+        "watch kết thúc bằng ch, nên thêm -es."
+      ],
+      "explain": "Ông là một người: watch thành watches."
+    },
+    {
+      "id": "ps-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Present Simple in the negative.",
+      "prompt": "Nam _____ (not / like) spicy food.",
+      "answers": [
+        "does not like"
+      ],
+      "slots": {
+        "sv": "Nam does not like",
+        "who": "Nam",
+        "verb": "like",
+        "vs": "likes"
+      },
+      "hints": [
+        "Nam \"không thích\".",
+        "Một người: doesn't + động từ giữ nguyên.",
+        "Sau doesn't viết \"like\", không thêm -s."
+      ],
+      "explain": "Nam doesn't like: Nam không thích."
+    },
+    {
+      "id": "ps-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Ask a question in the Present Simple.",
+      "prompt": "What time _____ (you / get up)?",
+      "answers": [
+        "do you get up"
+      ],
+      "slots": {
+        "sv": "do you get up",
+        "who": "you",
+        "verb": "get up",
+        "vs": "gets up"
+      },
+      "hints": [
+        "Em đang hỏi bạn dậy lúc mấy giờ.",
+        "What time + do + you + động từ giữ nguyên.",
+        "Bắt đầu bằng \"do you\"."
+      ],
+      "explain": "Câu hỏi: do đứng trước you. What time do you get up?"
+    },
+    {
+      "id": "ps-c4",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Write a full sentence about a habit.",
+      "prompt": "Kể việc Lan làm mỗi tối. Thêm các từ còn thiếu.",
+      "cues": [
+        "Lan",
+        "read",
+        "book",
+        "before bed"
+      ],
+      "answers": [
+        "Lan reads {a book|books|her book} before bed {|every night|every day}",
+        "Before bed Lan reads {a book|books|her book}"
+      ],
+      "must": [
+        "{book|books}",
+        "before bed"
+      ],
+      "slots": {
+        "sv": "Lan reads",
+        "who": "Lan",
+        "verb": "read",
+        "vs": "reads"
+      },
+      "hints": [
+        "Kể việc Lan hay làm.",
+        "Ai + động từ có -s + cái gì + khi nào.",
+        "read thêm -s, và thêm \"a\" trước \"book\"."
+      ],
+      "explain": "Lan reads a book before bed: Lan đọc sách trước khi ngủ."
+    },
+    {
+      "id": "ps-c5",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Ask a QUESTION about a habit.",
+      "prompt": "Hỏi xem em gái của bạn có thích mèo không.",
+      "cues": [
+        "your sister",
+        "like",
+        "cats",
+        "?"
+      ],
+      "answers": [
+        "Does your sister like cats"
+      ],
+      "must": [
+        "cats"
+      ],
+      "slots": {
+        "sv": "does your sister like",
+        "who": "your sister",
+        "verb": "like",
+        "vs": "likes"
+      },
+      "hints": [
+        "Đây là câu hỏi.",
+        "Does + một người + động từ giữ nguyên?",
+        "Bắt đầu bằng \"Does your sister\"."
+      ],
+      "explain": "Does your sister like cats? Sau Does, like không thêm -s."
+    },
+    {
+      "id": "ps-a1",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Make this sentence negative.",
+      "prompt": "Nói ngược lại: \"không thích\".",
+      "source": "My friends like horror films.",
+      "answers": [
+        "My friends do not like horror films"
+      ],
+      "must": [
+        "horror films"
+      ],
+      "slots": {
+        "sv": "my friends do not like",
+        "who": "zz",
+        "verb": "like",
+        "vs": "likes"
+      },
+      "hints": [
+        "Câu mới nói \"không thích\".",
+        "Nhiều người: don't + động từ giữ nguyên.",
+        "My friends là nhiều người, nên dùng don't."
+      ],
+      "explain": "My friends don't like horror films: các bạn tớ không thích phim ma."
+    },
+    {
+      "id": "ps-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite the sentence. Begin with \"My brother\".",
+      "prompt": "Đổi người trong câu: không phải \"tớ\" nữa, mà là \"anh trai tớ\". Nhớ đổi cả \"my\".",
+      "source": "I do my homework after dinner.",
+      "answers": [
+        "My brother does his homework after dinner"
+      ],
+      "must": [
+        "homework",
+        "his homework",
+        "after dinner"
+      ],
+      "slots": {
+        "sv": "my brother does",
+        "who": "my brother",
+        "verb": "zz",
+        "vs": "zz"
+      },
+      "hints": [
+        "Bây giờ câu kể về anh trai.",
+        "Một người: do thành does.",
+        "Bài tập của anh ấy: \"his homework\"."
+      ],
+      "explain": "Đổi người thì đổi hai chỗ: do thành does, my thành his."
+    },
+    {
+      "id": "ps-a3",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Write about Volt. What does he NOT do?",
+      "prompt": "Volt lười lắm. Cậu ấy không tập luyện vào Chủ nhật.",
+      "cues": [
+        "Volt",
+        "not",
+        "train",
+        "Sundays"
+      ],
+      "answers": [
+        "Volt does not train on {Sundays|Sunday}",
+        "On {Sundays|Sunday} Volt does not train"
+      ],
+      "must": [
+        "{on Sundays|on Sunday}"
+      ],
+      "slots": {
+        "sv": "Volt does not train",
+        "who": "Volt",
+        "verb": "train",
+        "vs": "trains"
+      },
+      "hints": [
+        "Câu này nói \"không làm\".",
+        "Một người: doesn't + động từ giữ nguyên.",
+        "\"Vào Chủ nhật\" là \"on Sundays\"."
+      ],
+      "explain": "Volt doesn't train on Sundays: Volt không tập vào Chủ nhật."
+    }
+  ]
+}

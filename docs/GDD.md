@@ -1,6 +1,60 @@
 # Engrisk Fighters: Game Design Document
 
-Cập nhật 2026-12-30, gồm các điều chỉnh đã được duyệt. Triết lý: **game first, education integrated**.
+Cập nhật 2026-12-30 cho **product pivot**: Educational Adventure RPG. Phần A là định hướng hiện tại. Phần B giữ thiết kế Battle Arena (Phase 1); chỗ nào hai phần khác nhau thì theo phần A.
+
+# A. Định hướng mới
+
+## A1. Mục tiêu
+Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và dùng được trong ngữ cảnh mới, không chỉ có thêm XP. Game không phải quiz trá hình.
+
+## A2. Tự đánh giá trước khi làm
+| Câu hỏi | Trả lời |
+| --- | --- |
+| Có tăng giá trị giáo dục không? | Có, nhờ tự viết câu, phản hồi theo đúng lỗi và phân biệt mức trợ giúp. Skill Tree và pixel art chỉ tạo động lực. |
+| Adventure ít effort nhất? | Top-down, một màn hình, đồ họa vẽ bằng code. Hợp với việc đi tìm theo chỉ dẫn hơn side-scrolling. |
+| Tái sử dụng gì? | Combat Engine, AI, Multiple Choice của Arena, âm thanh, Phaser, bộ test, ContentRepository. |
+| Nguy cơ quiz trá hình? | Có, cao nhất ở Dojo. Giảm bằng cách: câu viết ra làm thay đổi thế giới, đọc hiểu quyết định đi đâu, không hỏi khi đang di chuyển hay đánh. |
+| Thu hẹp gì? | Một nhiệm vụ, 4 chủ điểm nhỏ, không sửa combat, chưa có lịch ôn đầy đủ, chưa có AI grading. |
+
+## A3. Ba chế độ
+| Chế độ | Vai trò | Phase 2A |
+| --- | --- | --- |
+| Adventure | Khám phá, dùng tiếng Anh để hoàn thành nhiệm vụ | Hai nhiệm vụ: The Lantern Gate, The Golden Drum |
+| Dojo | Chọn chủ điểm, học và luyện, không cần đánh nhau | Skill Tree, 10 chủ điểm, 4 dạng bài |
+| Battle Arena | Vận dụng qua chiến đấu | Combat như Phase 1; cứ hai câu thì một câu lấy từ chủ điểm đã học ở Dojo |
+
+## A4. Nhiệm vụ "The Lantern Gate"
+1. Mia hỏi kế hoạch. Học *be going to*, tự viết kế hoạch; câu đó hiện trên màn hình suốt nhiệm vụ.
+2. Bảng thông báo viết bằng câu bị động. Học Passive, rồi đọc để biết đồ ở đâu.
+3. Tìm viên pha lê và chìa khóa. Không có mũi tên chỉ đường; tìm sai chỗ thì được giải thích, không bị phạt.
+4. Robot chỉ hiểu câu bị động. Viết đúng thì đèn lồng sáng, cổng mở.
+5. Mây đen kéo tới: dùng *be going to* cho dự đoán (ngữ cảnh mới), rồi trời mưa thật.
+6. Lễ hội bắt đầu: Lantern Badge, Fighter XP và danh sách câu em đã viết.
+
+### Nhiệm vụ "The Golden Drum"
+Trống vàng biến mất sau lễ hội. Em dùng Past Simple để kể điều đã thấy, sửa bộ nhớ của robot, đọc bản báo cáo để lần theo con mèo, hỏi mèo vì sao lấy trống, rồi báo lại cho Mia.
+
+### Daily Warm-up
+Lần đầu mở game trong ngày (khi đã học từ hôm trước), Mia mời em ôn: một câu nói to từ trí nhớ, rồi tối đa 5 bài. Có nút Later, không ép. Bài đến hạn luôn được chọn trước bài mới, yếu nhất trước; trộn chủ điểm chỉ trong từng nhóm đó. Lịch: 1, 3, 7, 14, 30 ngày; cần trợ giúp thì lùi hai bậc và quay lại ngày mai. Không có streak hay hình phạt khi bỏ một ngày. Thưởng 10 Fighter XP.
+
+## A5. English Mastery tách khỏi Fighter Level
+Learn → Recognize → Build → Use → Remember. Mỗi bước giữa cần **2 bài khác nhau tự làm đúng ngay lần đầu, không gợi ý**. Remember: đã đạt bước Use, và tự gõ đúng lại một bài sau ít nhất 3 ngày không gặp nó. Đúng sau gợi ý, đúng sau khi sửa và đã xem đáp án đều được ghi riêng, không tính là thành thạo. Mức hiện tại dựa trên kết quả mới nhất của từng bài: lỗi gần đây (trong 5 bài mới nhất của bước đó) làm mức tạm giảm, làm lại đúng thì mức trở lại. Với danh sách từ vựng, mỗi bước cần 80% số từ (16/20) và Remember cần nhớ lại một nửa số từ. Trả lời sai không làm mất XP. Fighter XP chỉ đến từ nhiệm vụ và trận đấu.
+
+## A6. Skill Tree
+8 nhánh. Chủ điểm chưa có bài hiện Coming Soon. Thứ tự chỉ là gợi ý, không khóa. Giáo viên mở chủ điểm bằng cách thêm một file nội dung.
+
+## A7. Hint và feedback
+Hint 1 nhắc chủ điểm, 2 cấu trúc, 3 thành phần thiếu, lần bấm thứ 4 hiện đáp án. Bài sai nói rõ sai gì. Câu tự viết chỉ bị chấm Incorrect khi thấy đúng lỗi đó, hoặc thiếu từ hay cấu trúc mà đề yêu cầu. Câu không chắc chắn hiện *Needs review*, kèm câu tham khảo và được giữ lại cho giáo viên.
+
+### Cách viết lời giải thích (theo góp ý 2026-12-30)
+Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một ý, bắt đầu từ cách nói tiếng Việt ("định", "sắp", "được"), có ví dụ ngay. Không dùng thuật ngữ như "ngôi thứ ba số ít", "nguyên mẫu", "trợ động từ"; nếu phải dùng (V3, passive) thì giải thích trước. Bài học chỉ dạy điều mà bài tập sẽ hỏi. Toàn bộ chữ dùng một font, Be Vietnam Pro; font pixel chỉ dành cho logo.
+
+## A8. Hướng mở rộng
+Navigation Missions (giới từ), Word Forge (từ loại), Messenger Missions (Reported Speech), Elite và Boss dùng bài viết câu. Chưa làm trong Phase 2A.
+
+# B. Battle Arena (Phase 1)
+
+Triết lý: **game first, education integrated**.
 
 ## 1. Product vision
 Game đối kháng 2D pixel art cho một học sinh lớp 8. Em muốn chơi lại, và càng nhớ tiếng Anh thì chiêu càng mạnh. Tay điều khiển vẫn quyết định phần lớn thắng thua.

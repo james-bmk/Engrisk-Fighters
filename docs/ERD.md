@@ -35,3 +35,8 @@ erDiagram
 | player_progress | student_id, xp | level tính từ xp |
 | xp_events | student_id, source_key, amount | unique (student_id, source_key) |
 | battle_history | student_id, client_battle_id, character, result, duration | unique (student_id, client_battle_id) |
+
+## Bổ sung từ Phase 2A
+- `question_versions`: thêm `stage` (recognize, construct, apply), `checks`, `must`, `slots`, `hints` (3 mức).
+- `answer_history`: thay `correct` bằng `verdict` (correct, incorrect, review) và `hint_used` bằng `support` (independent, hint, retry, revealed, unfinished); thêm `teacher_verdict`, `reviewed_at`.
+- Bảng mới `lessons` (concept_id, version, content) và `mission_progress` (student_id, mission_id, step, done).

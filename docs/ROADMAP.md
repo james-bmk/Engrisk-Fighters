@@ -4,15 +4,13 @@ Mỗi Phase một branch và một PR; không tự chuyển Phase; không merge 
 
 | Phase | Nội dung | Điều kiện đạt | Trạng thái |
 | --- | --- | --- | --- |
-| 1 | Vertical slice: đấu 1v1, Ultimate Challenge (vocabulary + grammar) | Chơi hết trận; combat chạy khi tắt challenge; em muốn chơi lại | Chờ chơi thử |
-| 2 | Combo, special, round, Power Up giữa round, 2 nhân vật khác nhau, chọn nhân vật, animation và asset | Không kẹt state; cân bằng | Chưa bắt đầu |
-| 3 | Supabase: migrations, auth, RLS, backup | RLS test qua; migrations chạy trên DB trống | Chưa |
-| 4 | 4 dạng câu hỏi, chấm server, 100 từ, 5 chủ điểm | Đáp án hợp lệ không bị từ chối; nội dung được giáo viên duyệt | Chưa |
-| 5 | Leitner, review queue, XP/Level, Dojo | Giả lập 30 ngày đúng; không nhân đôi XP | Chưa |
-| 6 | Teacher Lite và 4 báo cáo cơ bản | Thêm Unit mới không cần code | Chưa |
-| 7 | QA và phát hành MVP | Không còn lỗi chặn hoặc mất dữ liệu | Chưa |
+| 1 | Battle Arena 1v1, Ultimate Challenge | Chơi hết trận | Xong, đang chạy production |
+| 2A | Pivot: Main Menu, Skill Tree 10 chủ điểm, hai Adventure Mission, Dojo 4 dạng bài, Daily Warm-up với lịch ôn, tiến trình tạm | Acceptance Criteria trong brief 2A | Chờ duyệt |
+| 2B (đề xuất) | Sửa theo phản hồi chơi thử; combat sâu hơn và nhân vật Arena đẹp hơn; Navigation Mission | Học sinh tự viết được câu mới sau vài ngày | Chưa duyệt |
+| 3 | Supabase: migrations, auth, RLS, chấm ở server, backup | RLS test qua; không mất dữ liệu | Chưa |
+| 4 | Thêm Sentence Ordering, Error Correction, Word Formation | Đáp án hợp lệ không bị từ chối | Chưa |
+| 5 | Teacher Mode: câu cần duyệt, lỗi hay mắc, mức thành thạo, thêm nội dung | Thêm Unit mới không cần code | Chưa |
+| 6 | Mở rộng nhiệm vụ, Elite và Boss, cân bằng combat, chọn nhân vật | | Chưa |
 
-## Ghi nhận cho Phase 2 (từ QA Phase 1)
-- Cân bằng AI và chống spam Attack / hit stun.
-- Phân biệt kỹ năng của Blaze và Volt.
-- Character Selection.
+## Hoãn từ Phase 1
+Cân bằng AI và chống spam Attack, kỹ năng khác nhau cho Blaze và Volt, chọn nhân vật, combo.

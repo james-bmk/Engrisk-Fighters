@@ -1,0 +1,467 @@
+{
+  "id": "prepositions-time",
+  "name": "At, On, In (Time)",
+  "summary": "Chọn at, on hay in khi nói về thời gian.",
+  "lesson": [
+    {
+      "title": "at: the exact time",
+      "text": "Dùng at cho giờ chính xác. Và nhớ thuộc: at night, at the weekend.",
+      "examples": [
+        {
+          "en": "at six o'clock",
+          "vi": "lúc 6 giờ"
+        },
+        {
+          "en": "at night",
+          "vi": "vào ban đêm"
+        }
+      ]
+    },
+    {
+      "title": "on: a day",
+      "text": "Dùng on khi có tên một ngày: thứ mấy, ngày mấy.",
+      "examples": [
+        {
+          "en": "on Monday",
+          "vi": "vào thứ Hai"
+        },
+        {
+          "en": "on 5 May",
+          "vi": "vào ngày 5 tháng 5"
+        },
+        {
+          "en": "on my birthday",
+          "vi": "vào sinh nhật tớ"
+        }
+      ]
+    },
+    {
+      "title": "in: a long time",
+      "text": "Dùng in cho khoảng dài hơn: tháng, năm, mùa, buổi trong ngày.",
+      "examples": [
+        {
+          "en": "in July",
+          "vi": "vào tháng Bảy"
+        },
+        {
+          "en": "in 2025",
+          "vi": "vào năm 2025"
+        },
+        {
+          "en": "in the morning",
+          "vi": "vào buổi sáng"
+        }
+      ],
+      "mistake": {
+        "wrong": "My birthday is on July.",
+        "right": "My birthday is in July.",
+        "why": "July là cả một tháng, nên dùng in."
+      }
+    },
+    {
+      "title": "A small trick",
+      "text": "Càng cụ thể thì theo thứ tự: in (dài), on (một ngày), at (một giờ).\nCó tên ngày thì luôn dùng on, kể cả khi có buổi.",
+      "examples": [
+        {
+          "en": "in the morning, but on Monday morning",
+          "vi": "vào buổi sáng, nhưng: vào sáng thứ Hai"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "needs": "$phrase",
+      "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pr-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct word.",
+      "prompt": "The film starts _____ eight o'clock.",
+      "options": [
+        {
+          "text": "on",
+          "why": "on dùng cho ngày."
+        },
+        {
+          "text": "in",
+          "why": "in dùng cho tháng, năm, mùa."
+        },
+        {
+          "text": "at",
+          "why": "Đúng rồi! Giờ chính xác thì dùng at."
+        },
+        {
+          "text": "to",
+          "why": "to nghĩa là \"đến\"."
+        }
+      ],
+      "answers": [
+        "at"
+      ],
+      "hints": [
+        "eight o'clock là một giờ chính xác.",
+        "at + giờ, on + ngày, in + tháng, năm.",
+        "Đây là giờ hay ngày?"
+      ],
+      "explain": "at eight o'clock: lúc 8 giờ."
+    },
+    {
+      "id": "pr-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct word.",
+      "prompt": "We have music _____ Friday.",
+      "options": [
+        {
+          "text": "at",
+          "why": "at dùng cho giờ."
+        },
+        {
+          "text": "in",
+          "why": "in dùng cho tháng, năm, mùa."
+        },
+        {
+          "text": "by",
+          "why": "by không dùng ở đây."
+        },
+        {
+          "text": "on",
+          "why": "Đúng rồi! Friday là một ngày."
+        }
+      ],
+      "answers": [
+        "on"
+      ],
+      "hints": [
+        "Friday là thứ Sáu.",
+        "at + giờ, on + ngày, in + tháng, năm.",
+        "Đây là một ngày."
+      ],
+      "explain": "on Friday: vào thứ Sáu."
+    },
+    {
+      "id": "pr-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct word.",
+      "prompt": "It is very hot _____ summer.",
+      "options": [
+        {
+          "text": "in",
+          "why": "Đúng rồi! Mùa là khoảng dài."
+        },
+        {
+          "text": "on",
+          "why": "on dùng cho ngày."
+        },
+        {
+          "text": "at",
+          "why": "at dùng cho giờ."
+        },
+        {
+          "text": "to",
+          "why": "to nghĩa là \"đến\"."
+        }
+      ],
+      "answers": [
+        "in"
+      ],
+      "hints": [
+        "summer là mùa hè.",
+        "Khoảng dài thì dùng in.",
+        "Mùa dài hơn một ngày."
+      ],
+      "explain": "in summer: vào mùa hè."
+    },
+    {
+      "id": "pr-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which one is correct?",
+      "prompt": "Chọn câu đúng.",
+      "options": [
+        {
+          "text": "I was born on 2013.",
+          "why": "2013 là cả năm, không phải một ngày."
+        },
+        {
+          "text": "I was born in 2013.",
+          "why": "Đúng rồi! Năm thì dùng in."
+        },
+        {
+          "text": "I was born at 2013.",
+          "why": "2013 không phải là giờ."
+        },
+        {
+          "text": "I was born in 5 May.",
+          "why": "5 May là một ngày, nên dùng on."
+        }
+      ],
+      "answers": [
+        "I was born in 2013."
+      ],
+      "hints": [
+        "2013 là một năm.",
+        "at + giờ, on + ngày, in + tháng, năm.",
+        "Năm là khoảng dài."
+      ],
+      "explain": "in 2013: vào năm 2013."
+    },
+    {
+      "id": "pr-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Type at, on or in.",
+      "prompt": "My birthday is _____ October.",
+      "answers": [
+        "in"
+      ],
+      "slots": {
+        "phrase": "in October"
+      },
+      "hints": [
+        "October là tháng Mười.",
+        "at + giờ, on + ngày, in + tháng, năm.",
+        "Tháng là khoảng dài."
+      ],
+      "explain": "in October: vào tháng Mười."
+    },
+    {
+      "id": "pr-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Type at, on or in.",
+      "prompt": "The party is _____ 20 November.",
+      "answers": [
+        "on"
+      ],
+      "slots": {
+        "phrase": "on 20 November"
+      },
+      "hints": [
+        "Đây là ngày 20 tháng 11.",
+        "at + giờ, on + ngày, in + tháng, năm.",
+        "Có ngày cụ thể."
+      ],
+      "explain": "on 20 November: vào ngày 20 tháng 11."
+    },
+    {
+      "id": "pr-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Type at, on or in.",
+      "prompt": "Owls hunt _____ night.",
+      "answers": [
+        "at"
+      ],
+      "slots": {
+        "phrase": "at night"
+      },
+      "hints": [
+        "Cụm này phải nhớ thuộc.",
+        "\"vào ban đêm\" là một cụm đặc biệt.",
+        "Dùng từ giống như khi nói giờ."
+      ],
+      "explain": "at night: vào ban đêm."
+    },
+    {
+      "id": "pr-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Type at, on or in.",
+      "prompt": "I have a test _____ Monday morning.",
+      "answers": [
+        "on"
+      ],
+      "slots": {
+        "phrase": "on Monday morning"
+      },
+      "hints": [
+        "Ở đây có tên một ngày.",
+        "Có tên ngày thì luôn dùng on.",
+        "in the morning, nhưng ... Monday morning."
+      ],
+      "explain": "Có Monday nên dùng on: on Monday morning."
+    },
+    {
+      "id": "pr-c5",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Write a full sentence about a habit.",
+      "prompt": "Thêm các từ còn thiếu.",
+      "cues": [
+        "we",
+        "have",
+        "English",
+        "Tuesday"
+      ],
+      "answers": [
+        "We have English on {Tuesday|Tuesdays} {|every week}",
+        "On {Tuesday|Tuesdays} we have English"
+      ],
+      "must": [
+        "we have English"
+      ],
+      "slots": {
+        "phrase": "{on Tuesday|on Tuesdays}",
+        "verb": "have",
+        "vs": "has"
+      },
+      "hints": [
+        "Tuesday là thứ Ba.",
+        "Ai + làm gì + cái gì + khi nào.",
+        "Ngày thì dùng at, on hay in?"
+      ],
+      "explain": "on Tuesday: vào thứ Ba.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "we have",
+          "say": "Với we, em dùng have, không dùng has."
+        }
+      ]
+    },
+    {
+      "id": "pr-a1",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Describe a habit.",
+      "prompt": "Bà em dậy lúc 5 giờ sáng. Viết một câu.",
+      "cues": [
+        "my grandmother",
+        "get up",
+        "five o'clock",
+        "morning"
+      ],
+      "answers": [
+        "My grandmother gets up at {five o'clock|five} in the morning",
+        "My grandmother gets up at {five o'clock|five} every morning",
+        "Every morning my grandmother gets up at {five o'clock|five}",
+        "Every morning at {five o'clock|five} my grandmother gets up",
+        "My grandmother gets up every morning at {five o'clock|five}",
+        "In the morning my grandmother gets up at {five o'clock|five}"
+      ],
+      "must": [
+        "my grandmother gets up",
+        "five",
+        "{in the morning|every morning}"
+      ],
+      "slots": {
+        "phrase": "{at five|at five o'clock}",
+        "verb": "get"
+      },
+      "hints": [
+        "Câu này có hai chỗ nói về thời gian.",
+        "at + giờ, in + buổi.",
+        "get up thêm -s thành \"gets up\". \"Vào buổi sáng\" là \"in the morning\"."
+      ],
+      "explain": "at five o'clock (giờ) in the morning (buổi). Nhớ gets có -s.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "my grandmother gets",
+          "say": "\"My grandmother\" là một người, nên động từ thêm -s: gets up."
+        }
+      ]
+    },
+    {
+      "id": "pr-a2",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Invite a friend.",
+      "prompt": "Bữa tiệc bắt đầu lúc 7 giờ, vào thứ Bảy. Viết một câu.",
+      "cues": [
+        "the party",
+        "start",
+        "seven o'clock",
+        "Saturday"
+      ],
+      "answers": [
+        "The party {starts|will start} at {seven o'clock|seven} on Saturday",
+        "The party {starts|will start} on Saturday at {seven o'clock|seven}"
+      ],
+      "must": [
+        "{the party starts|the party will start}",
+        "{at seven|at seven o'clock}"
+      ],
+      "slots": {
+        "phrase": "on Saturday",
+        "verb": "start"
+      },
+      "hints": [
+        "Câu này có một giờ và một ngày.",
+        "at + giờ, on + ngày.",
+        "start thêm -s: The party starts at... on..."
+      ],
+      "explain": "at seven o'clock (giờ) on Saturday (ngày).",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "the party {starts|will start}",
+          "say": "\"The party\" là một thứ, nên động từ thêm -s: starts. Sau will thì giữ nguyên: will start."
+        }
+      ]
+    },
+    {
+      "id": "pr-a3",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite the sentence with the new time.",
+      "prompt": "Đổi \"on Sunday\" thành \"the evening\". Từ nhỏ đứng trước cũng phải đổi.",
+      "source": "We play chess on Sunday.",
+      "answers": [
+        "We play chess in the evening"
+      ],
+      "must": [
+        "we play chess",
+        "the evening"
+      ],
+      "slots": {
+        "phrase": "in the evening",
+        "verb": "play"
+      },
+      "hints": [
+        "\"the evening\" là buổi tối.",
+        "at + giờ, on + ngày, in + buổi.",
+        "Buổi trong ngày thì dùng gì?"
+      ],
+      "explain": "in the evening: vào buổi tối.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "we play",
+          "say": "Với we, giữ nguyên động từ, không thêm -s: play."
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@ const HELD: Record<string, 'left' | 'right' | 'block'> = {
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyK: 'block',
 };
 const PRESSED: Record<string, Press> = { KeyJ: 'attack', KeyL: 'dodge', KeyU: 'ultimate' };
+/** True while the learner is writing, so game keys must not swallow letters. */
+export const isTyping = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
 /** A press made slightly too early still counts: this many ticks of buffering. */
 const BUFFER_TICKS = 8;
 
@@ -18,7 +20,7 @@ export function createKeyboardInput() {
   const buffer = new Map<Press, number>();
 
   window.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e)) return;
     if (HELD[e.code]) held.add(e.code);
     const press = PRESSED[e.code];
     if (press && !e.repeat) buffer.set(press, BUFFER_TICKS);
@@ -40,6 +42,28 @@ export function createKeyboardInput() {
         else buffer.set(press, ttl - 1);
       }
       return frame;
+    },
+  };
+}
+
+const WALK: Record<string, [x: number, y: number]> = {
+  KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0],
+  KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1],
+};
+
+/** Four-way movement for the village. */
+export function createWalkInput() {
+  const held = new Set<string>();
+  window.addEventListener('keydown', (e) => {
+    if (WALK[e.code] && !isTyping(e) && !e.ctrlKey && !e.metaKey && !e.altKey) held.add(e.code);
+  });
+  window.addEventListener('keyup', (e) => held.delete(e.code));
+  return {
+    clear: () => held.clear(),
+    direction() {
+      let [x, y] = [0, 0];
+      for (const code of held) { x += WALK[code]![0]; y += WALK[code]![1]; }
+      return { x: Math.sign(x), y: Math.sign(y) };
     },
   };
 }

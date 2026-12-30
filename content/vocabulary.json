@@ -6,7 +6,8 @@
     "meaningVi": "làm tình nguyện",
     "definitionEn": "to offer to do helpful work without pay",
     "example": "We volunteer at the library on Sundays.",
-    "topic": "Community"
+    "topic": "Community",
+    "use": "Many students _____ at the hospital every summer. Nobody pays them."
   },
   {
     "id": "v-donate",
@@ -15,7 +16,8 @@
     "meaningVi": "quyên góp",
     "definitionEn": "to give money or things to people who need them",
     "example": "They donate old books to a village school.",
-    "topic": "Community"
+    "topic": "Community",
+    "use": "I want to _____ my old clothes to poor children."
   },
   {
     "id": "v-recycle",
@@ -24,7 +26,8 @@
     "meaningVi": "tái chế",
     "definitionEn": "to treat used things so they can be used again",
     "example": "We recycle paper and bottles at home.",
-    "topic": "Environment"
+    "topic": "Environment",
+    "use": "Don't throw this bottle away. We can _____ it and make a new one."
   },
   {
     "id": "v-protect",
@@ -33,7 +36,8 @@
     "meaningVi": "bảo vệ",
     "definitionEn": "to keep someone or something safe",
     "example": "Trees help protect the soil.",
-    "topic": "Environment"
+    "topic": "Environment",
+    "use": "A helmet can _____ your head when you ride a bike."
   },
   {
     "id": "v-pollution",
@@ -42,7 +46,8 @@
     "meaningVi": "sự ô nhiễm",
     "definitionEn": "dirt or harmful things in the air, water or land",
     "example": "Air pollution is bad for our health.",
-    "topic": "Environment"
+    "topic": "Environment",
+    "use": "Smoke from cars causes air _____."
   },
   {
     "id": "v-environment",
@@ -51,7 +56,8 @@
     "meaningVi": "môi trường",
     "definitionEn": "the natural world around us",
     "example": "We should keep the environment clean.",
-    "topic": "Environment"
+    "topic": "Environment",
+    "use": "Plastic bags are bad for the _____."
   },
   {
     "id": "v-leisure",
@@ -60,7 +66,8 @@
     "meaningVi": "thời gian rảnh rỗi",
     "definitionEn": "free time when you are not working or studying",
     "example": "What do you do in your leisure time?",
-    "topic": "Leisure"
+    "topic": "Leisure",
+    "use": "I play chess in my _____ time."
   },
   {
     "id": "v-popular",
@@ -69,7 +76,8 @@
     "meaningVi": "phổ biến",
     "definitionEn": "liked by many people",
     "example": "Football is popular with students.",
-    "topic": "Leisure"
+    "topic": "Leisure",
+    "use": "This song is very _____. Everybody knows it."
   },
   {
     "id": "v-relax",
@@ -78,7 +86,8 @@
     "meaningVi": "thư giãn",
     "definitionEn": "to rest and stop worrying",
     "example": "I listen to music to relax.",
-    "topic": "Leisure"
+    "topic": "Leisure",
+    "use": "The exam is over. Now you can rest and _____."
   },
   {
     "id": "v-exercise",
@@ -87,7 +96,8 @@
     "meaningVi": "việc tập thể dục",
     "definitionEn": "activity that keeps your body strong and fit",
     "example": "Daily exercise helps you sleep well.",
-    "topic": "Health"
+    "topic": "Health",
+    "use": "Running is good _____ for your heart."
   },
   {
     "id": "v-healthy",
@@ -96,7 +106,8 @@
     "meaningVi": "khỏe mạnh",
     "definitionEn": "physically strong and not ill",
     "example": "Eating vegetables keeps you healthy.",
-    "topic": "Health"
+    "topic": "Health",
+    "use": "Fruit and vegetables are _____ food."
   },
   {
     "id": "v-habit",
@@ -105,7 +116,8 @@
     "meaningVi": "thói quen",
     "definitionEn": "something you do often, almost without thinking",
     "example": "Reading before bed is a good habit.",
-    "topic": "Daily life"
+    "topic": "Daily life",
+    "use": "Brushing your teeth twice a day is a good _____."
   },
   {
     "id": "v-chore",
@@ -114,7 +126,8 @@
     "meaningVi": "việc nhà",
     "definitionEn": "a small job that you do regularly at home",
     "example": "Washing the dishes is my daily chore.",
-    "topic": "Daily life"
+    "topic": "Daily life",
+    "use": "Cleaning my room is a _____ that I do every weekend."
   },
   {
     "id": "v-neighbour",
@@ -123,7 +136,8 @@
     "meaningVi": "hàng xóm",
     "definitionEn": "a person who lives near you",
     "example": "Our neighbour waters our plants.",
-    "topic": "Community"
+    "topic": "Community",
+    "use": "My _____ lives next door and often helps us."
   },
   {
     "id": "v-device",
@@ -132,7 +146,8 @@
     "meaningVi": "thiết bị",
     "definitionEn": "a machine or tool made for a special job",
     "example": "A phone is a useful device.",
-    "topic": "Technology"
+    "topic": "Technology",
+    "use": "This small _____ can count your steps."
   },
   {
     "id": "v-download",
@@ -141,7 +156,8 @@
     "meaningVi": "tải xuống",
     "definitionEn": "to copy data from the internet to your computer",
     "example": "You can download the app for free.",
-    "topic": "Technology"
+    "topic": "Technology",
+    "use": "It takes two minutes to _____ this game from the internet."
   },
   {
     "id": "v-invent",
@@ -150,7 +166,8 @@
     "meaningVi": "phát minh",
     "definitionEn": "to make something that did not exist before",
     "example": "Who will invent a flying car?",
-    "topic": "Technology"
+    "topic": "Technology",
+    "use": "I want to _____ a machine that does my homework."
   },
   {
     "id": "v-useful",
@@ -159,7 +176,8 @@
     "meaningVi": "hữu ích",
     "definitionEn": "helping you to do something",
     "example": "This dictionary is very useful.",
-    "topic": "School life"
+    "topic": "School life",
+    "use": "This map is very _____ when you visit a new city."
   },
   {
     "id": "v-creative",
@@ -168,7 +186,8 @@
     "meaningVi": "sáng tạo",
     "definitionEn": "good at thinking of new ideas",
     "example": "She is very creative and draws comics.",
-    "topic": "School life"
+    "topic": "School life",
+    "use": "She writes songs and paints pictures. She is very _____."
   },
   {
     "id": "v-improve",
@@ -177,6 +196,7 @@
     "meaningVi": "cải thiện",
     "definitionEn": "to become better or make something better",
     "example": "Practice will improve your English.",
-    "topic": "School life"
+    "topic": "School life",
+    "use": "If you practise every day, your English will _____."
   }
 ]

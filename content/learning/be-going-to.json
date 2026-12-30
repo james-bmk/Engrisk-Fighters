@@ -1,0 +1,715 @@
+{
+  "id": "be-going-to",
+  "name": "Be going to",
+  "summary": "Kể việc em định làm, hoặc việc sắp xảy ra.",
+  "lesson": [
+    {
+      "title": "I have a plan",
+      "text": "Em đã định làm một việc, và giờ kể cho bạn nghe. Tiếng Việt mình hay nói \"Tớ định...\".",
+      "examples": [
+        {
+          "en": "I am going to play football tonight.",
+          "vi": "Tối nay tớ định chơi bóng đá."
+        },
+        {
+          "en": "I am going to visit my uncle on Sunday.",
+          "vi": "Chủ nhật tớ định đi thăm chú."
+        }
+      ]
+    },
+    {
+      "title": "Three pieces",
+      "text": "Câu kể kế hoạch luôn có 3 mảnh:\n1. am, is hoặc are\n2. going to\n3. việc định làm (giữ nguyên động từ, không thêm gì)",
+      "parts": [
+        {
+          "text": "I",
+          "role": "who"
+        },
+        {
+          "text": "am",
+          "role": "extra"
+        },
+        {
+          "text": "going to",
+          "role": "verb"
+        },
+        {
+          "text": "repair",
+          "role": "extra"
+        },
+        {
+          "text": "the robot",
+          "role": "what"
+        }
+      ],
+      "mistake": {
+        "wrong": "She going to plays chess.",
+        "right": "She is going to play chess.",
+        "why": "Câu sai thiếu \"is\". Và sau \"going to\" chỉ viết play, không thêm -s."
+      }
+    },
+    {
+      "title": "am, is or are?",
+      "text": "Nhìn xem câu đang nói về ai:\nI: dùng am\nHe, she, it, hoặc một người: dùng is\nYou, we, they, hoặc nhiều người: dùng are",
+      "examples": [
+        {
+          "en": "My sister is going to cook.",
+          "vi": "Chị tớ định nấu ăn."
+        },
+        {
+          "en": "They are going to swim.",
+          "vi": "Họ định đi bơi."
+        }
+      ]
+    },
+    {
+      "title": "It is about to happen",
+      "text": "Em nhìn thấy một dấu hiệu, nên biết việc gì sắp xảy ra. Tiếng Việt mình nói \"sắp\".",
+      "examples": [
+        {
+          "en": "Look at that tower! It is going to fall.",
+          "vi": "Nhìn cái tháp kìa! Nó sắp đổ rồi."
+        }
+      ]
+    },
+    {
+      "title": "Say \"not\" and ask",
+      "text": "Nói \"không\": thêm not sau am, is, are.\nHỏi: đưa am, is, are lên đầu câu.",
+      "examples": [
+        {
+          "en": "I am not going to sleep.",
+          "vi": "Tớ không định đi ngủ."
+        },
+        {
+          "en": "Are you going to sleep?",
+          "vi": "Cậu định đi ngủ à?"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "needs": "going to",
+      "say": "Bài này cần có \"going to\". Câu của em chưa có. Có thể câu em viết không sai, nhưng mình đang luyện \"going to\"."
+    },
+    {
+      "avoid": "will {be |not |}going to",
+      "say": "Chọn một thôi: \"will\" hoặc \"going to\". Bài này dùng am, is, are + going to."
+    },
+    {
+      "needs": "{am|is|are}",
+      "say": "Câu của em thiếu am, is hoặc are. Nó đứng ngay trước \"going to\"."
+    },
+    {
+      "needs": "$sb going to",
+      "say": "Xem lại phần trước \"going to\": I đi với am. He, she, it đi với is. You, we, they đi với are. Nói \"không\" thì thêm not sau đó. Câu hỏi thì đưa am, is, are lên đầu."
+    },
+    {
+      "needs": "going to $verb",
+      "say": "Sau \"going to\", giữ nguyên động từ, không thêm gì: $verb."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "gt-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Who already has a plan?",
+      "prompt": "Ai đã có kế hoạch từ trước?",
+      "options": [
+        {
+          "text": "\"I'm going to visit my uncle on Sunday. I have my ticket.\"",
+          "why": "Đúng rồi! Bạn ấy mua vé rồi, tức là đã định đi từ trước."
+        },
+        {
+          "text": "\"Oh, you look tired. I'll carry your bag.\"",
+          "why": "Bạn này vừa nghĩ ra lúc nhìn thấy em mệt. Chưa có kế hoạch từ trước."
+        },
+        {
+          "text": "\"I visit my uncle every Sunday.\"",
+          "why": "Đây là việc tuần nào cũng làm, không phải một kế hoạch mới."
+        },
+        {
+          "text": "\"I visited my uncle last Sunday.\"",
+          "why": "Việc này đã xảy ra tuần trước rồi."
+        }
+      ],
+      "answers": [
+        "\"I'm going to visit my uncle on Sunday. I have my ticket.\""
+      ],
+      "hints": [
+        "Tìm người đã định làm một việc từ trước.",
+        "Kế hoạch là việc chưa làm, nhưng đã quyết định rồi.",
+        "Ai đã chuẩn bị sẵn một thứ?"
+      ],
+      "explain": "Việc đã định từ trước thì dùng \"be going to\"."
+    },
+    {
+      "id": "gt-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "They _____ a new robot next month.",
+      "options": [
+        {
+          "text": "are going to build",
+          "why": "Đúng rồi! Đủ 3 mảnh: are, going to, build."
+        },
+        {
+          "text": "is going to build",
+          "why": "They là nhiều người, nên dùng are."
+        },
+        {
+          "text": "going to build",
+          "why": "Thiếu are ở phía trước."
+        },
+        {
+          "text": "are going to building",
+          "why": "Sau \"going to\" chỉ viết build, không thêm -ing."
+        }
+      ],
+      "answers": [
+        "are going to build"
+      ],
+      "hints": [
+        "Đếm xem câu có đủ 3 mảnh không.",
+        "am / is / are + going to + động từ giữ nguyên.",
+        "They là nhiều người. Dùng am, is hay are?"
+      ],
+      "explain": "They are going to build: đủ 3 mảnh."
+    },
+    {
+      "id": "gt-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Why does the speaker say \"going to\"?",
+      "prompt": "\"Look at that tower! It is going to fall.\"",
+      "options": [
+        {
+          "text": "The speaker can see a sign now.",
+          "why": "Đúng rồi! Bạn ấy nhìn thấy cái tháp nghiêng nên biết nó sắp đổ."
+        },
+        {
+          "text": "The tower falls every day.",
+          "why": "Tháp không đổ mỗi ngày."
+        },
+        {
+          "text": "The tower fell yesterday.",
+          "why": "Tháp chưa đổ. Nó sắp đổ."
+        },
+        {
+          "text": "The speaker wants to help.",
+          "why": "Bạn ấy đang báo trước một việc, không phải muốn giúp."
+        }
+      ],
+      "answers": [
+        "The speaker can see a sign now."
+      ],
+      "hints": [
+        "Bạn ấy đang nhìn cái gì?",
+        "\"going to\" có hai nghĩa: \"định làm\" hoặc \"sắp xảy ra\".",
+        "\"Look!\" nghĩa là \"Nhìn kìa!\"."
+      ],
+      "explain": "Nhìn thấy dấu hiệu, biết việc sắp xảy ra: dùng \"be going to\"."
+    },
+    {
+      "id": "gt-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use \"be going to\".",
+      "prompt": "My sister _____ (visit) our uncle this Sunday. She has her ticket.",
+      "answers": [
+        "is going to visit"
+      ],
+      "slots": {
+        "sb": "my sister is",
+        "verb": "visit"
+      },
+      "hints": [
+        "Chị ấy đã định đi từ trước (có vé rồi).",
+        "am / is / are + going to + động từ giữ nguyên.",
+        "My sister là một người. Dùng am, is hay are?"
+      ],
+      "explain": "My sister là một người nên dùng is. Đủ 3 mảnh: is, going to, visit."
+    },
+    {
+      "id": "gt-c2",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Use \"be going to\" to talk about a future plan.",
+      "prompt": "Kể kế hoạch của em. Tự thêm các từ còn thiếu.",
+      "cues": [
+        "I",
+        "play",
+        "golf",
+        "next weekend",
+        "school friends"
+      ],
+      "answers": [
+        "I am going to play golf with {my |some |some of my |}school friends next weekend",
+        "I am going to play golf next weekend with {my |some |some of my |}school friends",
+        "Next weekend I am going to play golf with {my |some |some of my |}school friends",
+        "I am going to play golf with {my |some |}friends from {my |}school next weekend",
+        "{My |Some |Some of my |}school friends and I are going to play golf next weekend",
+        "{My |Some |}friends from {my |}school and I are going to play golf next weekend",
+        "Next weekend {my |some |}school friends and I are going to play golf",
+        "Next weekend {my |some |}friends from {my |}school and I are going to play golf"
+      ],
+      "must": [
+        "golf",
+        "{friends|school friends}",
+        "school",
+        "next weekend"
+      ],
+      "checks": [
+        {
+          "needs": "going to",
+          "say": "Bài này cần có \"going to\". Câu của em chưa có. Có thể câu em viết không sai, nhưng mình đang luyện \"going to\"."
+        },
+        {
+          "needs": "{am|is|are}",
+          "say": "Câu của em thiếu am, is hoặc are. Nó đứng ngay trước \"going to\"."
+        },
+        {
+          "needs": "{I am|friends and I are} going to",
+          "say": "I đi với am: I am going to... Còn \"my friends and I\" là nhiều người, nên đi với are."
+        },
+        {
+          "needs": "going to play",
+          "say": "Sau \"going to\", giữ nguyên động từ: play."
+        },
+        {
+          "avoid": "golf {to|for|and|by} {my |}school friends",
+          "say": "Chơi \"với\" ai thì dùng with."
+        }
+      ],
+      "hints": [
+        "Em đang kể việc mình định làm.",
+        "I am going to + làm gì + với ai + khi nào.",
+        "Em cần thêm: \"am going to\", từ nghĩa là \"với\", và \"my\" (của tớ)."
+      ],
+      "explain": "Em đã tự thêm \"am going to\", \"with\" (với) và \"my\" (của tớ). Giỏi lắm!"
+    },
+    {
+      "id": "gt-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use \"be going to\" in the negative.",
+      "prompt": "We _____ (not / watch) TV tonight. We have a match.",
+      "answers": [
+        "are not going to watch"
+      ],
+      "slots": {
+        "sb": "we are not",
+        "verb": "watch"
+      },
+      "hints": [
+        "Câu này nói \"không định làm\".",
+        "am / is / are + not + going to + động từ giữ nguyên.",
+        "We đi với are. Đặt not ngay sau are."
+      ],
+      "explain": "Nói \"không định\": thêm not sau are. We are not (aren't) going to watch TV."
+    },
+    {
+      "id": "gt-c4",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Ask a QUESTION with \"be going to\".",
+      "prompt": "Em muốn biết bạn có định tham gia không. Viết câu hỏi.",
+      "cues": [
+        "you",
+        "join",
+        "karate club",
+        "next month",
+        "?"
+      ],
+      "answers": [
+        "Are you going to join {the|a|our} karate club next month",
+        "Next month are you going to join {the|a|our} karate club"
+      ],
+      "must": [
+        "karate club",
+        "next month"
+      ],
+      "slots": {
+        "sb": "are you",
+        "verb": "join"
+      },
+      "hints": [
+        "Đây là câu hỏi, nên đổi chỗ phần đầu câu.",
+        "Are you going to + động từ giữ nguyên + ...?",
+        "Bắt đầu bằng \"Are you\". Nhớ thêm \"the\" trước \"karate club\"."
+      ],
+      "explain": "Câu hỏi thì đưa are lên đầu: Are you going to join the karate club next month?"
+    },
+    {
+      "id": "gt-a1",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "What do the signs tell you? Use \"be going to\".",
+      "prompt": "A boy is running fast on wet ice, and he is not looking.",
+      "cues": [
+        "he",
+        "fall"
+      ],
+      "answers": [
+        "He is going to fall {|over|down|soon|on the ice|over soon|down soon}"
+      ],
+      "must": [
+        "fall"
+      ],
+      "slots": {
+        "sb": "he is",
+        "verb": "fall"
+      },
+      "hints": [
+        "Việc gì sắp xảy ra với bạn nam này?",
+        "He + is + going to + động từ giữ nguyên.",
+        "\"fall\" nghĩa là \"ngã\"."
+      ],
+      "explain": "Bạn ấy chạy nhanh trên băng ướt mà không nhìn. Em thấy dấu hiệu nên nói: He is going to fall (bạn ấy sắp ngã)."
+    },
+    {
+      "id": "gt-a2",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Talk about your plan. Any correct future form is OK.",
+      "prompt": "Bạn hỏi: \"What are your plans for this weekend?\"",
+      "cues": [
+        "I",
+        "play",
+        "badminton",
+        "brother",
+        "this weekend"
+      ],
+      "answers": [
+        "I {am going to play|am playing|will play} badminton with my {|little |younger |older |big |elder }brother this weekend",
+        "I {am going to play|am playing|will play} badminton this weekend with my {|little |younger |older |big |elder }brother",
+        "This weekend I {am going to play|am playing|will play} badminton with my {|little |younger |older |big |elder }brother",
+        "My brother and I {are going to play|are playing|will play} badminton this weekend",
+        "This weekend my brother and I {are going to play|are playing|will play} badminton"
+      ],
+      "must": [
+        "badminton",
+        "brother",
+        "this weekend"
+      ],
+      "checks": [
+        {
+          "needs": "{going to play|am playing|are playing|will play}",
+          "say": "Đây là việc chưa xảy ra. Dùng \"am going to play\" nhé."
+        },
+        {
+          "needs": "{I am|and I are|I will|and I will}",
+          "say": "Xem lại phần đầu câu: I am... hoặc I will..."
+        }
+      ],
+      "hints": [
+        "Kể một việc em sẽ làm cuối tuần này.",
+        "I am going to + làm gì + với ai + khi nào.",
+        "Em cần thêm từ nghĩa là \"với\" và \"my\" (của tớ)."
+      ],
+      "explain": "Kể kế hoạch thì \"am going to play\" là hợp nhất. \"am playing\" và \"will play\" cũng đúng."
+    },
+    {
+      "id": "gt-a3",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite with \"be going to\". Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"I\". Giữ nguyên ý của câu gốc.",
+      "source": "My plan for tomorrow is to clean my room.",
+      "answers": [
+        "I am going to clean my room tomorrow",
+        "Tomorrow I am going to clean my room"
+      ],
+      "must": [
+        "my room",
+        "tomorrow"
+      ],
+      "slots": {
+        "sb": "I am",
+        "verb": "clean"
+      },
+      "hints": [
+        "\"My plan is to...\" nghĩa là \"Tớ định...\".",
+        "I am going to + làm gì + khi nào.",
+        "Đừng quên: dọn cái gì, và khi nào?"
+      ],
+      "explain": "\"My plan is to clean\" và \"I am going to clean\" có cùng nghĩa: tớ định dọn."
+    },
+    {
+      "id": "gt-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which sentence is correct?",
+      "prompt": "Chọn câu đúng.",
+      "options": [
+        {
+          "text": "We going to have a party tomorrow.",
+          "why": "Thiếu are trước \"going to\"."
+        },
+        {
+          "text": "We are going have a party tomorrow.",
+          "why": "Thiếu \"to\" sau \"going\"."
+        },
+        {
+          "text": "We're going to have a party tomorrow.",
+          "why": "Đúng rồi! We're = We are. Đủ 3 mảnh."
+        },
+        {
+          "text": "We are go to have a party tomorrow.",
+          "why": "Phải viết \"going\", không phải \"go\"."
+        }
+      ],
+      "answers": [
+        "We're going to have a party tomorrow."
+      ],
+      "hints": [
+        "Đếm xem câu có đủ 3 mảnh không.",
+        "am / is / are + going to + động từ giữ nguyên.",
+        "We're là viết tắt của We are."
+      ],
+      "explain": "We're going to have: đủ are, going to và have."
+    },
+    {
+      "id": "gt-r5",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the best sentence.",
+      "prompt": "The sky is black and the wind is strong. What do you say?",
+      "options": [
+        {
+          "text": "It rained.",
+          "why": "Câu này nói trời đã mưa rồi."
+        },
+        {
+          "text": "It rains every day.",
+          "why": "Câu này nói ngày nào trời cũng mưa."
+        },
+        {
+          "text": "It isn't going to rain.",
+          "why": "Câu này nói trời sẽ không mưa, trái với dấu hiệu."
+        },
+        {
+          "text": "It's going to rain.",
+          "why": "Đúng rồi! Em thấy dấu hiệu, nên biết trời sắp mưa."
+        }
+      ],
+      "answers": [
+        "It's going to rain."
+      ],
+      "hints": [
+        "Trời chưa mưa, nhưng có dấu hiệu.",
+        "\"sắp\" xảy ra: is going to.",
+        "Tìm câu có nghĩa \"Trời sắp mưa\"."
+      ],
+      "explain": "Thấy mây đen, gió mạnh: It's going to rain (trời sắp mưa)."
+    },
+    {
+      "id": "gt-c5",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use \"be going to\".",
+      "prompt": "My parents _____ (buy) a new car next year.",
+      "answers": [
+        "are going to buy"
+      ],
+      "slots": {
+        "sb": "my parents are",
+        "verb": "buy"
+      },
+      "hints": [
+        "Bố mẹ đã định mua xe.",
+        "am / is / are + going to + động từ giữ nguyên.",
+        "My parents là hai người. Dùng am, is hay are?"
+      ],
+      "explain": "My parents là hai người nên dùng are: are going to buy."
+    },
+    {
+      "id": "gt-c6",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Ask a question with \"be going to\".",
+      "prompt": "What _____ (you / do) after school today?",
+      "answers": [
+        "are you going to do"
+      ],
+      "slots": {
+        "sb": "are you",
+        "verb": "do"
+      },
+      "hints": [
+        "Em đang hỏi bạn định làm gì.",
+        "What + are + you + going to + động từ giữ nguyên.",
+        "Bắt đầu bằng \"are you\"."
+      ],
+      "explain": "Câu hỏi thì are đứng trước you: What are you going to do?"
+    },
+    {
+      "id": "gt-c7",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Use \"be going to\" to talk about a plan.",
+      "prompt": "Kể kế hoạch của chị em. Tự thêm các từ còn thiếu.",
+      "cues": [
+        "my sister",
+        "learn",
+        "guitar",
+        "this summer"
+      ],
+      "answers": [
+        "My sister is going to learn {the |}guitar this summer",
+        "This summer my sister is going to learn {the |}guitar",
+        "My sister is going to learn {how |}to play the guitar this summer"
+      ],
+      "must": [
+        "guitar",
+        "this summer"
+      ],
+      "slots": {
+        "sb": "my sister is",
+        "verb": "learn"
+      },
+      "hints": [
+        "Kể việc chị ấy định làm.",
+        "Ai + is + going to + làm gì + khi nào.",
+        "My sister là một người, nên dùng is."
+      ],
+      "explain": "My sister is going to learn the guitar this summer: hè này chị tớ định học đàn."
+    },
+    {
+      "id": "gt-a4",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite with \"be going to\". Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"We\". Giữ nguyên ý của câu gốc.",
+      "source": "Our plan is to visit Hue next month.",
+      "answers": [
+        "We are going to visit Hue next month",
+        "Next month we are going to visit Hue"
+      ],
+      "must": [
+        "Hue",
+        "next month"
+      ],
+      "slots": {
+        "sb": "we are",
+        "verb": "visit"
+      },
+      "hints": [
+        "\"Our plan is to...\" nghĩa là \"Bọn tớ định...\".",
+        "We are going to + làm gì + khi nào.",
+        "We đi với are. Đừng quên \"next month\"."
+      ],
+      "explain": "Our plan is to visit = We are going to visit: bọn tớ định đi thăm."
+    },
+    {
+      "id": "gt-a5",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "What do the signs tell you? Use \"be going to\".",
+      "prompt": "The baby is tired and her face is red. Look at her eyes!",
+      "cues": [
+        "she",
+        "cry"
+      ],
+      "answers": [
+        "She is going to cry {|soon|now}"
+      ],
+      "must": [
+        "cry"
+      ],
+      "slots": {
+        "sb": "she is",
+        "verb": "cry"
+      },
+      "hints": [
+        "Việc gì sắp xảy ra với em bé?",
+        "She + is + going to + động từ giữ nguyên.",
+        "\"cry\" nghĩa là \"khóc\"."
+      ],
+      "explain": "Thấy dấu hiệu nên biết em bé sắp khóc: She is going to cry."
+    },
+    {
+      "id": "gt-m1",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "mission": true,
+      "task": "Tell Mia your plan. Use \"be going to\".",
+      "prompt": "Mia: \"What are you going to do tonight?\"",
+      "cues": [
+        "I",
+        "open",
+        "festival gate",
+        "tonight"
+      ],
+      "answers": [
+        "I am going to open the festival gate tonight",
+        "Tonight I am going to open the festival gate"
+      ],
+      "must": [
+        "festival gate",
+        "tonight"
+      ],
+      "slots": {
+        "sb": "I am",
+        "verb": "open"
+      },
+      "hints": [
+        "Kể việc em định làm tối nay.",
+        "I am going to + làm gì + cái gì + khi nào.",
+        "Em cần thêm \"am going to\", và \"the\" trước \"festival gate\"."
+      ],
+      "explain": "Em đã định làm việc này, nên dùng \"am going to open\"."
+    },
+    {
+      "id": "gt-m2",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "mission": true,
+      "task": "Look at the sky! Warn everyone. Use \"be going to\".",
+      "prompt": "Mây đen kéo tới rất nhanh. Việc gì sắp xảy ra?",
+      "cues": [
+        "it",
+        "rain",
+        "soon"
+      ],
+      "answers": [
+        "It is going to rain {very |}soon",
+        "Soon it is going to rain"
+      ],
+      "must": [
+        "soon"
+      ],
+      "slots": {
+        "sb": "it is",
+        "verb": "rain"
+      },
+      "hints": [
+        "Em thấy mây đen. Việc gì sắp xảy ra?",
+        "It + is + going to + động từ giữ nguyên.",
+        "\"rain\" nghĩa là \"mưa\". Đừng quên \"soon\" (sắp, sớm thôi)."
+      ],
+      "explain": "Thấy mây đen là biết trời sắp mưa: It is going to rain soon."
+    }
+  ]
+}

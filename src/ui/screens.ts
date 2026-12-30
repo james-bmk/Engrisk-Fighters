@@ -11,6 +11,7 @@ const controlsList = () =>
 
 export interface MenuActions {
   play(): void;
+  back(): void;
   change(patch: Partial<Settings & { sound: boolean }>): void;
 }
 
@@ -23,7 +24,7 @@ export function menuScreen(settings: Settings, sound: boolean, actions: MenuActi
   return el(
     'div',
     { className: 'screen menu', testid: 'menu' },
-    el('h1', {}, S.title),
+    el('h1', {}, S.modes.arena[0]),
     button(S.play, actions.play, 'play', 'primary'),
     el('div', { className: 'row' }, el('span', {}, S.opponent), ...levels),
     el(
@@ -35,6 +36,7 @@ export function menuScreen(settings: Settings, sound: boolean, actions: MenuActi
     el('h2', {}, S.howTo),
     controlsList(),
     el('p', {}, S.tip),
+    button(S.back, actions.back, 'back', 'chip'),
   );
 }
 
@@ -68,7 +70,7 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
     { className: 'card' },
     el('h2', {}, S.challengeTitle[question.category]),
     ...(question.focus
-      ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${S.useStructure}: ${question.focus.structure}`)]
+      ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${question.focus.task ?? `${S.useStructure}: ${question.focus.structure}`}`)]
       : []),
     el('p', { className: 'prompt', testid: 'prompt' }, question.prompt),
     el('div', { className: 'options' }, ...options),

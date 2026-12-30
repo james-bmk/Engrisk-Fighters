@@ -1,0 +1,598 @@
+{
+  "id": "past-simple",
+  "name": "Past Simple",
+  "summary": "Kể chuyện đã xảy ra và đã xong.",
+  "lesson": [
+    {
+      "title": "It is finished",
+      "text": "Dùng khi kể chuyện đã qua và đã xong. Hay đi với yesterday (hôm qua), last night (tối qua), ago (trước đây).",
+      "examples": [
+        {
+          "en": "I played football yesterday.",
+          "vi": "Hôm qua tớ chơi bóng đá."
+        },
+        {
+          "en": "We arrived two days ago.",
+          "vi": "Bọn tớ đến hai ngày trước."
+        }
+      ]
+    },
+    {
+      "title": "Add -ed",
+      "text": "Với đa số động từ, em thêm -ed. Nói về ai cũng viết như nhau.",
+      "examples": [
+        {
+          "en": "play, played",
+          "vi": "chơi"
+        },
+        {
+          "en": "watch, watched",
+          "vi": "xem"
+        },
+        {
+          "en": "like, liked",
+          "vi": "thích"
+        }
+      ],
+      "mistake": {
+        "wrong": "She watch TV last night.",
+        "right": "She watched TV last night.",
+        "why": "Chuyện tối qua đã xong, nên watch thêm -ed."
+      }
+    },
+    {
+      "title": "Special verbs",
+      "text": "Một số từ không thêm -ed mà đổi hẳn. Phải học thuộc:",
+      "examples": [
+        {
+          "en": "go, went  ·  see, saw  ·  take, took",
+          "vi": "đi · thấy · lấy"
+        },
+        {
+          "en": "eat, ate  ·  buy, bought  ·  hide, hid",
+          "vi": "ăn · mua · giấu"
+        },
+        {
+          "en": "have, had  ·  make, made  ·  break, broke",
+          "vi": "có · làm · làm vỡ"
+        }
+      ]
+    },
+    {
+      "title": "Say \"not\" and ask",
+      "text": "Nói \"không\": didn't + động từ giữ nguyên.\nHỏi: Did + ai + động từ giữ nguyên?",
+      "examples": [
+        {
+          "en": "I didn't see him.",
+          "vi": "Tớ không thấy cậu ấy."
+        },
+        {
+          "en": "Did you see him?",
+          "vi": "Cậu có thấy cậu ấy không?"
+        }
+      ],
+      "mistake": {
+        "wrong": "I didn't saw him.",
+        "right": "I didn't see him.",
+        "why": "didn't đã cho biết chuyện đã qua, nên giữ nguyên see."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "avoid": "did not $past",
+      "say": "Sau didn't, giữ nguyên động từ: $verb."
+    },
+    {
+      "avoid": "did {you|he|she|it|they|we|the cat|Lan} $past",
+      "say": "Câu hỏi đã có Did rồi, nên giữ nguyên động từ: $verb."
+    },
+    {
+      "avoid": "{am|is|are|was|were} {$verb|$past}",
+      "say": "Bỏ am, is, are, was, were đi. Câu này chỉ cần động từ ở dạng quá khứ."
+    },
+    {
+      "needs": "{$past|did}",
+      "say": "Chuyện này đã qua rồi, nên \"$verb\" phải đổi sang dạng quá khứ. Từ này thêm -ed hay là từ đặc biệt?"
+    },
+    {
+      "needs": "$core",
+      "say": "Xem lại thứ tự: ai + động từ quá khứ. Nói \"không\": didn't + động từ giữ nguyên. Câu hỏi: Did đứng trước \"ai\"."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pt-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which one is finished?",
+      "prompt": "Câu nào kể chuyện đã xong?",
+      "options": [
+        {
+          "text": "\"We visited Hoi An last summer.\"",
+          "why": "Đúng rồi! \"last summer\" là mùa hè năm ngoái."
+        },
+        {
+          "text": "\"We visit Hoi An every summer.\"",
+          "why": "Đây là việc hè nào cũng làm."
+        },
+        {
+          "text": "\"We are visiting Hoi An now.\"",
+          "why": "Đây là việc đang làm."
+        },
+        {
+          "text": "\"We are going to visit Hoi An.\"",
+          "why": "Đây là việc định làm, chưa xong."
+        }
+      ],
+      "answers": [
+        "\"We visited Hoi An last summer.\""
+      ],
+      "hints": [
+        "Tìm chuyện đã qua.",
+        "Dấu hiệu: yesterday, last..., ago.",
+        "Tìm động từ có -ed."
+      ],
+      "explain": "last summer + visited: chuyện đã xong."
+    },
+    {
+      "id": "pt-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "I _____ a great film last night.",
+      "options": [
+        {
+          "text": "see",
+          "why": "\"last night\" là tối qua, nên phải đổi see."
+        },
+        {
+          "text": "saw",
+          "why": "Đúng rồi! see là từ đặc biệt: saw."
+        },
+        {
+          "text": "seed",
+          "why": "see không thêm -ed. Nó đổi thành saw."
+        },
+        {
+          "text": "am seeing",
+          "why": "Chuyện này xong rồi, không phải đang xảy ra."
+        }
+      ],
+      "answers": [
+        "saw"
+      ],
+      "hints": [
+        "\"last night\" là tối qua.",
+        "see là từ đặc biệt.",
+        "see đổi thành ...?"
+      ],
+      "explain": "see thành saw: tối qua tớ xem một phim hay."
+    },
+    {
+      "id": "pt-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "She _____ to school yesterday. She was ill.",
+      "options": [
+        {
+          "text": "didn't went",
+          "why": "Sau didn't giữ nguyên động từ: go."
+        },
+        {
+          "text": "doesn't go",
+          "why": "\"yesterday\" là hôm qua, nên dùng didn't."
+        },
+        {
+          "text": "didn't go",
+          "why": "Đúng rồi! didn't + go giữ nguyên."
+        },
+        {
+          "text": "not went",
+          "why": "Thiếu didn't."
+        }
+      ],
+      "answers": [
+        "didn't go"
+      ],
+      "hints": [
+        "Hôm qua bạn ấy không đi học.",
+        "didn't + động từ giữ nguyên.",
+        "Sau didn't viết go hay went?"
+      ],
+      "explain": "didn't go: đã không đi."
+    },
+    {
+      "id": "pt-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "What does this sentence mean?",
+      "prompt": "\"The shop closed an hour ago.\"",
+      "options": [
+        {
+          "text": "Cửa hàng sẽ đóng cửa sau một giờ.",
+          "why": "\"closed\" có -ed, tức là chuyện đã xong."
+        },
+        {
+          "text": "Cửa hàng đang đóng cửa.",
+          "why": "Chuyện này đã xong một giờ trước."
+        },
+        {
+          "text": "Cửa hàng đóng cửa mỗi giờ.",
+          "why": "Không phải việc lặp lại."
+        },
+        {
+          "text": "Cửa hàng đóng cửa cách đây một giờ.",
+          "why": "Đúng rồi! \"ago\" là \"cách đây\"."
+        }
+      ],
+      "answers": [
+        "Cửa hàng đóng cửa cách đây một giờ."
+      ],
+      "hints": [
+        "\"closed\" có -ed.",
+        "\"ago\" nghĩa là \"cách đây\".",
+        "\"an hour\" là một giờ."
+      ],
+      "explain": "an hour ago: cách đây một giờ."
+    },
+    {
+      "id": "pt-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Past Simple.",
+      "prompt": "We _____ (clean) the classroom yesterday.",
+      "answers": [
+        "cleaned"
+      ],
+      "slots": {
+        "core": "we cleaned",
+        "verb": "clean",
+        "past": "cleaned"
+      },
+      "hints": [
+        "Chuyện hôm qua, đã xong.",
+        "Đa số động từ: thêm -ed.",
+        "clean là từ bình thường, chỉ cần thêm -ed."
+      ],
+      "explain": "clean thành cleaned."
+    },
+    {
+      "id": "pt-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Past Simple.",
+      "prompt": "My dad _____ (buy) a new phone last week.",
+      "answers": [
+        "bought"
+      ],
+      "slots": {
+        "core": "my dad bought",
+        "verb": "buy",
+        "past": "bought"
+      },
+      "hints": [
+        "Chuyện tuần trước, đã xong.",
+        "buy là từ đặc biệt, không thêm -ed.",
+        "Từ này bắt đầu bằng \"bou...\"."
+      ],
+      "explain": "buy thành bought."
+    },
+    {
+      "id": "pt-c3",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Use the Past Simple in the negative.",
+      "prompt": "I _____ (not / eat) breakfast this morning, so I am hungry now.",
+      "answers": [
+        "did not eat"
+      ],
+      "slots": {
+        "core": "I did not eat",
+        "verb": "eat",
+        "past": "ate"
+      },
+      "hints": [
+        "Sáng nay em \"đã không ăn\".",
+        "didn't + động từ giữ nguyên.",
+        "Sau didn't viết eat, không viết ate."
+      ],
+      "explain": "I didn't eat: tớ đã không ăn."
+    },
+    {
+      "id": "pt-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Ask a question in the Past Simple.",
+      "prompt": "Where _____ (you / go) last weekend?",
+      "answers": [
+        "did you go"
+      ],
+      "slots": {
+        "core": "did you go",
+        "verb": "go",
+        "past": "went"
+      },
+      "hints": [
+        "Hỏi chuyện cuối tuần trước.",
+        "Where + did + you + động từ giữ nguyên?",
+        "Bắt đầu bằng \"did you\"."
+      ],
+      "explain": "Where did you go? Có did rồi nên giữ nguyên go."
+    },
+    {
+      "id": "pt-c5",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Tell a story with the Past Simple.",
+      "prompt": "Kể việc tối qua. Thêm các từ còn thiếu.",
+      "cues": [
+        "Lan",
+        "make",
+        "cake",
+        "her mother",
+        "last night"
+      ],
+      "answers": [
+        "Lan made a cake for her mother last night",
+        "Lan made a cake with her mother last night",
+        "Last night Lan made a cake {for|with} her mother",
+        "Lan made her mother a cake last night"
+      ],
+      "must": [
+        "cake",
+        "her mother",
+        "last night"
+      ],
+      "slots": {
+        "core": "Lan made",
+        "verb": "make",
+        "past": "made"
+      },
+      "hints": [
+        "Chuyện tối qua, đã xong.",
+        "Ai + động từ quá khứ + cái gì + cho ai + khi nào.",
+        "make đổi thành made. \"Cho mẹ\" là \"for her mother\"."
+      ],
+      "explain": "make thành made: Lan made a cake for her mother last night.",
+      "checks": [
+        {
+          "avoid": "did not $past",
+          "say": "Sau didn't, giữ nguyên động từ: $verb."
+        },
+        {
+          "avoid": "did {you|he|she|it|they|we|the cat|Lan} $past",
+          "say": "Câu hỏi đã có Did rồi, nên giữ nguyên động từ: $verb."
+        },
+        {
+          "avoid": "Lan {am|is|are|was|were} {$verb|$past}",
+          "say": "Bỏ am, is, are, was, were đi. Câu này chỉ cần động từ ở dạng quá khứ."
+        },
+        {
+          "needs": "{$past|did}",
+          "say": "Chuyện này đã qua rồi, nên \"$verb\" phải đổi sang dạng quá khứ. Từ này thêm -ed hay là từ đặc biệt?"
+        },
+        {
+          "needs": "$core",
+          "say": "Xem lại thứ tự: ai + động từ quá khứ. Nói \"không\": didn't + động từ giữ nguyên. Câu hỏi: Did đứng trước \"ai\"."
+        }
+      ]
+    },
+    {
+      "id": "pt-a1",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Change this habit to a finished story.",
+      "prompt": "Bỏ \"every day\", thay bằng \"yesterday\".",
+      "source": "He goes to the library every day.",
+      "answers": [
+        "He went to the library yesterday",
+        "Yesterday he went to the library"
+      ],
+      "must": [
+        "to the library",
+        "yesterday"
+      ],
+      "slots": {
+        "core": "he went",
+        "verb": "go",
+        "past": "went"
+      },
+      "hints": [
+        "Đổi \"ngày nào cũng làm\" thành \"hôm qua đã làm\".",
+        "Ai + động từ quá khứ + ... + yesterday.",
+        "go là từ đặc biệt: went."
+      ],
+      "explain": "goes thành went: hôm qua cậu ấy đến thư viện."
+    },
+    {
+      "id": "pt-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Make this sentence negative.",
+      "prompt": "Nói ngược lại: \"đã không thấy\".",
+      "source": "They saw the robot.",
+      "answers": [
+        "They did not see the robot"
+      ],
+      "must": [
+        "the robot"
+      ],
+      "slots": {
+        "core": "they did not see",
+        "verb": "see",
+        "past": "saw"
+      },
+      "hints": [
+        "Câu mới nói \"không thấy\".",
+        "didn't + động từ giữ nguyên.",
+        "saw phải quay về see."
+      ],
+      "explain": "They didn't see the robot. Có didn't thì saw quay về see."
+    },
+    {
+      "id": "pt-a3",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Make this sentence a question.",
+      "prompt": "Đổi thành câu hỏi: \"Có ... không?\"",
+      "source": "She took the bus this morning.",
+      "answers": [
+        "Did she take the bus this morning"
+      ],
+      "must": [
+        "the bus",
+        "this morning"
+      ],
+      "slots": {
+        "core": "did she take",
+        "verb": "take",
+        "past": "took"
+      },
+      "hints": [
+        "Câu hỏi về chuyện đã qua.",
+        "Did + ai + động từ giữ nguyên?",
+        "took phải quay về take."
+      ],
+      "explain": "Did she take the bus this morning? Có Did thì took quay về take."
+    },
+    {
+      "id": "pt-m1",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Tell Mia what you saw. Use the Past Simple.",
+      "prompt": "Mia: \"Did you see the drum last night?\"",
+      "cues": [
+        "I",
+        "see",
+        "drum",
+        "gate",
+        "last night"
+      ],
+      "answers": [
+        "I saw the drum {at|near|by|next to|in front of} the gate last night",
+        "Last night I saw the drum {at|near|by|next to|in front of} the gate"
+      ],
+      "must": [
+        "the drum",
+        "gate",
+        "last night"
+      ],
+      "slots": {
+        "core": "I saw",
+        "verb": "see",
+        "past": "saw"
+      },
+      "hints": [
+        "Chuyện tối qua, đã xong.",
+        "I + động từ quá khứ + cái gì + ở đâu + khi nào.",
+        "see đổi thành saw. \"Ở cổng\" là \"at the gate\"."
+      ],
+      "explain": "see thành saw: tối qua tớ thấy cái trống ở cổng.",
+      "mission": true
+    },
+    {
+      "id": "pt-m2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Repair the robot's memory. Use the Past Simple.",
+      "prompt": "A small cat _____ (take) the drum at nine o'clock.",
+      "answers": [
+        "took"
+      ],
+      "slots": {
+        "core": "a small cat took",
+        "verb": "take",
+        "past": "took"
+      },
+      "hints": [
+        "Chuyện này đã xảy ra lúc 9 giờ.",
+        "take là từ đặc biệt.",
+        "take đổi thành \"t...k\", có hai chữ o."
+      ],
+      "explain": "take thành took: một con mèo nhỏ đã lấy cái trống.",
+      "mission": true
+    },
+    {
+      "id": "pt-m3",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Ask the cat a question. Use the Past Simple.",
+      "prompt": "Hỏi mèo vì sao nó lấy cái trống.",
+      "cues": [
+        "why",
+        "you",
+        "take",
+        "drum",
+        "?"
+      ],
+      "answers": [
+        "Why did you take {the|our|that|this} drum"
+      ],
+      "must": [
+        "why",
+        "drum"
+      ],
+      "slots": {
+        "core": "did you take",
+        "verb": "take",
+        "past": "took"
+      },
+      "hints": [
+        "Đây là câu hỏi về chuyện đã qua.",
+        "Why + did + you + động từ giữ nguyên...?",
+        "Có did rồi thì viết take, không viết took."
+      ],
+      "explain": "Why did you take the drum? Vì sao cậu lấy cái trống?",
+      "mission": true
+    },
+    {
+      "id": "pt-m4",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Tell Mia the good news. Use \"not\" and the Past Simple.",
+      "prompt": "Mia lo cái trống bị vỡ. Nói cho Mia yên tâm.",
+      "cues": [
+        "the cat",
+        "not",
+        "break",
+        "drum"
+      ],
+      "answers": [
+        "The cat did not break the drum"
+      ],
+      "must": [
+        "the drum"
+      ],
+      "slots": {
+        "core": "the cat did not break",
+        "verb": "break",
+        "past": "broke"
+      },
+      "hints": [
+        "Nói \"đã không làm vỡ\".",
+        "didn't + động từ giữ nguyên.",
+        "Sau didn't viết break, không viết broke."
+      ],
+      "explain": "The cat didn't break the drum: con mèo không làm vỡ cái trống.",
+      "mission": true
+    }
+  ]
+}

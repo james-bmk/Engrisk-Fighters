@@ -1,0 +1,33 @@
+[
+  { "id": "sentence", "name": "Sentence Structure", "topics": [
+    { "id": "sentence-building", "name": "Building Sentences" },
+    { "id": "question-forms", "name": "Questions" },
+    { "id": "complex-sentences", "name": "Complex Sentences" } ] },
+  { "id": "tenses", "name": "Tenses", "topics": [
+    { "id": "be-going-to", "name": "Be going to", "after": ["sentence-building"] },
+    { "id": "will-future", "name": "Will", "after": ["sentence-building"] },
+    { "id": "present-simple", "name": "Present Simple", "after": ["sentence-building"] },
+    { "id": "present-continuous", "name": "Present Continuous" },
+    { "id": "past-simple", "name": "Past Simple" },
+    { "id": "present-perfect", "name": "Present Perfect" } ] },
+  { "id": "passive", "name": "Passive Voice", "topics": [
+    { "id": "passive-present", "name": "Passive: Present Simple", "after": ["sentence-building"] },
+    { "id": "passive-past", "name": "Passive: Past Simple" },
+    { "id": "passive-modal", "name": "Passive with Modals" } ] },
+  { "id": "vocabulary", "name": "Vocabulary", "topics": [
+    { "id": "vocabulary-basic", "name": "20 Starter Words" },
+    { "id": "collocations", "name": "Collocations" } ] },
+  { "id": "word-classes", "name": "Word Classes", "topics": [
+    { "id": "word-classes-basic", "name": "Nouns, Verbs, Adjectives" },
+    { "id": "word-formation", "name": "Word Formation" } ] },
+  { "id": "prepositions", "name": "Prepositions", "topics": [
+    { "id": "prepositions-place", "name": "Place and Movement" },
+    { "id": "prepositions-time", "name": "At, On, In (Time)" } ] },
+  { "id": "reported", "name": "Reported Speech", "topics": [
+    { "id": "reported-statements", "name": "Reported Statements" },
+    { "id": "reported-questions", "name": "Reported Questions" } ] },
+  { "id": "advanced", "name": "Advanced Grammar", "topics": [
+    { "id": "first-conditional", "name": "First Conditional", "arena": true },
+    { "id": "relative-clauses", "name": "Relative Clauses" },
+    { "id": "comparatives", "name": "Comparatives" } ] }
+]

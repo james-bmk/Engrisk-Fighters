@@ -1,0 +1,524 @@
+{
+  "id": "will-future",
+  "name": "Will",
+  "summary": "Nói điều em vừa quyết định, lời hứa, hoặc điều em nghĩ sẽ xảy ra.",
+  "lesson": [
+    {
+      "title": "I decide now",
+      "text": "Có chuyện xảy ra, em nghĩ ra ngay lúc đó và nói luôn. Trước đó em chưa định làm.",
+      "examples": [
+        {
+          "en": "This bag is heavy. - I will carry it!",
+          "vi": "Cái túi nặng quá. - Để tớ xách cho!"
+        }
+      ]
+    },
+    {
+      "title": "How to make it",
+      "text": "Dễ lắm: will + động từ giữ nguyên. Nói về ai cũng viết như nhau.\nViết tắt: I will = I'll. Will not = won't.",
+      "parts": [
+        {
+          "text": "I",
+          "role": "who"
+        },
+        {
+          "text": "will",
+          "role": "extra"
+        },
+        {
+          "text": "carry",
+          "role": "verb"
+        },
+        {
+          "text": "your bag",
+          "role": "what"
+        }
+      ],
+      "mistake": {
+        "wrong": "He will to helps us.",
+        "right": "He will help us.",
+        "why": "Sau will chỉ viết help. Không thêm \"to\", không thêm -s."
+      }
+    },
+    {
+      "title": "Promise and guess",
+      "text": "Em cũng dùng will khi hứa với ai, hoặc khi đoán điều sẽ xảy ra (hay đi với I think).",
+      "examples": [
+        {
+          "en": "I won't tell anyone.",
+          "vi": "Tớ sẽ không kể với ai đâu."
+        },
+        {
+          "en": "I think our team will win.",
+          "vi": "Tớ nghĩ đội mình sẽ thắng."
+        }
+      ]
+    },
+    {
+      "title": "Will or going to?",
+      "text": "Đã định từ trước: dùng going to.\nVừa nghĩ ra lúc đang nói: dùng will.",
+      "examples": [
+        {
+          "en": "I am going to buy a bike. I have the money.",
+          "vi": "Tớ định mua xe đạp. Tớ để dành đủ tiền rồi."
+        },
+        {
+          "en": "It's raining! I will close the window.",
+          "vi": "Mưa rồi! Để tớ đóng cửa sổ."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "avoid": "{I am|I am not|robots are|team is} going to",
+      "say": "Bài này luyện will, không dùng \"going to\". Đây là điều em vừa nghĩ ra, hứa, hoặc đoán."
+    },
+    {
+      "needs": "will",
+      "say": "Câu của em chưa có will. Em thêm will (hoặc viết tắt 'll) nhé."
+    },
+    {
+      "avoid": "will {not |}to",
+      "say": "Bỏ \"to\" sau will. Chỉ viết will + động từ."
+    },
+    {
+      "needs": "$core",
+      "say": "Xem lại chỗ có will: ai + will + động từ giữ nguyên, không thêm -s, -ing hay -ed. Nói \"không\" thì viết will not."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "wl-r1",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Who decides right now?",
+      "prompt": "Chuông điện thoại reo. Ai vừa quyết định ngay lúc này?",
+      "options": [
+        {
+          "text": "\"I'll answer it!\"",
+          "why": "Đúng rồi! Nghe chuông mới nghĩ ra: \"Để tớ nghe!\""
+        },
+        {
+          "text": "\"I answer the phone every day.\"",
+          "why": "Đây là việc ngày nào cũng làm."
+        },
+        {
+          "text": "\"I answered it.\"",
+          "why": "Việc này đã xong rồi."
+        },
+        {
+          "text": "\"I was answering it.\"",
+          "why": "Việc này xảy ra lúc trước, không phải bây giờ."
+        }
+      ],
+      "answers": [
+        "\"I'll answer it!\""
+      ],
+      "hints": [
+        "Tìm người vừa nghe chuông là nói luôn.",
+        "Vừa quyết định thì dùng will. Viết tắt là 'll.",
+        "I'll = I will."
+      ],
+      "explain": "I'll = I will. Vừa quyết định lúc đang nói thì dùng will."
+    },
+    {
+      "id": "wl-r2",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Choose the correct form.",
+      "prompt": "I think Viet Nam _____ the match tonight.",
+      "options": [
+        {
+          "text": "will win",
+          "why": "Đúng rồi! will + động từ giữ nguyên."
+        },
+        {
+          "text": "will wins",
+          "why": "Sau will không thêm -s."
+        },
+        {
+          "text": "will to win",
+          "why": "Sau will không có \"to\"."
+        },
+        {
+          "text": "wills win",
+          "why": "will không bao giờ thêm -s."
+        }
+      ],
+      "answers": [
+        "will win"
+      ],
+      "hints": [
+        "Người nói đang đoán kết quả trận đấu.",
+        "will + động từ giữ nguyên.",
+        "Bỏ các câu có -s hoặc có \"to\"."
+      ],
+      "explain": "Đoán điều sẽ xảy ra: I think + ... + will + động từ giữ nguyên."
+    },
+    {
+      "id": "wl-r3",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Which sentence is a promise?",
+      "prompt": "Câu nào là một lời hứa?",
+      "options": [
+        {
+          "text": "\"Don't worry. I won't tell anyone.\"",
+          "why": "Đúng rồi! \"Tớ sẽ không kể với ai đâu.\" Đó là lời hứa."
+        },
+        {
+          "text": "\"I didn't tell anyone.\"",
+          "why": "Câu này kể chuyện đã qua."
+        },
+        {
+          "text": "\"I don't tell stories.\"",
+          "why": "Câu này nói về việc bình thường không làm."
+        },
+        {
+          "text": "\"I am telling a story.\"",
+          "why": "Câu này nói việc đang làm."
+        }
+      ],
+      "answers": [
+        "\"Don't worry. I won't tell anyone.\""
+      ],
+      "hints": [
+        "Lời hứa nói về việc sau này.",
+        "Tìm câu có will hoặc won't.",
+        "won't = will not (sẽ không)."
+      ],
+      "explain": "Hứa sẽ làm: will. Hứa sẽ không làm: won't."
+    },
+    {
+      "id": "wl-c1",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Decide now. Use \"will\".",
+      "prompt": "\"This box is too heavy!\" - \"Wait, I _____ (help) you!\"",
+      "answers": [
+        "will help"
+      ],
+      "slots": {
+        "core": "I will help"
+      },
+      "hints": [
+        "Em vừa thấy bạn cần giúp, và quyết định giúp luôn.",
+        "will + động từ giữ nguyên.",
+        "Viết will, rồi viết lại từ trong ngoặc."
+      ],
+      "explain": "Vừa quyết định thì dùng will: I will help you. Viết tắt: I'll help you."
+    },
+    {
+      "id": "wl-c2",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Make a promise. Use \"will\" in the negative.",
+      "prompt": "Don't worry. I _____ (not / forget) your birthday.",
+      "answers": [
+        "will not forget"
+      ],
+      "slots": {
+        "core": "I will not forget"
+      },
+      "hints": [
+        "Em hứa là sẽ không quên.",
+        "will + not + động từ giữ nguyên.",
+        "Viết tắt will not là won't."
+      ],
+      "explain": "Hứa sẽ không quên: I will not forget, hoặc I won't forget."
+    },
+    {
+      "id": "wl-c3",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Say what you THINK. Use \"will\".",
+      "prompt": "Em nghĩ sau này sẽ thế nào? Viết câu đầy đủ.",
+      "cues": [
+        "I think",
+        "robots",
+        "clean",
+        "our houses",
+        "in the future"
+      ],
+      "answers": [
+        "I think {that |}robots will clean our houses in the future",
+        "I think {that |}in the future robots will clean our houses",
+        "In the future I think {that |}robots will clean our houses"
+      ],
+      "must": [
+        "I think",
+        "our houses",
+        "in the future"
+      ],
+      "slots": {
+        "core": "robots will clean"
+      },
+      "hints": [
+        "Em đang đoán việc sau này.",
+        "I think + ai + will + làm gì + ...",
+        "Chỉ cần thêm một từ vào giữa \"robots\" và \"clean\"."
+      ],
+      "explain": "Đoán việc sau này thì thêm will: robots will clean."
+    },
+    {
+      "id": "wl-a1",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Your friend forgot his lunch. Offer to help with \"will\".",
+      "prompt": "Bạn em: \"Oh no! I left my lunch at home.\"",
+      "cues": [
+        "I",
+        "share",
+        "lunch",
+        "you"
+      ],
+      "answers": [
+        "{Don't worry |OK |}I will share {my |some of my |half of my |half my |}lunch with you"
+      ],
+      "must": [
+        "lunch",
+        "you"
+      ],
+      "slots": {
+        "core": "I will share"
+      },
+      "hints": [
+        "Bạn em không có gì ăn. Em vừa nghĩ ra cách giúp.",
+        "I will + làm gì + cái gì + với ai.",
+        "Em cần thêm \"my\" (của tớ) và từ nghĩa là \"với\"."
+      ],
+      "explain": "Vừa nghe bạn nói, em quyết định luôn: I will share my lunch with you (tớ sẽ chia bữa trưa với cậu)."
+    },
+    {
+      "id": "wl-a2",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite with \"will\". Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"I promise I ...\". Giữ nguyên ý của câu gốc.",
+      "source": "I promise to call you tonight.",
+      "answers": [
+        "I promise {that |}I will call you tonight",
+        "I will call you tonight {I promise|}"
+      ],
+      "must": [
+        "you",
+        "tonight"
+      ],
+      "slots": {
+        "core": "I will call"
+      },
+      "hints": [
+        "Đây là một lời hứa.",
+        "I promise I will + động từ giữ nguyên + ...",
+        "Bỏ \"to\" đi, viết \"I will\" vào chỗ đó."
+      ],
+      "explain": "Hai câu có cùng nghĩa: tớ hứa tối nay sẽ gọi cho cậu."
+    },
+    {
+      "id": "wl-r4",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "Will or going to?",
+      "prompt": "\"There is no milk.\" - \"Oh, really? _____ some now.\"",
+      "options": [
+        {
+          "text": "I bought",
+          "why": "Câu này nói đã mua rồi."
+        },
+        {
+          "text": "I buying",
+          "why": "Thiếu từ. \"buying\" không đứng một mình được."
+        },
+        {
+          "text": "I'll buy",
+          "why": "Đúng rồi! Vừa nghe hết sữa mới quyết định, nên dùng will."
+        },
+        {
+          "text": "I will buying",
+          "why": "Sau will giữ nguyên động từ: buy."
+        }
+      ],
+      "answers": [
+        "I'll buy"
+      ],
+      "hints": [
+        "Bạn này đã biết hết sữa từ trước chưa?",
+        "Vừa nghĩ ra thì dùng will.",
+        "I'll = I will."
+      ],
+      "explain": "Vừa biết, vừa quyết định luôn: I'll buy some now."
+    },
+    {
+      "id": "wl-r5",
+      "version": 1,
+      "type": "choice",
+      "stage": "recognize",
+      "task": "What does this sentence mean?",
+      "prompt": "\"I won't be late.\"",
+      "options": [
+        {
+          "text": "Tớ đã đến muộn.",
+          "why": "Câu này chưa xảy ra. Đây là lời hứa."
+        },
+        {
+          "text": "Tớ hay đến muộn.",
+          "why": "Không phải việc hay làm."
+        },
+        {
+          "text": "Tớ sẽ đến muộn.",
+          "why": "won't có nghĩa là \"sẽ không\"."
+        },
+        {
+          "text": "Tớ hứa sẽ không đến muộn.",
+          "why": "Đúng rồi! won't = will not."
+        }
+      ],
+      "answers": [
+        "Tớ hứa sẽ không đến muộn."
+      ],
+      "hints": [
+        "won't là viết tắt của hai từ nào?",
+        "won't = will not.",
+        "\"late\" nghĩa là \"muộn\"."
+      ],
+      "explain": "I won't be late: tớ sẽ không đến muộn."
+    },
+    {
+      "id": "wl-c4",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Say what you think. Use \"will\".",
+      "prompt": "I think our team _____ (win) the final.",
+      "answers": [
+        "will win"
+      ],
+      "slots": {
+        "core": "team will win"
+      },
+      "hints": [
+        "Em đang đoán kết quả.",
+        "will + động từ giữ nguyên.",
+        "Nói về ai thì will cũng không đổi, và \"win\" không thêm -s."
+      ],
+      "explain": "Đoán điều sẽ xảy ra: our team will win."
+    },
+    {
+      "id": "wl-c5",
+      "version": 1,
+      "type": "gap",
+      "stage": "construct",
+      "task": "Offer to help. Use \"will\".",
+      "prompt": "\"I can't open this door.\" - \"I _____ (open) it for you.\"",
+      "answers": [
+        "will open"
+      ],
+      "slots": {
+        "core": "I will open"
+      },
+      "hints": [
+        "Em vừa thấy bạn cần giúp.",
+        "will + động từ giữ nguyên.",
+        "Có thể viết tắt là 'll open."
+      ],
+      "explain": "I will open it (I'll open it): để tớ mở cho."
+    },
+    {
+      "id": "wl-c6",
+      "version": 1,
+      "type": "build",
+      "stage": "construct",
+      "task": "Make a promise with \"will\".",
+      "prompt": "Hứa với mẹ là em sẽ làm bài tập tối nay.",
+      "cues": [
+        "I promise",
+        "I",
+        "finish",
+        "homework",
+        "tonight"
+      ],
+      "answers": [
+        "I promise {that |}I will finish my homework tonight"
+      ],
+      "must": [
+        "I promise",
+        "homework",
+        "tonight"
+      ],
+      "slots": {
+        "core": "I will finish"
+      },
+      "hints": [
+        "Đây là một lời hứa.",
+        "I promise I + will + làm gì + khi nào.",
+        "Bài tập của ai? Thêm \"my\"."
+      ],
+      "explain": "I promise I will finish my homework tonight: con hứa tối nay con sẽ làm xong bài tập."
+    },
+    {
+      "id": "wl-a3",
+      "version": 1,
+      "type": "build",
+      "stage": "apply",
+      "task": "Your friend is cold. Decide now with \"will\".",
+      "prompt": "Bạn em: \"Brr! It is so cold in here.\"",
+      "cues": [
+        "I",
+        "close",
+        "window",
+        "you"
+      ],
+      "answers": [
+        "I will close the window for you"
+      ],
+      "must": [
+        "window",
+        "you"
+      ],
+      "slots": {
+        "core": "I will close"
+      },
+      "hints": [
+        "Em vừa nghĩ ra cách giúp.",
+        "I will + làm gì + cái gì + cho ai.",
+        "\"Cho cậu\" là \"for you\". Thêm \"the\" trước \"window\"."
+      ],
+      "explain": "I will close the window for you: để tớ đóng cửa sổ cho cậu."
+    },
+    {
+      "id": "wl-a4",
+      "version": 1,
+      "type": "transform",
+      "stage": "apply",
+      "task": "Rewrite with \"will not\". Keep the meaning.",
+      "prompt": "Bắt đầu bằng \"I will not\" hoặc \"I won't\".",
+      "source": "I promise not to tell anyone.",
+      "answers": [
+        "I will not tell anyone {|I promise}",
+        "I promise {that |}I will not tell anyone"
+      ],
+      "must": [
+        "anyone"
+      ],
+      "slots": {
+        "core": "I will not tell"
+      },
+      "hints": [
+        "Câu này hứa sẽ KHÔNG làm gì đó.",
+        "will not (won't) + động từ giữ nguyên.",
+        "Bỏ \"promise\", bỏ \"to\"."
+      ],
+      "explain": "I promise not to tell = I won't tell: tớ sẽ không kể với ai."
+    }
+  ]
+}
