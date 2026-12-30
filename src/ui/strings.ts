@@ -26,6 +26,8 @@ export const STRINGS = {
   suddenDeath: 'SUDDEN POWER! All hits are doubled',
   ultimateReady: 'Press U: ULTIMATE!',
   challengeTitle: { vocabulary: 'Vocabulary Power', grammar: 'Grammar Power' },
+  practising: 'Practising',
+  useStructure: 'Use',
   hint: 'Hint (H)',
   hintLabel: 'Hint',
   unleash: 'Unleash! (Enter)',

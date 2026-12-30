@@ -29,6 +29,24 @@ describe('seed content', () => {
 });
 
 describe('questions', () => {
+  // EF-001: "If it rains, we stay" is also correct English (zero conditional).
+  it('never offers a present-tense result as a distractor for a "will" answer', () => {
+    const results = content.grammar.filter((q) => q.answer.startsWith('will '));
+    expect(results.length).toBeGreaterThan(0);
+    for (const q of results) {
+      const verb = q.answer.slice('will '.length);
+      const present = verb === 'be' ? ['am', 'is', 'are', 'be'] : verb === 'have' ? ['have', 'has'] : [verb, `${verb}s`];
+      expect(q.options.filter((o) => present.includes(o)), q.id).toEqual([]);
+    }
+  });
+
+  it('tells the learner which grammar point and structure a grammar question practises', () => {
+    const next = createPicker(content, createRng(3));
+    const [vocabulary, grammar] = [next(), next()];
+    expect(vocabulary.focus).toBeUndefined();
+    expect(grammar.focus).toEqual({ name: 'First Conditional', structure: content.topics[0]!.structure });
+  });
+
   it('builds four distinct options with a correct answer for every word', () => {
     const rng = createRng(7);
     for (let round = 0; round < 20; round++) {

@@ -50,6 +50,7 @@ export function buildGrammarQuestion(q: GrammarQuestion, topic: GrammarTopic, rn
     id: q.id,
     conceptId: topic.id,
     category: 'grammar',
+    focus: { name: topic.name, structure: topic.structure },
     prompt: q.prompt,
     ...withOptions(q.answer, q.options.filter((o) => o !== q.answer), rng),
     hint: q.hintVi,

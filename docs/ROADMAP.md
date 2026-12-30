@@ -11,3 +11,8 @@ Mỗi Phase một branch và một PR; không tự chuyển Phase; không merge 
 | 5 | Leitner, review queue, XP/Level, Dojo | Giả lập 30 ngày đúng; không nhân đôi XP | Chưa |
 | 6 | Teacher Lite và 4 báo cáo cơ bản | Thêm Unit mới không cần code | Chưa |
 | 7 | QA và phát hành MVP | Không còn lỗi chặn hoặc mất dữ liệu | Chưa |
+
+## Ghi nhận cho Phase 2 (từ QA Phase 1)
+- Cân bằng AI và chống spam Attack / hit stun.
+- Phân biệt kỹ năng của Blaze và Volt.
+- Character Selection.

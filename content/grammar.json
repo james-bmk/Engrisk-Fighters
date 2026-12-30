@@ -13,10 +13,10 @@
       "topicId": "g-first-conditional",
       "prompt": "If it rains tomorrow, we _____ at home.",
       "options": [
-        "stay",
+        "staying",
         "will stay",
         "stayed",
-        "would stay"
+        "will staying"
       ],
       "answer": "will stay",
       "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
@@ -55,10 +55,10 @@
       "topicId": "g-first-conditional",
       "prompt": "I _____ you if I have time.",
       "options": [
-        "help",
         "helped",
         "will help",
-        "helping"
+        "helping",
+        "will helping"
       ],
       "answer": "will help",
       "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
@@ -69,10 +69,10 @@
       "topicId": "g-first-conditional",
       "prompt": "If they don't hurry, they _____ late.",
       "options": [
-        "are",
         "were",
         "will be",
-        "been"
+        "been",
+        "will are"
       ],
       "answer": "will be",
       "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
@@ -111,10 +111,10 @@
       "topicId": "g-first-conditional",
       "prompt": "If you eat too much candy, you _____ a toothache.",
       "options": [
-        "have",
         "had",
         "will have",
-        "having"
+        "having",
+        "will has"
       ],
       "answer": "will have",
       "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",

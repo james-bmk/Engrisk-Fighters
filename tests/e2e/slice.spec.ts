@@ -94,6 +94,8 @@ test('two wrong answers still fire a weaker Ultimate; the second question is gra
   expect(await unleash(page)).toBe(20);
   await openUltimate(page);
   await expect(page.getByTestId('challenge')).toContainText('Grammar Power');
+  await expect(page.getByTestId('focus')).toContainText('First Conditional');
+  await expect(page.getByTestId('focus')).toContainText('will + V');
 });
 
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {

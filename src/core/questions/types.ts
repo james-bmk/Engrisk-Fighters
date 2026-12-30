@@ -37,4 +37,6 @@ export interface Question {
   answerIndex: number;
   hint: string;
   explanation: string;
+  /** The grammar point being practised, shown with the question. */
+  focus?: { name: string; structure: string };
 }
