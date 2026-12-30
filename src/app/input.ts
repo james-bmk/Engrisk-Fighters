@@ -1,12 +1,12 @@
 import type { InputFrame } from '../core/combat/types';
 
-type Press = 'attack' | 'heavy' | 'fireball' | 'jump' | 'dodge' | 'ultimate';
+type Press = 'attack' | 'heavy' | 'fireball' | 'rising' | 'rush' | 'shield' | 'jump' | 'dodge' | 'ultimate';
 
 const HELD: Record<string, 'left' | 'right' | 'block'> = {
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyK: 'block',
 };
 const PRESSED: Record<string, Press> = {
-  KeyJ: 'attack', KeyI: 'heavy', KeyO: 'fireball', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
+  KeyJ: 'attack', KeyI: 'heavy', KeyO: 'fireball', KeyQ: 'rising', KeyE: 'rush', KeyF: 'shield', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
 };
 /** True while the learner is writing, so game keys must not swallow letters. */
 export const isTyping = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;

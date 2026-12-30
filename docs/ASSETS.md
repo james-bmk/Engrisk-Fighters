@@ -3,7 +3,7 @@
 | Asset | Nguồn | Giấy phép |
 | --- | --- | --- |
 | Sprite nhân vật, background | Vẽ bằng code trong dự án (`src/game/`) | Tự tạo |
-| Blaze trong trận, Volt, Grumble, Vesper, ba sân đấu, hiệu ứng | Vẽ bằng code (`src/game/fighters/`, `stages.ts`, `fx.ts`) | Tự tạo |
+| Blaze trong trận, sáu boss, sáu sân đấu, hiệu ứng | Vẽ bằng code (`src/game/fighters/`, `stages.ts`, `fx.ts`) | Tự tạo |
 | Âm thanh | Tổng hợp bằng Web Audio (`src/ui/sound.ts`) | Tự tạo |
 | 20 từ vựng, 10 câu First Conditional | Soạn cho dự án, **giáo viên cần duyệt** (`content/`) | Tự tạo |
 | Phaser 4.3.0 | npm | MIT |

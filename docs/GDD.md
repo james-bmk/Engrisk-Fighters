@@ -64,6 +64,9 @@ Mục tiêu: trận đấu phải đọc được và có lựa chọn, không c
 | O | Fireball, hồi 4 giây | Boss ở xa hoặc trên cao |
 | K | Block. Bấm sát lúc trúng đòn là Perfect Block: không mất máu, boss khựng lại, đá và cầu sáng bay ngược về | Cảnh báo vàng |
 | L | Dodge, lướt xuyên qua boss | Cảnh báo đỏ |
+| Q | Rising Flame, đấm móc lên cao, đánh được boss đang bay (hồi 10 giây) | Boss ở gần hoặc trên cao |
+| E | Flame Dash, lao xuyên qua boss, gây sát thương và không trúng đòn (hồi 9 giây) | Tiếp cận, thoát góc, vòng ra sau lưng |
+| F | Fire Shield, chặn trọn một đòn bất kỳ trong 4 giây (hồi 25 giây) | Trước đòn khó |
 | U | Ultimate, có câu hỏi như cũ | Đầy thanh cam |
 
 **Nhịp trận đấu.** Boss báo trước mọi đòn bằng chữ và màu: vàng là đỡ được, đỏ là không. Ở Hard chỉ còn dấu "!". Đánh khi boss đang thủ sẵn thì yếu và làm boss phản đòn sớm hơn; đánh ngay sau đòn của boss thì đủ sát thương. Cạn thanh trắng thì boss choáng 2,5 giây và chịu 150% sát thương. Còn nửa máu thì boss nổi giận, nhanh hơn và có một đòn mới.
@@ -73,10 +76,13 @@ Mục tiêu: trận đấu phải đọc được và có lựa chọn, không c
 | Volt, The Storm Runner | Mũ có mào sét, găng tay lớn; lao nhanh, gọi sét, hay đỡ | Power Hit phá thế thủ |
 | Grumble, The Stone Giant | Khối đá mọc cây, đèn lồng cháy trong ngực; chậm, da đá cứng | Nhảy qua sóng đất, làm cạn thanh trắng |
 | Vesper, The Moth Queen | Cánh có mắt, cầm đèn lồng bị trộm; bay, bắn cầu sáng, lao xuống | Đá trên không, Fireball, đỡ trả cầu sáng |
+| Nix, The Frost Fox | Cáo trắng ba đuôi, kiếm băng; biến mất rồi chém từ sau lưng, mưa băng nhọn | Giữ Block hoặc bật Fire Shield |
+| Bramble, The Thorn King | Hoa ăn thịt tay dây leo gai; đánh xa, rễ trồi lên, nở hoa để hồi máu | Đánh ngay khi hoa nở (HIT NOW!) |
+| Rivet, The Clockwork Knight | Hiệp sĩ máy có chìa khóa vặn ở lưng; khiên chặn 70% sát thương phía trước, xoay người chậm | Flame Dash xuyên qua rồi đánh từ sau lưng |
 
-**Học tiếng Anh.** Vẫn chỉ hỏi khi người chơi tự bấm Ultimate, tối đa 3 câu mỗi trận. Chữ BLOCK, JUMP, DODGE, MOVE, BREAK được gặp lại liên tục và gắn với hành động, nên được đọc mà không cần dừng trận.
+**Học tiếng Anh.** Vẫn chỉ hỏi khi người chơi tự bấm Ultimate, tối đa 3 câu mỗi trận. Chữ BLOCK, JUMP, DODGE, MOVE, HIT NOW, BREAK được gặp lại liên tục và gắn với hành động, nên được đọc mà không cần dừng trận.
 
-**Cân bằng** (mô phỏng 40 trận mỗi mức): chỉ bấm J thắng được ở Easy với Volt và Grumble, phần lớn thua ở Normal, gần như luôn thua ở Hard. Người chơi biết đỡ và nhảy thắng đa số trận ở Normal. Số thật phải lấy từ chơi thử.
+**Cân bằng** (mô phỏng 30 trận mỗi mức): chỉ bấm J thắng được ở Easy, gần như luôn thua ở Hard; ở Normal thua phần lớn với Volt, Grumble, Vesper, Nix nhưng còn thắng khoảng nửa số trận với Rivet và 80% với Bramble. Bấm liên tục mọi skill thắng hầu hết ở Normal và 7–57% ở Hard. Người chơi biết đỡ và nhảy thắng đa số trận ở Normal. Số thật phải lấy từ chơi thử.
 
 ## A10. Hướng tương lai: Free Battle và Learning Campaign (chưa làm, EF-008)
 Hiện Boss Arena là **một** chế độ dùng chung cho cả giải trí lẫn ôn tập. Về sau nên tách thành hai, vì hai mục tiêu cần luật khác nhau.

@@ -58,7 +58,7 @@ test('choosing a boss: each one fights, and a win is remembered', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(URL + '?seed=5&mode=quick');
   await page.getByTestId('mode-arena').click();
-  for (const [i, id] of ['volt', 'grumble', 'vesper'].entries()) {
+  for (const [i, id] of ['volt', 'grumble', 'vesper', 'nix', 'bramble', 'rivet'].entries()) {
     await page.getByTestId(`boss-${id}`).click();
     await page.getByTestId('play').click();
     await expect.poll(async () => (await state(page)).phase).toBe('fight');

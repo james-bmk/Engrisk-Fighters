@@ -26,9 +26,16 @@ function orb(i: number) {
   for (let k = 0; k < 4; k++) p.dot(11 + Math.cos(k * 1.57 + i * 0.7) * 9, 11 + Math.sin(k * 1.57 + i * 0.7) * 9, '#ffd7ee', 2, 2);
   return p.canvas();
 }
-function wave(i: number, stone: boolean) {
-  const p = new Painter(30, 24, stone ? '#3a2340' : '#123a48');
-  const [a, b]: [Ramp, Ramp] = stone ? [['#e0b99a', '#a87468', '#633d54'], ['#b3a595', '#857a78', '#544c5c']] : [['#e6fff4', '#8ff0d0', '#3aa99a'], ['#ffffff', '#c8ffe8', '#6fe3d6']];
+const WAVES: Record<string, [ink: string, a: Ramp, b: Ramp]> = {
+  stone: ['#3a2340', ['#e0b99a', '#a87468', '#633d54'], ['#b3a595', '#857a78', '#544c5c']],
+  wind: ['#123a48', ['#e6fff4', '#8ff0d0', '#3aa99a'], ['#ffffff', '#c8ffe8', '#6fe3d6']],
+  ice: ['#101a3c', ['#ffffff', '#a8f0ff', '#4fb8ea'], ['#ffffff', '#e4fbff', '#a8f0ff']],
+  thorn: ['#12241c', ['#b8ee6a', '#5fae48', '#2c6b45'], ['#fff3a0', '#ffc53d', '#cf7f2a']],
+  spark: ['#4a1620', ['#fff3b0', '#ffa63d', '#e2492c'], ['#ffffff', '#fff3b0', '#ffc53d']],
+};
+function wave(i: number, look: string) {
+  const [ink, a, b] = WAVES[look]!;
+  const p = new Painter(30, 24, ink);
   p.poly([[1, 24], [6, 14 - i], [12, 5 + i], [21, 1 + i * 2], [19, 9], [25, 13 + i], [29, 24]], a);
   p.poly([[7, 24], [12, 15 + i], [18, 11 - i], [20, 17], [24, 24]], b, false);
   p.dot(3 + i * 3, 8 - i * 2, a[0], 2, 2);
@@ -49,6 +56,44 @@ function bolt(i: number) {
 }
 const moonbeam = () => canvas(36, 158, (c) => {
   for (const [w, color] of [[34, 'rgba(255,127,196,0.35)'], [24, 'rgba(255,190,226,0.55)'], [12, 'rgba(255,255,255,0.85)']] as const) { c.fillStyle = color; c.fillRect(18 - w / 2, 0, w, 158); }
+});
+function icicle() {
+  const p = new Painter(20, 44, '#101a3c');
+  p.poly([[2, 2], [17, 1], [13, 22], [9, 43], [6, 24]], ['#ffffff', '#a8f0ff', '#4fb8ea']);
+  p.limb([7, 6], [8, 24], 0.8, 0.5, ['#ffffff', '#ffffff', '#ffffff'], false);
+  return p.canvas();
+}
+function seed(i: number) {
+  const p = new Painter(20, 16, '#12241c');
+  p.oval([11, 8], 7, 5, ['#fff3a0', '#ffc53d', '#cf7f2a']);
+  for (const y of [2, 13]) p.dot(8 + i * 4, y, '#b8ee6a', 2, 2);
+  p.dot(1, 7 + i, '#b8ee6a', 4, 1);
+  return p.canvas();
+}
+function root() {
+  const p = new Painter(40, 52, '#12241c');
+  for (const [x, top] of [[10, 20], [30, 16], [20, 4]] as const) p.path([[x, 54], [x + 3, 36], [x - 2, 24 + top * 0.3], [x + 1, top]], 5, 0.8, ['#c08a5c', '#855638', '#523329']);
+  for (const [x, y] of [[15, 30], [24, 22], [28, 38]] as const) p.poly([[x - 2, y + 2], [x + 5, y - 5], [x + 3, y + 3]], ['#fff3a0', '#ffc53d', '#cf7f2a']);
+  return p.canvas();
+}
+function bomb(i: number) {
+  const p = new Painter(26, 30, '#1d1420');
+  p.path([[15, 9], [18, 5], [22, 4]], 1.2, 1, ['#c08a5c', '#855638', '#523329']);
+  p.oval([13, 18], 9, 9, ['#8c97ab', '#4a5268', '#2a2d40']);
+  p.dot(8, 13, '#dfe6ee', 3, 3);
+  p.oval([22, 4], 2 + i, 2 + i, ['#ffffff', '#ffe08a', '#ff6a3d'], false);
+  return p.canvas();
+}
+/** The Fire Shield around Blaze. */
+const aura = (i: number) => canvas(56, 64, (c) => {
+  for (let k = 0; k < 90; k++) {
+    const t = (k / 90) * Math.PI * 2;
+    const r = 1 + 0.06 * Math.sin(t * 7 + i * Math.PI);
+    const [x, y] = [28 + Math.cos(t) * 25 * r, 32 + Math.sin(t) * 29 * r];
+    c.fillStyle = k % 3 ? '#ffa63d' : '#fff3b0'; c.fillRect(Math.round(x), Math.round(y), 2, 2);
+    if (k % 4 === i) { c.fillStyle = '#e2492c'; c.fillRect(Math.round(x), Math.round(y) - 3, 1, 3); }
+  }
+  c.fillStyle = 'rgba(255,166,61,0.14)'; c.beginPath(); c.ellipse(28, 32, 24, 28, 0, 0, Math.PI * 2); c.fill();
 });
 const marker = (i: number) => canvas(34, 9, (c) => {
   c.fillStyle = i ? '#ffd1c4' : '#ff4b3d';
@@ -136,8 +181,12 @@ export const effects = (): Record<string, Canvas[]> => ({
   rock: [0, 1, 2, 3].map((i) => boulder(8, i * 0.4)),
   boulder: [0, 1].map((i) => boulder(13, i * 0.5)),
   orb: [0, 1].map(orb),
-  'wave-stone': [0, 1, 2].map((i) => wave(i, true)),
-  'wave-wind': [0, 1, 2].map((i) => wave(i, false)),
+  ...Object.fromEntries(Object.keys(WAVES).map((look) => [`wave-${look}`, [0, 1, 2].map((i) => wave(i, look))])),
+  icicle: [icicle()],
+  seed: [0, 1].map(seed),
+  root: [root()],
+  bomb: [0, 1].map(bomb),
+  aura: [0, 1].map(aura),
   bolt: [0, 1, 2].map(bolt),
   moonbeam: [moonbeam()],
   marker: [0, 1].map(marker),

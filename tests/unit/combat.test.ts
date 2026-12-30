@@ -309,7 +309,7 @@ describe('match', () => {
   });
 
   // EF-007: the Ultimate used to take a boss below the line without making it angry.
-  describe.each(['volt', 'grumble', 'vesper'])('EF-007 %s gets angry below the line', (id) => {
+  describe.each(bosses.map((b) => b.id))('EF-007 %s gets angry below the line', (id) => {
     const setup = setupFor(id);
     const nearLine = () => {
       const s = close(setup);
@@ -411,7 +411,7 @@ function play(setup: MatchSetup, seed: number, player: (s: MatchState) => InputF
   return { s, used };
 }
 
-describe.each(['volt', 'grumble', 'vesper'])('boss AI: %s', (id) => {
+describe.each(bosses.map((b) => b.id))('boss AI: %s', (id) => {
   it.each(['easy', 'normal', 'hard'] as const)('beats a passive player on %s', (level) => {
     for (let seed = 1; seed <= 5; seed++) expect(play({ ...setupFor(id), level: ai[level] }, seed, () => ({})).s.winner).toBe('opponent');
   });
@@ -432,5 +432,79 @@ describe.each(['volt', 'grumble', 'vesper'])('boss AI: %s', (id) => {
     let wins = 0;
     for (let seed = 1; seed <= 20; seed++) if (play(setup, seed, (s) => mash(s, setup)).s.winner === 'player') wins += 1;
     expect(wins).toBeLessThanOrEqual(5);
+  });
+});
+
+describe('new skills', () => {
+  it('Rising Flame reaches a flying boss that punches cannot, then needs to recharge', () => {
+    const high = { ...vesper, boss: { ...vesper.boss, hover: combat.groundReach + 20 } };
+    const s = close(high);
+    expect(hits(run(s, 60, { attack: true }, {}, high), 'opponent')).toHaveLength(0);
+    run(s, 60, {}, {}, high);
+    expect(hits(run(s, 20, { rising: true }, {}, high), 'opponent')).toHaveLength(1);
+    expect(s.player.cooldowns.rising).toBeGreaterThan(0);
+  });
+
+  it('Flame Dash goes through the boss, hits once and cannot be hit', () => {
+    const rivet = setupFor('rivet');
+    const s = close(rivet);
+    s.hazards.push({ id: 9, owner: 'opponent', kind: 'wave', x: s.player.x + 40, y: 0, vx: -8, damage: 14, unblockable: true, delay: 0, ttl: 60 });
+    const events = run(s, combat.rush.duration + 2, { rush: true }, {}, rivet);
+    expect(hits(events, 'opponent')).toHaveLength(1);
+    expect(hits(events, 'player')).toHaveLength(0);
+    expect(s.player.x).toBeGreaterThan(s.opponent.x);
+  });
+
+  it('Fire Shield takes one hit of any kind, then is gone', () => {
+    const s = close(grumble);
+    run(s, combat.fireShield.castTicks + 2, { shield: true }, {}, grumble);
+    const blow = () => s.hazards.push({ id: 9, owner: 'opponent', kind: 'wave', x: s.player.x, y: 0, vx: 0, damage: 14, unblockable: true, delay: 0, ttl: 60 });
+    blow();
+    expect(has(run(s, 2, {}, {}, grumble), 'shieldBroken')).toBe(true);
+    expect(s.player.hp).toBe(s.player.maxHp);
+    s.hazards = [];
+    run(s, combat.safeAfterHit + 1, {}, {}, grumble);
+    blow();
+    run(s, 2, {}, {}, grumble);
+    expect(s.player.hp).toBeLessThan(s.player.maxHp);
+    expect(s.player.cooldowns.shield).toBeGreaterThan(0);
+  });
+});
+
+describe('new boss tricks', () => {
+  it('Nix strikes from behind, and the hit can be blocked', () => {
+    const nix = setupFor('nix');
+    const s = close(nix);
+    s.opponent.enraged = true;
+    const events = windUp(s, 'vanish', nix, { block: true });
+    events.push(...run(s, 38, { block: true }, {}, nix));
+    expect(has(events, 'blink')).toBe(true);
+    expect(s.opponent.x).toBeLessThan(s.player.x);
+    expect(s.player.hp).toBeGreaterThan(s.player.maxHp - 14);
+  });
+
+  it('Bramble heals while the flower is open, until it is hit', () => {
+    const bramble = setupFor('bramble');
+    const s = close(bramble);
+    s.opponent.hp = 200;
+    windUp(s, 'bloom', bramble);
+    run(s, 40, {}, {}, bramble);
+    expect(s.opponent.hp).toBeGreaterThanOrEqual(212);
+    const events = run(s, 20, { attack: true }, {}, bramble);
+    expect(has(events, 'interrupted')).toBe(true);
+    const hp = s.opponent.hp;
+    run(s, 40, {}, {}, bramble);
+    expect(s.opponent.hp).toBeLessThanOrEqual(hp);
+  });
+
+  it('Rivet takes much more damage from behind than through the shield', () => {
+    const rivet = setupFor('rivet');
+    const punch = (back: boolean) => {
+      const s = close(rivet, 20);
+      if (back) s.opponent.facing = 1;
+      const [hit] = hits(run(s, 20, { heavy: true }, {}, rivet), 'opponent');
+      return (hit as { damage: number }).damage;
+    };
+    expect(punch(true)).toBeGreaterThan(punch(false) * 1.5);
   });
 });

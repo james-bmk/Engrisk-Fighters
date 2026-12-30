@@ -6,7 +6,10 @@ import type { MatchController } from '../app/matchController';
 import { STRINGS as S } from '../ui/strings';
 import { bossShot, playerShot, type Shot } from './animation';
 import { blazeArt } from './fighters/blaze';
+import { brambleArt } from './fighters/bramble';
 import { grumbleArt } from './fighters/grumble';
+import { nixArt } from './fighters/nix';
+import { rivetArt } from './fighters/rivet';
 import { vesperArt } from './fighters/vesper';
 import { voltArt } from './fighters/volt';
 import { effects } from './fx';
@@ -21,11 +24,16 @@ const ZOOM = 3;
 const FLOOR = FLOOR_Y * ZOOM;
 const TICK_MS = 1000 / TICKS_PER_SECOND;
 
-const BOSS_ART: Record<string, () => FighterArt> = { volt: voltArt, grumble: grumbleArt, vesper: vesperArt };
+const BOSS_ART: Record<string, () => FighterArt> = { volt: voltArt, grumble: grumbleArt, vesper: vesperArt, nix: nixArt, bramble: brambleArt, rivet: rivetArt };
 const FONT = "'Be Vietnam Pro', sans-serif";
 const HAZARD_ART: Record<HazardKind, string> = {
   fireball: 'fireball', rock: 'rock', orb: 'orb', wave: 'wave-stone', bolt: 'bolt', boulder: 'boulder', moonbeam: 'moonbeam',
+  icicle: 'icicle', seed: 'seed', root: 'root', bomb: 'bomb',
 };
+/** Ground waves look different for each boss. */
+const WAVE_ART: Record<string, string> = { vesper: 'wave-wind', nix: 'wave-ice', bramble: 'wave-thorn', rivet: 'wave-spark' };
+/** Seen dropping from above; the others arrive at once. */
+const DROPS: HazardKind[] = ['boulder', 'icicle', 'bomb'];
 
 export interface ArenaHooks {
   /** Called once the arena has built its textures. */
@@ -44,10 +52,12 @@ export class ArenaScene extends Phaser.Scene {
   private fighters!: Record<Side, Image>;
   private shadows!: Record<Side, Phaser.GameObjects.Ellipse>;
   private art: Record<string, { w: number; h: number; anchor: [number, number] }> = {};
+  private effectFrames: Record<string, number> = {};
   private hazards = new Map<number, { body: Image; mark?: Image }>();
   private cue!: Phaser.GameObjects.Text;
   private dizzy!: Image;
   private shield!: Image;
+  private aura!: Image;
   private rage!: Image;
   private dark!: Phaser.GameObjects.Rectangle;
   private cutin!: Phaser.GameObjects.Container;
@@ -63,7 +73,10 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   create() {
-    for (const [name, frames] of Object.entries(effects())) frames.forEach((f, i) => this.textures.addCanvas(`fx-${name}-${i}`, f));
+    for (const [name, frames] of Object.entries(effects())) {
+      this.effectFrames[name] = frames.length;
+      frames.forEach((f, i) => this.textures.addCanvas(`fx-${name}-${i}`, f));
+    }
     this.textures.addCanvas('storm-cloud', cloud());
     this.loadFighter('blaze', blazeArt);
     this.showStage('volt');
@@ -75,6 +88,7 @@ export class ArenaScene extends Phaser.Scene {
     this.rage = fighter('blaze-idle-0', 9).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.fighters = { opponent: fighter('blaze-idle-0', 10), player: fighter('blaze-idle-0', 12) };
     this.dizzy = this.add.image(0, 0, 'fx-stars-0').setScale(ZOOM).setDepth(20).setVisible(false);
+    this.aura = this.add.image(0, 0, 'fx-aura-0').setScale(ZOOM).setDepth(13).setVisible(false);
     this.shield = this.add.image(0, 0, 'fx-shield-0').setScale(ZOOM).setDepth(14).setVisible(false);
     this.cue = this.add.text(0, 0, '', { fontFamily: FONT, fontSize: '26px', fontStyle: 'bold', color: '#1a1030', backgroundColor: '#ffd166', padding: { x: 12, y: 4 } }).setOrigin(0.5).setDepth(40).setVisible(false);
     this.dark = this.add.rectangle(0, 0, WIDTH, HEIGHT, 0x080416).setOrigin(0).setDepth(8).setAlpha(0);
@@ -174,13 +188,17 @@ export class ArenaScene extends Phaser.Scene {
     const cueOn = winding && Boolean(move);
     this.cue.setVisible(cueOn);
     if (cueOn && move) {
-      this.cue.setText(settings.difficulty === 'hard' ? '!' : S.cues[move.answer]).setBackgroundColor(move.unblockable ? '#ff5a45' : '#ffd166').setColor(move.unblockable ? '#ffffff' : '#1a1030');
+      this.cue.setText(settings.difficulty === 'hard' ? '!' : S.cues[move.answer]).setBackgroundColor(move.answer === 'ATTACK' ? '#8dff9a' : move.unblockable ? '#ff5a45' : '#ffd166').setColor(move.unblockable ? '#ffffff' : '#1a1030');
       this.cue.setPosition(Phaser.Math.Clamp(b.x, 90, WIDTH - 90), Math.max(112, top + 10)).setScale(1 + Math.sin(this.clock / 60) * 0.05);
     }
     this.dizzy.setVisible(state.phase === 'fight' && b.action === 'stunned');
     if (this.dizzy.visible) this.dizzy.setTexture(`fx-stars-${Math.floor(this.clock / 110) % 3}`).setPosition(b.x + b.facing * 20, top + 70);
     this.shield.setVisible(p.action === 'block');
     if (this.shield.visible) this.shield.setPosition(p.x + p.facing * 58, FLOOR - 80).setFlipX(p.facing === -1).setAlpha(p.actionTick < combat.block.parryWindow ? 1 : 0.55);
+
+    this.aura.setVisible(p.shieldTicks > 0 && (p.shieldTicks > 60 || Math.floor(p.shieldTicks / 5) % 2 === 0));
+    if (this.aura.visible) this.aura.setTexture(`fx-aura-${Math.floor(this.clock / 90) % 2}`).setPosition(p.x, FLOOR - 76 - p.y);
+    if (p.action === 'rush' && state.phase === 'fight') for (const y of [40, 90]) this.ember(p.x - p.facing * 30, FLOOR - y);
 
     this.syncHazards(state.hazards, boss);
     this.syncUltimate(state.phase === 'ultimate' ? tick : null, state.ultimatePower, p.x, b.x, p.facing, state.ultimateReflected);
@@ -190,7 +208,7 @@ export class ArenaScene extends Phaser.Scene {
     const live = new Set(list.map((h) => h.id));
     for (const [id, v] of this.hazards) if (!live.has(id)) { v.body.destroy(); v.mark?.destroy(); this.hazards.delete(id); }
     for (const h of list) {
-      const art = h.kind === 'wave' && boss.id !== 'grumble' ? 'wave-wind' : HAZARD_ART[h.kind];
+      const art = h.kind === 'wave' ? WAVE_ART[boss.id] ?? 'wave-stone' : HAZARD_ART[h.kind];
       let v = this.hazards.get(h.id);
       if (!v) {
         v = { body: this.add.image(h.x, 0, `fx-${art}-0`).setScale(ZOOM).setDepth(16) };
@@ -200,12 +218,11 @@ export class ArenaScene extends Phaser.Scene {
         } else if (h.kind === 'wave') v.body.setOrigin(0.5, 1);
         this.hazards.set(h.id, v);
       }
-      const frames = { fireball: 3, rock: 4, orb: 2, wave: 3, bolt: 3, boulder: 2, moonbeam: 1 }[h.kind];
+      const frames = this.effectFrames[art]!;
       v.body.setTexture(`fx-${art}-${Math.floor(this.clock / 70) % frames}`);
       if (v.mark) {
         v.mark.setTexture(`fx-marker-${Math.floor(this.clock / 90) % 2}`).setVisible(h.delay > 0);
-        // Boulders are seen falling; light and lightning arrive at once.
-        const falling = h.kind === 'boulder' && h.delay < 22;
+        const falling = DROPS.includes(h.kind) && h.delay < 22;
         v.body.setVisible(h.delay === 0 || falling).setPosition(h.x, FLOOR + 10 - (falling ? h.delay * 21 : 0));
         if (h.delay === 0) v.body.setAlpha(Math.min(1, h.ttl / 6));
       } else v.body.setPosition(h.x, h.kind === 'wave' ? FLOOR + 6 : FLOOR - h.y).setFlipX(h.vx < 0);
@@ -256,9 +273,9 @@ export class ArenaScene extends Phaser.Scene {
       if (e.side === 'opponent') {
         const move = boss.moves.find((m) => m.id === e.move);
         if (move?.range !== undefined && !move.lunge) this.burst('slash-boss', b.x + b.facing * (boss.width / 2 + 40), FLOOR - 90 - b.y, b.facing, 1.5);
-      } else if (e.move === 'kick' || e.move === 'heavy') {
+      } else if (e.move === 'kick' || e.move === 'heavy' || e.move === 'rising') {
         const delay = (combat.moves[e.move].startup - 2) * TICK_MS;
-        this.time.delayedCall(delay, () => { if (p.action === e.move) this.burst('slash', p.x + p.facing * 62, FLOOR - (e.move === 'heavy' ? 100 : 76), p.facing, e.move === 'heavy' ? 1.4 : 1); });
+        this.time.delayedCall(delay, () => { if (p.action === e.move) this.burst('slash', p.x + p.facing * 62, FLOOR - (e.move === 'heavy' ? 100 : 76), p.facing, e.move === 'kick' ? 1 : 1.4); if (e.move === 'rising') for (let i = 0; i < 16; i++) this.ember(p.x + p.facing * (30 + Math.random() * 40), FLOOR - 30 - Math.random() * 170); });
       }
     } else if (e.type === 'hit') this.hit(e, state, boss, shake);
     else if (e.type === 'parry') {
@@ -266,6 +283,14 @@ export class ArenaScene extends Phaser.Scene {
       this.popup(p.x, FLOOR - 220, S.perfect, '#8ffcff', 34);
       this.burst('impact', p.x + p.facing * 60, FLOOR - 90, 1, 1.4);
     } else if (e.type === 'dodged') this.popup(p.x, FLOOR - 200, S.dodged, '#b8ffb0', 24);
+    else if (e.type === 'shieldBroken') {
+      this.freeze = 6;
+      this.popup(p.x, FLOOR - 210, S.shieldBroken, '#ffd98a', 30);
+      for (let i = 0; i < 14; i++) this.ember(p.x + (Math.random() - 0.5) * 110, FLOOR - 20 - Math.random() * 130);
+    } else if (e.type === 'armoured') this.popup(b.x, FLOOR - 285, S.armoured, '#c3cbd8', 20);
+    else if (e.type === 'blink') for (const x of [e.from, e.to]) this.sparks(x, FLOOR - 80, 0xa8f0ff, 14);
+    else if (e.type === 'healed') this.popup(b.x + (Math.random() - 0.5) * 60, FLOOR - 250, `+${e.amount}`, '#8dff9a', 24);
+    else if (e.type === 'interrupted') this.popup(b.x, FLOOR - 290, S.interrupted, '#ffe066', 36);
     else if (e.type === 'guardBreak') this.popup(b.x, FLOOR - 260, S.guardBreak, '#ffb84d', 32);
     else if (e.type === 'stunned') {
       this.freeze = 12;
@@ -278,8 +303,8 @@ export class ArenaScene extends Phaser.Scene {
       this.popup(b.x, FLOOR - 325, S.enraged, '#ff7a5c', 34);
     } else if (e.type === 'land') {
       if (e.kind === 'bolt') this.cameras.main.flash(70, 170, 200, 255);
-      shake(110, e.kind === 'boulder' ? 0.01 : 0.005);
-      this.sparks(e.x, FLOOR - 10, { bolt: 0x8ffcff, boulder: 0xb3a595, moonbeam: 0xff9ad0 }[e.kind as 'bolt'] ?? 0xffffff, 8);
+      shake(110, e.kind === 'boulder' || e.kind === 'bomb' ? 0.01 : 0.005);
+      this.sparks(e.x, FLOOR - 10, { bolt: 0x8ffcff, boulder: 0xb3a595, moonbeam: 0xff9ad0, icicle: 0xa8f0ff, root: 0x855638, bomb: 0xffa63d }[e.kind as 'bolt'] ?? 0xffffff, 8);
     } else if (e.type === 'spawn' && e.kind === 'wave') shake(180, 0.01);
     else if (e.type === 'ultimateReflected') {
       this.freeze = 8;

@@ -6,6 +6,10 @@ Mở Preview URL trong Pull Request bằng Chrome hoặc Edge trên máy tính, 
 - [ ] Volt, Easy: bấm J J J khi Volt vừa đánh xong. Khi Volt giơ tay đỡ, bấm I: hiện GUARD BREAK!
 - [ ] Grumble, Easy: thấy JUMP! màu đỏ thì đợi sóng đất tới gần rồi bấm W. Giữ K khi thấy BLOCK! màu vàng.
 - [ ] Vesper, Easy: khi Vesper bay cao, bấm W rồi J, hoặc O.
+- [ ] Nix, Easy: còn nửa máu thì Nix biến mất và chém sau lưng; giữ K vẫn đỡ được. Bấm F trước khi trúng đòn đỏ: hiện SHIELD! và không mất máu.
+- [ ] Bramble, Easy: khi hiện HIT NOW! màu xanh thì bấm E rồi J: hiện STOPPED! và Bramble ngừng hồi máu.
+- [ ] Rivet, Easy: đánh từ phía trước hiện IRON SHIELD; bấm E xuyên qua rồi đánh từ sau lưng mất nhiều máu hơn.
+- [ ] Bấm Q khi Vesper bay cao: đấm trúng.
 - [ ] Bấm K sát lúc đòn vàng chạm người: hiện PERFECT BLOCK!
 - [ ] Đánh cạn thanh trắng dưới máu boss: hiện BREAK! và boss choáng.
 - [ ] Đầy thanh cam thì bấm U, trả lời, xem Phoenix Strike.

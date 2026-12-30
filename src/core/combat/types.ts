@@ -3,12 +3,15 @@ export type Side = 'player' | 'opponent';
 
 export type PlayerAction =
   | 'idle' | 'walk' | 'jump' | 'jab1' | 'jab2' | 'kick' | 'heavy' | 'air' | 'fireball'
+  | 'rising' | 'rush' | 'shield'
   | 'block' | 'dodge' | 'hit' | 'ultimate' | 'ko' | 'win';
 
 export type BossAction =
   | 'idle' | 'walk' | 'guard' | 'windup' | 'strike' | 'recover' | 'stunned' | 'enrage' | 'hit' | 'ko' | 'win';
 
-export type PlayerMove = 'jab1' | 'jab2' | 'kick' | 'heavy' | 'air';
+export type PlayerMove = 'jab1' | 'jab2' | 'kick' | 'heavy' | 'air' | 'rising';
+/** Skills on their own cooldown, besides the fireball. */
+export type Skill = 'rising' | 'rush' | 'shield';
 
 /** `left`, `right` and `block` are held; the rest are one-shot presses. */
 export interface InputFrame {
@@ -19,6 +22,9 @@ export interface InputFrame {
   attack?: boolean;
   heavy?: boolean;
   fireball?: boolean;
+  rising?: boolean;
+  rush?: boolean;
+  shield?: boolean;
   dodge?: boolean;
   ultimate?: boolean;
 }
@@ -47,6 +53,9 @@ export interface PlayerState extends Body {
   dodgeCooldown: number;
   dodgeDir: 1 | -1;
   fireballCooldown: number;
+  cooldowns: Record<Skill, number>;
+  /** The Fire Shield takes one hit while this runs. */
+  shieldTicks: number;
   /** After being hit the player is safe for a moment, so a boss cannot lock them down. */
   safeTicks: number;
   /** True once the current attack has connected, so one swing damages once. */
@@ -57,6 +66,8 @@ export interface PlayerState extends Body {
 }
 
 export interface BossState extends Body {
+  /** Ticks spent turning towards the player. */
+  turning: number;
   action: BossAction;
   move: string | null;
   /** Empties when hit. At zero the boss is stunned and takes extra damage. */
@@ -70,7 +81,7 @@ export interface BossState extends Body {
   windupTicks: number;
 }
 
-export type HazardKind = 'fireball' | 'rock' | 'orb' | 'wave' | 'bolt' | 'boulder' | 'moonbeam';
+export type HazardKind = 'fireball' | 'rock' | 'orb' | 'wave' | 'bolt' | 'boulder' | 'moonbeam' | 'icicle' | 'seed' | 'root' | 'bomb';
 
 export interface Hazard {
   id: number;
@@ -112,6 +123,12 @@ export type CombatEvent =
   | { type: 'parry'; reflected: boolean }
   | { type: 'dodged'; target: Side }
   | { type: 'guardBreak' }
+  | { type: 'shieldUp' }
+  | { type: 'shieldBroken' }
+  | { type: 'armoured' }
+  | { type: 'blink'; from: number; to: number }
+  | { type: 'healed'; amount: number }
+  | { type: 'interrupted' }
   | { type: 'stunned' }
   | { type: 'enraged' }
   | { type: 'spawn'; kind: HazardKind }
@@ -147,6 +164,9 @@ export interface CombatConfig {
   /** How high above the floor a standing punch or kick can reach. */
   groundReach: number;
   fireball: { castAt: number; duration: number; cooldown: number; damage: number; poise: number; speed: number };
+  rising: { cooldown: number };
+  rush: { duration: number; speed: number; invulnerable: number; cooldown: number; damage: number; poise: number; reach: number };
+  fireShield: { castTicks: number; lasts: number; cooldown: number };
   block: { damageFactor: number; pushback: number; parryWindow: number; parryPoise: number };
   dodge: { duration: number; speed: number; invulnerable: number; cooldown: number };
   hitStun: number;
@@ -175,7 +195,7 @@ export interface BossSpawn {
 export interface BossMove {
   id: string;
   /** The safest reply, shown to the player as a one-word cue. */
-  answer: 'BLOCK' | 'JUMP' | 'DODGE' | 'MOVE';
+  answer: 'BLOCK' | 'JUMP' | 'DODGE' | 'MOVE' | 'ATTACK';
   unblockable: boolean;
   windup: number;
   active: number;
@@ -195,6 +215,10 @@ export interface BossMove {
   lunge?: number;
   /** Hover this high during the strike. */
   rise?: number;
+  /** Vanishes and reappears behind the player when the strike starts. */
+  blink?: boolean;
+  /** Health back every ten ticks of the strike, until something hits the boss. */
+  heal?: number;
   spawn?: BossSpawn[];
 }
 
@@ -208,6 +232,10 @@ export interface BossConfig {
   poise: number;
   /** Share of normal damage taken while ready. Stunned or open after a move, it takes more. */
   armour: number;
+  /** A shield: used instead of `armour` for hits from the front. */
+  frontArmour?: number;
+  /** A slow boss needs this long to turn around, and cannot act meanwhile. */
+  turnTicks?: number;
   guardChance: number;
   /** The gap the boss likes to keep. */
   keepGap: number;

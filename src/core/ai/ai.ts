@@ -38,7 +38,7 @@ export function createBossAi({ boss, level }: MatchSetup, rng: () => number) {
     }
     const gap = gapBetween(state, boss);
     if (me.rest === 0) {
-      const options = boss.moves.filter((m) => gap >= m.minGap && gap <= m.maxGap && (me.enraged || !m.enragedOnly));
+      const options = boss.moves.filter((m) => gap >= m.minGap && gap <= m.maxGap && (me.enraged || !m.enragedOnly) && (!m.heal || me.hp < me.maxHp * 0.8));
       // Never the same move twice in a row when there is a choice.
       let fresh = options.length > 1 ? options.filter((m) => m.id !== last) : options;
       // An angry boss opens with its new move, so the player always gets to see it.

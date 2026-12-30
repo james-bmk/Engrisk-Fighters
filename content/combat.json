@@ -9,10 +9,14 @@
     "jab2": { "startup": 5, "active": 4, "recovery": 14, "damage": 5, "range": 76, "poise": 5, "push": 8 },
     "kick": { "startup": 9, "active": 5, "recovery": 20, "damage": 10, "range": 86, "poise": 12, "push": 30 },
     "heavy": { "startup": 17, "active": 5, "recovery": 20, "damage": 13, "range": 88, "poise": 26, "push": 34 },
-    "air": { "startup": 4, "active": 40, "recovery": 0, "damage": 9, "range": 66, "poise": 10, "push": 12 }
+    "air": { "startup": 4, "active": 40, "recovery": 0, "damage": 9, "range": 66, "poise": 10, "push": 12 },
+    "rising": { "startup": 8, "active": 9, "recovery": 22, "damage": 13, "range": 80, "poise": 20, "push": 30 }
   },
   "groundReach": 60,
   "fireball": { "castAt": 12, "duration": 30, "cooldown": 240, "damage": 12, "poise": 12, "speed": 10 },
+  "rising": { "cooldown": 600 },
+  "rush": { "duration": 24, "speed": 14, "invulnerable": 22, "cooldown": 540, "damage": 8, "poise": 8, "reach": 34 },
+  "fireShield": { "castTicks": 12, "lasts": 240, "cooldown": 1500 },
   "block": { "damageFactor": 0.2, "pushback": 14, "parryWindow": 9, "parryPoise": 40 },
   "dodge": { "duration": 18, "speed": 10, "invulnerable": 15, "cooldown": 42 },
   "hitStun": 20,

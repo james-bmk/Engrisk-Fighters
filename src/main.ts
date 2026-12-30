@@ -260,7 +260,7 @@ async function start() {
       else if (e.code === 'KeyV') press('translate');
       else if (e.code === 'KeyE') {
         if (layer.querySelector('.dialogue')) press('talk-next');
-        else if (near) void adventure.use(near.id);
+        else if (near && !controller) void adventure.use(near.id);
       }
     }
   });

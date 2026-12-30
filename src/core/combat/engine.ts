@@ -28,10 +28,11 @@ export function createMatch({ rules, config, boss }: MatchSetup): MatchState {
     player: {
       x: config.stageMinX + 200, y: 0, vy: 0, facing: 1, hp: rules.maxHp, maxHp: rules.maxHp, energy: 0,
       action: 'idle', actionTick: 0, dodgeCooldown: 0, dodgeDir: -1, fireballCooldown: 0, safeTicks: 0,
+      cooldowns: { rising: 0, rush: 0, shield: 0 }, shieldTicks: 0,
       attackLanded: false, combo: 0, comboTicks: 0,
     },
     opponent: {
-      x: config.stageMaxX - 200, y: boss.hover, facing: -1, hp: bossHp, maxHp: bossHp, action: 'idle', actionTick: 0,
+      x: config.stageMaxX - 200, y: boss.hover, facing: -1, turning: 0, hp: bossHp, maxHp: bossHp, action: 'idle', actionTick: 0,
       move: null, poise: boss.poise, enraged: false, landed: 0, rest: 30, windupTicks: 0,
     },
     hazards: [],
@@ -40,7 +41,7 @@ export function createMatch({ rules, config, boss }: MatchSetup): MatchState {
 }
 
 const NEXT_IN_CHAIN: Partial<Record<PlayerState['action'], PlayerMove>> = { jab1: 'jab2', jab2: 'kick' };
-const isAttack = (action: string): action is PlayerMove => ['jab1', 'jab2', 'kick', 'heavy', 'air'].includes(action);
+const isAttack = (action: string): action is PlayerMove => ['jab1', 'jab2', 'kick', 'heavy', 'air', 'rising'].includes(action);
 
 export function canAct(p: PlayerState): boolean {
   return p.action === 'idle' || p.action === 'walk' || p.action === 'block';
@@ -148,6 +149,20 @@ function controlPlayer(state: MatchState, input: InputFrame, config: CombatConfi
   } else if (input.fireball && p.fireballCooldown === 0) {
     p.fireballCooldown = config.fireball.cooldown;
     act(p, 'fireball');
+  } else if (input.shield && p.cooldowns.shield === 0) {
+    p.cooldowns.shield = config.fireShield.cooldown;
+    p.shieldTicks = config.fireShield.lasts;
+    act(p, 'shield');
+    events.push({ type: 'shieldUp' });
+  } else if (input.rush && p.cooldowns.rush === 0) {
+    p.cooldowns.rush = config.rush.cooldown;
+    if (move !== 0) p.facing = move as 1 | -1;
+    p.attackLanded = false;
+    act(p, 'rush');
+    events.push({ type: 'swing', side: 'player', move: 'rush' });
+  } else if (input.rising && p.cooldowns.rising === 0) {
+    p.cooldowns.rising = config.rising.cooldown;
+    startMove(p, 'rising', events);
   } else if (input.heavy) startMove(p, 'heavy', events);
   else if (input.attack) startMove(p, (chaining && NEXT_IN_CHAIN[p.action]) || 'jab1', events);
   else if (chaining) return;
@@ -165,6 +180,8 @@ function advancePlayer(state: MatchState, config: CombatConfig, events: CombatEv
   if (p.dodgeCooldown > 0) p.dodgeCooldown -= 1;
   if (p.fireballCooldown > 0) p.fireballCooldown -= 1;
   if (p.safeTicks > 0) p.safeTicks -= 1;
+  if (p.shieldTicks > 0) p.shieldTicks -= 1;
+  for (const k of ['rising', 'rush', 'shield'] as const) if (p.cooldowns[k] > 0) p.cooldowns[k] -= 1;
   if (p.comboTicks > 0 && --p.comboTicks === 0) p.combo = 0;
   if (p.y > 0 || p.vy > 0) {
     p.y = Math.max(0, p.y + p.vy);
@@ -177,6 +194,11 @@ function advancePlayer(state: MatchState, config: CombatConfig, events: CombatEv
   if (p.action === 'dodge') {
     p.x += p.dodgeDir * config.dodge.speed;
     if (p.actionTick >= config.dodge.duration) act(p, 'idle');
+  } else if (p.action === 'rush') {
+    p.x += p.facing * config.rush.speed;
+    if (p.actionTick >= config.rush.duration) act(p, 'idle');
+  } else if (p.action === 'shield') {
+    if (p.actionTick >= config.fireShield.castTicks) act(p, 'idle');
   } else if (p.action === 'fireball') {
     if (p.actionTick === config.fireball.castAt) {
       const { damage, speed } = config.fireball;
@@ -199,7 +221,9 @@ function damageBoss(state: MatchState, hit: { damage: number; poise: number; pus
   const guarded = b.action === 'guard';
   // Right after its own attack the boss is open. That is the moment to hit back.
   const open = b.action === 'recover' || b.action === 'hit';
-  let factor = stunned ? config.boss.stunDamageFactor : open ? 1 : boss.armour;
+  const shielded = boss.frontArmour !== undefined && !stunned && !open && hit.from === -b.facing;
+  let factor = stunned ? config.boss.stunDamageFactor : open ? 1 : shielded ? boss.frontArmour! : boss.armour;
+  if (shielded) events.push({ type: 'armoured' });
   if (guarded && !hit.heavy) factor *= config.boss.guardDamageFactor;
   if (state.suddenDeath) factor *= config.suddenDeathDamageFactor;
   const damage = Math.max(1, Math.round(hit.damage * factor));
@@ -212,6 +236,11 @@ function damageBoss(state: MatchState, hit: { damage: number; poise: number; pus
   // Punching without a break provokes the boss into attacking sooner.
   b.rest = blocked ? 0 : Math.max(0, b.rest - config.boss.provokedTicks);
   if (blocked) return checkRage(state, config, events);
+  if (b.action === 'strike' && currentMove(state, boss)?.heal) {
+    events.push({ type: 'interrupted' });
+    hurtPoise(state, config.block.parryPoise, setup, events, true);
+    return checkRage(state, config, events);
+  }
   // Bosses are heavy: only a stunned one is pushed back by every hit.
   b.x += hit.from * (stunned ? hit.push : hit.push * 0.3);
   if (guarded) {
@@ -256,11 +285,17 @@ interface Blow { damage: number; unblockable: boolean; from: number; hazard?: Ha
 function strikePlayer(state: MatchState, blow: Blow, setup: MatchSetup, events: CombatEvent[]): boolean {
   const { config, level } = setup;
   const p = state.player;
-  if (p.action === 'dodge' && p.actionTick < config.dodge.invulnerable) {
+  if ((p.action === 'dodge' && p.actionTick < config.dodge.invulnerable) || (p.action === 'rush' && p.actionTick < config.rush.invulnerable)) {
     events.push({ type: 'dodged', target: 'player' });
     return true;
   }
   if (p.safeTicks > 0) return false;
+  if (p.shieldTicks > 0) {
+    p.shieldTicks = 0;
+    p.safeTicks = config.safeAfterHit;
+    events.push({ type: 'shieldBroken' });
+    return true;
+  }
   let damage = blow.damage * level.damageFactor * (state.suddenDeath ? config.suddenDeathDamageFactor : 1);
   const facingIt = p.facing === (blow.from === 1 ? -1 : 1);
   const blocked = p.action === 'block' && facingIt && !blow.unblockable;
@@ -296,15 +331,21 @@ function playerStrike(state: MatchState, setup: MatchSetup, events: CombatEvent[
   const { config, boss } = setup;
   const p = state.player;
   const b = state.opponent;
+  if (p.action === 'rush' && !p.attackLanded && Math.abs(b.x - p.x) <= boss.width / 2 + config.rush.reach && b.y <= config.groundReach) {
+    p.attackLanded = true;
+    // The dash goes through a front shield, so it always counts as a hit in the back.
+    damageBoss(state, { damage: config.rush.damage, poise: config.rush.poise, push: 0, heavy: false, from: b.facing }, setup, events);
+    return;
+  }
   if (!isAttack(p.action) || p.attackLanded) return;
   const m = config.moves[p.action];
   if (p.actionTick < m.startup || p.actionTick >= m.startup + m.active) return;
   if (gapBetween(state, boss) > m.range) return;
   // Someone standing inside the boss still hits it; otherwise they must face it.
   if ((b.x - p.x) * p.facing < -boss.width / 2) return;
-  if (p.action !== 'air' && b.y > config.groundReach) return;
+  if (p.action !== 'air' && p.action !== 'rising' && b.y > config.groundReach) return;
   p.attackLanded = true;
-  damageBoss(state, { ...m, heavy: p.action === 'heavy', from: p.facing }, setup, events);
+  damageBoss(state, { ...m, heavy: p.action === 'heavy' || p.action === 'rising', from: p.facing }, setup, events);
 }
 
 /* The boss. */
@@ -312,7 +353,15 @@ function playerStrike(state: MatchState, setup: MatchSetup, events: CombatEvent[
 function controlBoss(state: MatchState, intent: BossIntent, { config, boss, level }: MatchSetup, events: CombatEvent[]) {
   const b = state.opponent;
   if (b.action !== 'idle' && b.action !== 'walk' && b.action !== 'guard') return;
-  b.facing = state.player.x >= b.x ? 1 : -1;
+  const side = state.player.x >= b.x ? 1 : -1;
+  if (side === b.facing) b.turning = 0;
+  else if (++b.turning <= (boss.turnTicks ?? 0)) {
+    if (b.action !== 'idle') act(b, 'idle');
+    return;
+  } else {
+    b.facing = side;
+    b.turning = 0;
+  }
   const move = b.rest === 0 ? boss.moves.find((m) => m.id === intent.move) : undefined;
   if (move) {
     b.move = move.id;
@@ -328,7 +377,7 @@ function controlBoss(state: MatchState, intent: BossIntent, { config, boss, leve
   } else if (b.action !== 'idle') act(b, 'idle');
 }
 
-const FALLING: HazardKind[] = ['bolt', 'boulder', 'moonbeam'];
+const FALLING: HazardKind[] = ['bolt', 'boulder', 'moonbeam', 'icicle', 'root', 'bomb'];
 export const isFalling = (kind: HazardKind) => FALLING.includes(kind);
 /** How long a falling hazard hurts after it lands, and how wide it is. */
 const LANDED_TICKS = 10;
@@ -346,6 +395,21 @@ function bossStrike(state: MatchState, setup: MatchSetup, events: CombatEvent[])
   if (b.action !== 'strike' || !move) return;
   const t = b.actionTick;
   if (move.lunge) b.x += b.facing * move.lunge;
+  if (move.blink && t === 1) {
+    const p = state.player;
+    const from = b.x;
+    const away = boss.width / 2 + 60;
+    const behind = p.x - p.facing * away;
+    // With a wall behind the player there is no room, so it is the other side.
+    b.x = behind < config.stageMinX || behind > config.stageMaxX ? p.x + p.facing * away : behind;
+    b.facing = p.x >= b.x ? 1 : -1;
+    events.push({ type: 'blink', from, to: b.x });
+  }
+  if (move.heal && t % 10 === 0 && b.hp < b.maxHp) {
+    const amount = Math.min(move.heal, b.maxHp - b.hp);
+    b.hp += amount;
+    events.push({ type: 'healed', amount });
+  }
   for (const s of move.spawn ?? []) {
     if (s.at !== t) continue;
     const base = { owner: 'opponent' as const, kind: s.kind, damage: move.damage, unblockable: move.unblockable };
@@ -432,7 +496,7 @@ function keepOnStage(state: MatchState, { config, boss }: MatchSetup) {
   p.x = clamp(p.x, config.stageMinX, config.stageMaxX);
   b.x = clamp(b.x, config.stageMinX, config.stageMaxX);
   // Jumping over, rolling through and dashing past are all allowed.
-  if (p.action === 'dodge' || p.y > config.jump.clearHeight || (b.action === 'strike' && b.move !== null)) return;
+  if (p.action === 'dodge' || p.action === 'rush' || p.y > config.jump.clearHeight || (b.action === 'strike' && b.move !== null)) return;
   const need = (config.bodyWidth + boss.width) / 2;
   const overlap = need - Math.abs(p.x - b.x);
   if (overlap <= 0) return;
