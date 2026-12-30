@@ -338,7 +338,7 @@
       ],
       "checks": [
         {
-          "needs": "{do|does} not",
+          "needs": "{do not|does not|did not|never|rarely|hardly ever}",
           "say": "Muốn nói \"không làm\", em thêm don't (= do not) trước động từ."
         },
         {

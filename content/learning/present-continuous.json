@@ -385,7 +385,7 @@
       ],
       "must": [
         "a cake",
-        "now"
+        "{now|at the moment|at present}"
       ],
       "slots": {
         "sb": "she is",

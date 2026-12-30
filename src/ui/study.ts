@@ -1,6 +1,6 @@
 import type { Attempt } from '../core/learning/attempt';
 import { shownAnswer } from '../core/learning/grade';
-import { dueForRetain, fighterLevel, forTeacher, masteryOf, MASTERY_NAMES, NEEDED, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
+import { dueForRetain, fighterLevel, forTeacher, masteryOf, MASTERY_NAMES, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
 import { STAGES, type Concept, type LessonCard, type SkillBranch, type Stage } from '../core/learning/types';
 import type { Mission } from '../core/mission/mission';
 import { portrait } from '../game/pixelArt';
@@ -60,9 +60,9 @@ export function topicScreen(concept: Concept, branches: SkillBranch[], progress:
     ...(first.length ? [el('p', { className: 'muted' }, `${S.after}: ${first.join(', ')}`)] : []),
     el('ol', { className: 'path' },
       step(S.stages.learn, m.learned ? '✓' : '', m.learned, button(S.readLesson, on.learn, 'learn', m.learned ? 'chip' : 'primary small'), 'Đọc giải thích và ví dụ'),
-      ...STAGES.map((s) => step(S.stages[s], `${Math.min(m.stages[s], NEEDED)}/${NEEDED}`, m.stages[s] >= NEEDED, button(S.train, () => on.train(s), `train-${s}`, 'chip'), about[s])),
+      ...STAGES.map((s) => step(S.stages[s], `${Math.min(m.stages[s], m.needed)}/${m.needed}`, m.stages[s] >= m.needed, button(S.train, () => on.train(s), `train-${s}`, 'chip'), about[s])),
       step(S.stages.retain, due ? `${due}` : '', m.retained, due ? button(S.train, () => on.train('retain'), 'train-retain', 'chip') : '', 'Sau 3 ngày làm lại, vẫn nhớ')),
-    vi('Để qua một bước, em cần tự làm đúng 2 bài ngay lần đầu, không xem gợi ý.', 'vi muted'),
+    vi(`Để qua một bước, em cần tự làm đúng ${m.needed} ${concept.words ? 'từ' : 'bài'} ngay lần đầu, không xem gợi ý. Bài nào sai thì làm lại cho đúng nhé.`, 'vi muted'),
   );
 }
 

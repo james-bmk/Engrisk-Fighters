@@ -7,7 +7,7 @@ Cập nhật 2026-12-30. ERD và bảng dữ liệu: [ERD.md](ERD.md).
 content/learning/*.json   mỗi file một chủ điểm: lesson, checks, exercises
 content/skill-tree.json   các nhánh; chủ điểm có file thì mở, chưa có thì Coming Soon
 content/missions/*.json   các bước của nhiệm vụ
-src/core/learning/        text (chuẩn hóa), grade (chấm), attempt (hint, mức trợ giúp), progress (mastery)
+src/core/learning/        text (chuẩn hóa), grade (chấm), evidence (tìm lỗi chắc chắn), attempt (hint, mức trợ giúp), progress (mastery)
 src/core/mission/         nhiệm vụ: đến đâu, xảy ra gì
 src/data/                 LearningRepository, ProgressRepository (bản local-trial)
 src/app/                  study (Dojo, bài tập), adventure (nhiệm vụ)
@@ -21,6 +21,8 @@ Không thêm dependency. Combat Engine không đổi.
 3. Khớp `answers` (viết gọn bằng `{a|b|}`): **Correct**.
 4. Vi phạm luật chắc chắn: **Incorrect** kèm giải thích. Gồm thiếu dấu nháy, chép lại câu gốc, sai chính tả một từ, `checks` của chủ điểm, thiếu ý trong `must`, thiếu giới từ.
 5. Còn lại với câu tự viết: **Needs review**. Với Fill in the Blank thì là Incorrect, vì đáp án là tập đóng.
+
+Với câu tự viết, thiếu cụm trong `needs` chưa đủ để chấm sai: `evidence.ts` phải thấy chính lỗi đó (sai am/is/are, sai dạng động từ, đảo sai thứ tự). Không thấy thì là Needs review. Với Fill in the Blank, phần còn lại của câu đã cố định nên thiếu là sai.
 
 `checks` là dữ liệu: `{ "needs": "$sb $v3", "say": "..." }`. `needs` phải có, `avoid` không được có, `$...` lấy từ `slots` của từng câu.
 

@@ -17,6 +17,7 @@ export function vocabularyConcept(id: string, name: string, words: readonly Voca
       examples: group.map((w) => ({ en: `${w.word}: ${w.example}`, vi: w.meaningVi })),
     })),
     checks: [],
+    words: words.length,
     exercises: words.flatMap((w, i) => exercisesFor(w, i, words)),
   };
 }

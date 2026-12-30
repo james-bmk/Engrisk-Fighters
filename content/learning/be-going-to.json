@@ -254,8 +254,11 @@
         "I am going to play golf with {my |some |some of my |}school friends next weekend",
         "I am going to play golf next weekend with {my |some |some of my |}school friends",
         "Next weekend I am going to play golf with {my |some |some of my |}school friends",
-        "I am going to play golf with {my |some |}friends from school next weekend",
-        "My school friends and I are going to play golf next weekend"
+        "I am going to play golf with {my |some |}friends from {my |}school next weekend",
+        "{My |Some |Some of my |}school friends and I are going to play golf next weekend",
+        "{My |Some |}friends from {my |}school and I are going to play golf next weekend",
+        "Next weekend {my |some |}school friends and I are going to play golf",
+        "Next weekend {my |some |}friends from {my |}school and I are going to play golf"
       ],
       "must": [
         "golf",
@@ -274,14 +277,14 @@
         },
         {
           "needs": "{I am|friends and I are} going to",
-          "say": "I đi với am: I am going to..."
+          "say": "I đi với am: I am going to... Còn \"my friends and I\" là nhiều người, nên đi với are."
         },
         {
           "needs": "going to play",
           "say": "Sau \"going to\", giữ nguyên động từ: play."
         },
         {
-          "avoid": "{to|for|and|by} {my |}school friends next",
+          "avoid": "golf {to|for|and|by} {my |}school friends",
           "say": "Chơi \"với\" ai thì dùng with."
         }
       ],
@@ -392,7 +395,8 @@
         "I {am going to play|am playing|will play} badminton with my {|little |younger |older |big |elder }brother this weekend",
         "I {am going to play|am playing|will play} badminton this weekend with my {|little |younger |older |big |elder }brother",
         "This weekend I {am going to play|am playing|will play} badminton with my {|little |younger |older |big |elder }brother",
-        "My brother and I {are going to play|are playing|will play} badminton this weekend"
+        "My brother and I {are going to play|are playing|will play} badminton this weekend",
+        "This weekend my brother and I {are going to play|are playing|will play} badminton"
       ],
       "must": [
         "badminton",
