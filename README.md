@@ -1,6 +1,8 @@
 # Engrisk-Fighters
 For English learners
 
+**Play now: https://engrisk-fighters.pages.dev**
+
 A pixel art adventure RPG where the sentences you write change the world. Three modes: Adventure, Dojo and Boss Arena.
 
 ```bash
