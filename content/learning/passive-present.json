@@ -347,13 +347,13 @@
       "prompt": "Câu mới kể về những cái cây. Nhớ nói ai tưới.",
       "source": "The students water the trees every morning.",
       "answers": [
-        "The trees are watered by the students every morning",
-        "The trees are watered every morning by the students",
-        "Every morning the trees are watered by the students"
+        "The trees are watered by the {students|pupils} every morning",
+        "The trees are watered every morning by the {students|pupils}",
+        "Every morning the trees are watered by the {students|pupils}"
       ],
       "must": [
         "the trees",
-        "by the students",
+        "by the {students|pupils}",
         "every morning"
       ],
       "slots": {

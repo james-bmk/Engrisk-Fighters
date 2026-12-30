@@ -317,14 +317,26 @@
         "we have English"
       ],
       "slots": {
-        "phrase": "{on Tuesday|on Tuesdays}"
+        "phrase": "{on Tuesday|on Tuesdays}",
+        "verb": "have",
+        "vs": "has"
       },
       "hints": [
         "Tuesday là thứ Ba.",
         "Ai + làm gì + cái gì + khi nào.",
         "Ngày thì dùng at, on hay in?"
       ],
-      "explain": "on Tuesday: vào thứ Ba."
+      "explain": "on Tuesday: vào thứ Ba.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "we have",
+          "say": "Với we, em dùng have, không dùng has."
+        }
+      ]
     },
     {
       "id": "pr-a1",
@@ -340,22 +352,38 @@
         "morning"
       ],
       "answers": [
-        "My grandmother gets up at {five o'clock|five} in the morning"
+        "My grandmother gets up at {five o'clock|five} in the morning",
+        "My grandmother gets up at {five o'clock|five} every morning",
+        "Every morning my grandmother gets up at {five o'clock|five}",
+        "Every morning at {five o'clock|five} my grandmother gets up",
+        "My grandmother gets up every morning at {five o'clock|five}",
+        "In the morning my grandmother gets up at {five o'clock|five}"
       ],
       "must": [
         "my grandmother gets up",
         "five",
-        "in the morning"
+        "{in the morning|every morning}"
       ],
       "slots": {
-        "phrase": "{at five|at five o'clock}"
+        "phrase": "{at five|at five o'clock}",
+        "verb": "get"
       },
       "hints": [
         "Câu này có hai chỗ nói về thời gian.",
         "at + giờ, in + buổi.",
         "get up thêm -s thành \"gets up\". \"Vào buổi sáng\" là \"in the morning\"."
       ],
-      "explain": "at five o'clock (giờ) in the morning (buổi). Nhớ gets có -s."
+      "explain": "at five o'clock (giờ) in the morning (buổi). Nhớ gets có -s.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "my grandmother gets",
+          "say": "\"My grandmother\" là một người, nên động từ thêm -s: gets up."
+        }
+      ]
     },
     {
       "id": "pr-a2",
@@ -379,14 +407,25 @@
         "{at seven|at seven o'clock}"
       ],
       "slots": {
-        "phrase": "on Saturday"
+        "phrase": "on Saturday",
+        "verb": "start"
       },
       "hints": [
         "Câu này có một giờ và một ngày.",
         "at + giờ, on + ngày.",
         "start thêm -s: The party starts at... on..."
       ],
-      "explain": "at seven o'clock (giờ) on Saturday (ngày)."
+      "explain": "at seven o'clock (giờ) on Saturday (ngày).",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "the party {starts|will start}",
+          "say": "\"The party\" là một thứ, nên động từ thêm -s: starts. Sau will thì giữ nguyên: will start."
+        }
+      ]
     },
     {
       "id": "pr-a3",
@@ -404,14 +443,25 @@
         "the evening"
       ],
       "slots": {
-        "phrase": "in the evening"
+        "phrase": "in the evening",
+        "verb": "play"
       },
       "hints": [
         "\"the evening\" là buổi tối.",
         "at + giờ, on + ngày, in + buổi.",
         "Buổi trong ngày thì dùng gì?"
       ],
-      "explain": "in the evening: vào buổi tối."
+      "explain": "in the evening: vào buổi tối.",
+      "checks": [
+        {
+          "needs": "$phrase",
+          "say": "Nhớ lại nhé: at + giờ, on + ngày, in + tháng, năm, mùa, buổi. Có tên ngày thì dùng on."
+        },
+        {
+          "needs": "we play",
+          "say": "Với we, giữ nguyên động từ, không thêm -s: play."
+        }
+      ]
     }
   ]
 }

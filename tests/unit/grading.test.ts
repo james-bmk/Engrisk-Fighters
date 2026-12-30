@@ -241,6 +241,67 @@ describe('EF-004: a correct sentence is never called wrong', () => {
   });
 });
 
+describe('EF-004: a missing required phrase is not proof of a mistake', () => {
+  it.each([
+    ['pv-a1', 'The classroom is cleaned daily.'],
+    ['pv-a1', 'The classroom is cleaned daily by them.'],
+    ['pv-c7', "Lunch is cooked at eleven o'clock daily."],
+    ['pv-a2', 'The trees are watered every morning by the pupils.'],
+    ['pv-a2', 'Every morning, the trees are watered by the pupils.'],
+    ['pr-a1', "Every morning my grandmother gets up at five o'clock."],
+    ['pr-a1', 'My grandmother gets up at 5 every morning.'],
+    ['pr-a1', "In the morning, my grandmother gets up at five o'clock."],
+  ])('%s accepts "%s"', (id, answer) => {
+    const g = check(id, answer);
+    expect(g.verdict, g.feedback).toBe('correct');
+  });
+
+  it.each([
+    ['pv-a1', 'The classroom is cleaned on a daily basis.'],
+    ['pv-a2', 'The trees are watered by the schoolchildren every morning.'],
+    ['pv-a2', 'The trees are watered by the students at sunrise.'],
+    ['pv-a4', 'The bikes are repaired by my uncle on Saturdays and Sundays.'],
+    ['pv-m1', 'The lanterns are lit by Mia nightly.'],
+    ['gt-m1', 'I am going to open the festival gate this evening.'],
+    ['pt-a1', 'He went to the library last Monday.'],
+    ['pr-a1', 'My grandma gets up at five in the morning.'],
+    ['pr-a1', 'My grandmother wakes up at five in the morning.'],
+    ['pr-a1', 'My grandmother and I get up at five in the morning.'],
+    ['pr-a2', 'The party begins at seven on Saturday.'],
+    ['sb-a1', 'My father drinks coffee in the kitchen in the morning.'],
+    ['gt-c7', 'My sister is going to learn guitar in the summer holidays.'],
+  ])('%s sends "%s" to review', (id, answer) => {
+    const g = check(id, answer);
+    expect(g.verdict, g.feedback).toBe('review');
+  });
+
+  it.each([
+    ['pv-a1', 'The classroom is clean daily.', 'V3'],
+    ['pv-a1', 'The classroom are cleaned daily.', 'is hay are'],
+    ['pv-a1', 'They clean the classroom daily.', 'câu gốc'],
+    ['pv-a2', 'The trees is watered every morning by the pupils.', 'is hay are'],
+    ['pv-a2', 'The pupils water the trees every morning.', 'is hoặc are'],
+    ['pv-a2', 'The trees are watered every morning.', 'by the students'],
+    ['pr-a1', "Every morning my grandmother get up at five o'clock.", 'thêm -s'],
+    ['pr-a1', "Every morning my grandmother gets up in five o'clock.", 'at + giờ'],
+    ['pr-a1', "My grandmother gets up at five o'clock.", 'in the morning'],
+    ['gt-m1', 'I am going to open the festival gate.', 'tonight'],
+    ['gt-m1', 'I will open the festival gate this evening.', 'going to'],
+    ['sb-a3', 'My mother goes market by bike every morning.', 'to the market'],
+    ['pv-a1', 'The classroom is cleaned everyday.', 'tách hai từ'],
+    ['sb-c2', 'My sister does her homework every evenings.', 'không thêm -s'],
+    ['pr-a2', 'The party start at seven on Saturday.', 'thêm -s'],
+    ['pr-c5', 'We has English on Tuesday.', 'have'],
+    ['pr-a3', 'We plays chess in the evening.', 'play'],
+    ['pt-a1', 'He went to the library every day.', 'yesterday'],
+    ['pc-a2', 'She is making a cake every day.', 'now'],
+  ])('%s still rejects "%s"', (id, answer, says) => {
+    const g = check(id, answer);
+    expect(g.verdict, g.feedback).toBe('incorrect');
+    expect(g.feedback).toContain(says);
+  });
+});
+
 describe('EF-005: brackets in the learner answer', () => {
   it('strips the cue from the question only', () => {
     const { exercise } = findExercise(content, 'gt-c1')!;

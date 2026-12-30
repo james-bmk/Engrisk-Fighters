@@ -1,4 +1,4 @@
-import { DETERMINERS, PREPOSITIONS, provesMistake, saidAnotherWay } from './evidence';
+import { DETERMINERS, misspellsEvery, onlyLeavesOut, PREPOSITIONS, provesMistake, saidAnotherWay } from './evidence';
 import { contains, editDistance, expand, hasVietnameseTyping, missingApostrophe, readings } from './text';
 import type { Check, Exercise } from './types';
 
@@ -104,7 +104,8 @@ export function grade(ex: Exercise, conceptChecks: Check[], raw: string): Grade 
   const { broken, unsure } = brokenCheck(given, ex.checks ?? conceptChecks, ex.type !== 'gap', ex.slots);
   if (broken) return wrong(fill(broken.say, ex.slots));
   const lost = ex.must?.find((m) => !expand(m).some((p) => given.some((g) => contains(g, p))));
-  if (lost && !saidAnotherWay(given, lost, unsure)) return wrong(`Câu của em còn thiếu: "${expand(lost)[0]}". Thêm vào nhé.`);
+  if (lost && misspellsEvery(given, lost)) return wrong(`Em xem lại cách viết: "${expand(lost)[0]}". Viết tách hai từ và không thêm -s.`);
+  if (lost && !saidAnotherWay(given, lost, unsure) && onlyLeavesOut(given, accepted, readings(ex.source ?? '')[0]!)) return wrong(`Câu của em còn thiếu: "${expand(lost)[0]}". Thêm vào nhé.`);
   if (ex.type === 'gap') return wrong('Từ này chưa hợp. Em đọc lại cả câu, hoặc bấm Hint để xem gợi ý nhé.');
   if (given.some((g) => missingPreposition(g, accepted))) return wrong('Câu còn thiếu một từ nhỏ, như to (đến), with (với), in (trong), at (lúc). Em đọc chậm lại xem thiếu ở đâu nhé.');
   return {

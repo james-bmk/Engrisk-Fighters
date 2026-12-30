@@ -1,4 +1,4 @@
-import { expand, readings } from './text';
+import { contains, expand, readings } from './text';
 
 /**
  * A rule in the content is written for the expected sentence, so breaking it does not
@@ -14,6 +14,8 @@ const STRUCTURE = new Set(['going', 'to', 'will', 'not', 'never']);
 export const DETERMINERS = new Set(['a', 'an', 'the', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those', 'some']);
 export const PREPOSITIONS = new Set(['to', 'at', 'in', 'on', 'with', 'by', 'for', 'from', 'of', 'under', 'behind']);
 const JOINS = new Set(['and', 'or', ...PREPOSITIONS]);
+/** Words that never carry a missing idea on their own. */
+const SMALL = new Set([...DETERMINERS, ...BE, ...DO, 'going', 'will', 'not', 'never', 'have', 'has']);
 const TIME = ['at', 'on', 'in'];
 
 /** "walks", "walked" and "walking" have the same base. */
@@ -89,7 +91,7 @@ export function provesMistake(given: string[], pattern: string, slots: Record<st
     const words = g.split(' ');
     return phrases.some((p) => {
       if (slots.comp && p.includes(slots.comp)) return wrongComparison(words, p, slots.comp);
-      if (slots.phrase) return TIME.some((t) => ` ${g} `.includes(` ${p.replace(/^\w+/, t)} `));
+      if (slots.phrase && TIME.includes(p.split(' ')[0]!)) return TIME.some((t) => ` ${g} `.includes(` ${p.replace(/^\w+/, t)} `));
       return wrongForm(words, p.split(' '), slots);
     });
   });
@@ -111,4 +113,27 @@ export function saidAnotherWay(given: string[], pattern: string, unsure: boolean
       return words.slice(Math.max(0, at - 3), at).some((w) => PREPOSITIONS.has(w));
     });
   });
+}
+
+/** "every mornings" and "everyday" for "every morning" and "every day": the idea is there, written wrong. */
+export function misspellsEvery(given: string[], pattern: string) {
+  return expand(pattern).some((p) => p.startsWith('every ') && given.some((g) => contains(g, `${p}s`) || contains(g, p.replace(' ', ''))));
+}
+
+/**
+ * True when the answer only leaves words out of an accepted answer. Any other word, or one more
+ * preposition ("in the morning" for "every morning"), may carry the missing idea, so then the game
+ * cannot say it was left out. Words copied from the question's own sentence are not a new idea.
+ */
+export function onlyLeavesOut(given: string[], accepted: string[], source: string) {
+  const ideas = (text: string) => text.split(' ').filter((w) => !SMALL.has(w)).map(base);
+  const copied = new Set(ideas(source));
+  return given.some((g) => accepted.some((a) => {
+    const left = ideas(a);
+    return ideas(g).every((w) => {
+      const at = left.indexOf(w);
+      if (at >= 0) left.splice(at, 1);
+      return at >= 0 || copied.has(w);
+    });
+  }));
 }

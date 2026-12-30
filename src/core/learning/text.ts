@@ -1,11 +1,11 @@
 /**
  * Text comparison for typed answers. It only removes differences that never
- * change the grammar: case, spacing, punctuation, contractions, UK/US spelling, each/every.
+ * change the grammar: case, spacing, punctuation, contractions, UK/US spelling, each/every, daily/every day.
  */
 const SPELLING: Record<string, string> = {
   color: 'colour', colors: 'colours', favorite: 'favourite', center: 'centre', theater: 'theatre',
   organize: 'organise', organizes: 'organises', organized: 'organised', neighbor: 'neighbour', neighbors: 'neighbours',
-  traveling: 'travelling', traveled: 'travelled', gray: 'grey', program: 'programme', lighted: 'lit', each: 'every',
+  traveling: 'travelling', traveled: 'travelled', gray: 'grey', program: 'programme', lighted: 'lit', each: 'every', daily: 'every day',
 };
 const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const MISSING_APOSTROPHE = new Set(['im', 'ill', 'ive', 'youre', 'theyre', 'hes', 'shes', 'dont', 'doesnt', 'didnt', 'isnt', 'arent', 'wasnt', 'wont', 'cant', 'thats']);
