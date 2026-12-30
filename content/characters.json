@@ -1,0 +1,4 @@
+{
+  "blaze": { "id": "blaze", "name": "Blaze", "palette": { "body": "#d7402b", "trim": "#ff9b2f", "hair": "#7a1f10" } },
+  "volt": { "id": "volt", "name": "Volt", "palette": { "body": "#3858d6", "trim": "#a45cff", "hair": "#e8e6ff" } }
+}

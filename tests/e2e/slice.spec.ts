@@ -1,0 +1,121 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Open the built single file directly, exactly as a play-tester would.
+const URL = new globalThis.URL('../../dist-e2e/index.html', import.meta.url).href;
+
+declare global {
+  interface Window { __test: any }
+}
+
+const state = (page: Page) => page.evaluate(() => window.__test.state());
+
+async function begin(page: Page, query = '?seed=5') {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto(URL + query);
+  await page.getByTestId('play').click();
+  await expect.poll(async () => (await state(page)).phase).toBe('fight');
+  return errors;
+}
+
+async function openUltimate(page: Page) {
+  await expect.poll(async () => (await state(page)).phase).toBe('fight');
+  await page.evaluate(() => window.__test.fillUltimate());
+  // Retry: the key is ignored while the fighter is being hit.
+  await expect(async () => {
+    await page.keyboard.press('KeyU');
+    await expect(page.getByTestId('challenge')).toBeVisible({ timeout: 300 });
+  }).toPass();
+}
+
+const correctIndex = (page: Page): Promise<number> => page.evaluate(() => window.__test.challenge().question.answerIndex);
+
+async function unleash(page: Page) {
+  const before = (await state(page)).opponent.hp;
+  await page.getByTestId('unleash').click();
+  await expect.poll(async () => (await state(page)).opponent.hp).toBeLessThan(before);
+  return before - (await state(page)).opponent.hp;
+}
+
+test('controls move and attack', async ({ page }) => {
+  const errors = await begin(page);
+  const x = (await state(page)).player.x;
+  await page.keyboard.down('KeyD');
+  await expect.poll(async () => (await state(page)).player.x).toBeGreaterThan(x + 20);
+  await page.keyboard.up('KeyD');
+  await page.keyboard.down('KeyK');
+  await expect.poll(async () => (await state(page)).player.action).toBe('block');
+  await page.keyboard.up('KeyK');
+  expect(errors).toEqual([]);
+});
+
+test('a full match against the AI ends on its own, then restarts clean', async ({ page }) => {
+  const errors = await begin(page, '?seed=5&mode=quick');
+  // Stand still and let the AI win: proves a real fight reaches an end.
+  await expect(page.getByTestId('results')).toBeVisible({ timeout: 80_000 });
+  expect((await state(page)).winner).toBe('opponent');
+  await page.getByTestId('again').click();
+  const fresh = await state(page);
+  expect([fresh.player.hp, fresh.opponent.hp, fresh.player.energy, fresh.winner]).toEqual([130, 130, 0, null]);
+  expect(errors).toEqual([]);
+});
+
+test('correct answer: full power, and no damage while reading', async ({ page }) => {
+  const errors = await begin(page);
+  await openUltimate(page);
+  const frozen = await state(page);
+  await page.waitForTimeout(1500);
+  const later = await state(page);
+  expect([later.player, later.opponent, later.combatTicks]).toEqual([frozen.player, frozen.opponent, frozen.combatTicks]);
+  await page.getByTestId(`option-${await correctIndex(page)}`).click();
+  await expect(page.getByTestId('feedback')).toContainText('100%');
+  expect(await unleash(page)).toBe(40);
+  expect(errors).toEqual([]);
+});
+
+test('hint: reduced power', async ({ page }) => {
+  await begin(page);
+  await openUltimate(page);
+  await page.keyboard.press('KeyH');
+  await expect(page.getByTestId('hint')).toBeVisible();
+  await page.keyboard.press(`Digit${(await correctIndex(page)) + 1}`);
+  expect(await unleash(page)).toBe(32);
+});
+
+test('two wrong answers still fire a weaker Ultimate; the second question is grammar', async ({ page }) => {
+  await begin(page);
+  await openUltimate(page);
+  const right = await correctIndex(page);
+  const [a, b] = [0, 1, 2, 3].filter((i) => i !== right);
+  await page.getByTestId(`option-${a}`).click();
+  await expect(page.getByTestId('hint')).toBeVisible();
+  await page.getByTestId(`option-${b}`).click();
+  expect(await unleash(page)).toBe(20);
+  await openUltimate(page);
+  await expect(page.getByTestId('challenge')).toContainText('Grammar Power');
+});
+
+test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {
+  await page.goto(URL);
+  await page.getByTestId('toggle-challenges').click();
+  await page.getByTestId('play').click();
+  await expect.poll(async () => (await state(page)).phase).toBe('fight');
+  await page.evaluate(() => window.__test.fillUltimate());
+  await expect(async () => {
+    await page.keyboard.press('KeyU');
+    expect((await state(page)).opponent.hp).toBe(168);
+  }).toPass();
+  await expect(page.getByTestId('challenge')).toHaveCount(0);
+});
+
+test('Esc pauses the fight', async ({ page }) => {
+  await begin(page);
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('pause')).toBeVisible();
+  const frozen = await state(page);
+  await page.waitForTimeout(500);
+  expect(await state(page)).toEqual(frozen);
+  await page.getByTestId('resume').click();
+  await expect.poll(async () => (await state(page)).combatTicks).toBeGreaterThan(frozen.combatTicks);
+});

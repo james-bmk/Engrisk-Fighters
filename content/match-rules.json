@@ -1,0 +1,16 @@
+{
+  "standard": {
+    "maxHp": 200,
+    "questionBudget": 3,
+    "unchallengedPower": 0.8,
+    "suddenDeathSeconds": 90,
+    "timeLimitSeconds": 150
+  },
+  "quick": {
+    "maxHp": 130,
+    "questionBudget": 2,
+    "unchallengedPower": 0.8,
+    "suddenDeathSeconds": 45,
+    "timeLimitSeconds": 80
+  }
+}

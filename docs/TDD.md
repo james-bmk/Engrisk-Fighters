@@ -1,0 +1,72 @@
+# Engrisk Fighters: Technical Design Document
+
+Cập nhật 2026-12-30. ERD và bảng dữ liệu: [ERD.md](ERD.md).
+
+## 1. Stack và tương thích đã kiểm tra
+| Package | Phiên bản khóa | Ghi chú |
+| --- | --- | --- |
+| phaser | 4.3.0 | Build và E2E chạy trên Chromium |
+| typescript | 7.1.2 | `tsc --noEmit` chạy được. Chưa dùng công cụ cần compiler API (ví dụ typescript-eslint) |
+| vite | 8.4.6 | Cần Node ^20.19 hoặc >=22.12 |
+| vitest | 5.1.2 | Cần Node ^22.12 |
+| @playwright/test | 1.63.0 | Không phải bản mới nhất; khớp Chromium có sẵn trong môi trường phát triển |
+| vite-plugin-singlefile | 2.3.4 | Gói game thành một file HTML |
+
+Supabase (Auth, Postgres, RLS, Edge Functions) thêm ở Phase 3, sẽ kiểm tra tương thích lúc đó.
+
+## 2. Kiến trúc
+```
+content/*.json        dữ liệu và thông số (rules, combat, AI, từ vựng, ngữ pháp)
+src/core/             TypeScript thuần: không Phaser, DOM hay database
+  combat/  ai/  questions/  challenge/
+src/data/             ContentRepository (Phase 1: local JSON)
+src/app/              MatchController nối combat với learning; keyboard input
+src/game/             Phaser: chỉ vẽ trạng thái và hiệu ứng
+src/ui/               HTML overlay, HUD, chữ giao diện
+```
+Combat mô phỏng ở nhịp cố định 60 tick/giây, deterministic. `step()` trả event; engine không biết gì về tiếng Anh. Khi có `ultimateRequested`, controller mở challenge rồi gọi `resolveUltimate(power)`. Hitbox là khoảng cách theo trục ngang; khi có nhảy (nếu có) sẽ đổi sang hộp 2D.
+
+## 3. Mastery với câu hỏi nhiều knowledge concepts
+- Mỗi question version có đúng **một concept `primary`** (điều câu hỏi thật sự kiểm tra) và 0..n `supporting`.
+- Chỉ primary được lên hoặc lùi hộp Leitner và cho XP.
+- Supporting chỉ tăng `seen` và `last_seen_at`. Trả lời sai không kéo supporting xuống vì không biết em sai ở đâu; đúng cũng không được tính là đã nhớ.
+- Muốn đánh giá một concept supporting thì viết câu hỏi có nó làm primary.
+
+## 4. Bảo toàn concept của từng question version
+`question_versions` và `question_version_concepts` bất biến: sửa câu hỏi hoặc đổi concept là tạo version mới. Mỗi lần trả lời còn chép liên kết vào `answer_concepts`, kể cả câu vocabulary tự sinh (không có version, nội dung đã hỏi nằm trong `snapshot`). Concept không bị xóa.
+
+## 5. Server grading và offline gameplay
+Quy tắc: **offline thì chơi được, nhưng không học tính điểm.**
+- Online: server giữ đáp án, chấm, ghi nhận. Client chỉ nhận đề và lựa chọn; hint được xin qua server nên `hint_used` không do client khai.
+- Không mở được challenge (offline, server lỗi): Ultimate dùng `unchallengedPower`, không hỏi, không ghi mastery. Không gửi đáp án xuống client.
+- Mất mạng giữa lúc trả lời: gửi lại cùng `attempt_id`; nếu vẫn lỗi thì Ultimate dùng `unchallengedPower`, câu trả lời nằm trong hàng đợi và được chấm khi có mạng.
+- Trận offline: `battle_history` xếp hàng gửi sau với `client_battle_id`.
+- Phase 1 chấm ở client vì chưa có database và không lưu tiến trình.
+
+## 6. Idempotency
+| Dữ liệu | Khóa duy nhất |
+| --- | --- |
+| Answer submission | (student_id, attempt_id, try_no) |
+| XP event | (student_id, source_key): `answer:<attempt_id>`, `battle:<client_battle_id>`, `concept:<id>:<ngày server>` |
+| Battle result | (student_id, client_battle_id) |
+
+Gửi lại trả về đúng kết quả đã lưu, không ghi thêm.
+
+## 7. Nhất quán giữa Answer History, Mastery và XP
+Edge Function chấm bài rồi gọi một Postgres function, chạy trong **một transaction**: insert `answer_history` (`on conflict do nothing`; nếu trùng thì dừng) → `answer_concepts` → khóa dòng `knowledge_mastery` (`for update`) và cập nhật → insert `xp_events` → cộng `player_progress`. Lỗi ở bước nào thì không ghi gì.
+
+## 8. Nhiều thiết bị
+Server là nơi duy nhất ghi tiến trình. Client không upload trạng thái tổng (không ghi đè XP hay mastery), chỉ gửi sự kiện. Cộng XP bằng `xp = xp + n`; khóa dòng khi cập nhật mastery; "đến hạn" tính theo giờ server, nên câu trả lời gửi muộn hoặc trùng ngày không làm lên hộp hai lần. Mỗi lần mở app tải lại trạng thái.
+
+## 9. Authentication và security (Phase 3)
+Giáo viên tạo tài khoản học sinh (username và mật khẩu), tắt tự đăng ký, chỉ lưu nickname, xin phụ huynh đồng ý trước. RLS trên mọi bảng; học sinh chỉ đọc dữ liệu của mình và không ghi trực tiếp; service role key chỉ ở Edge Function. Repo public nên không chứa dữ liệu thật, backup hay secret.
+
+## 10. Teacher Lite (Phase 6)
+Quản lý nội dung (thêm, sửa, tắt, import CSV có kiểm tra và phát hiện trùng) và bốn báo cáo dạng bảng, không biểu đồ phức tạp:
+1. Kiến thức đã học (mastery có `seen > 0`).
+2. Kiến thức thường sai (theo `wrong / seen`).
+3. Mức độ thành thạo (hộp hiện tại).
+4. Kiến thức cần ôn (`next_review_at` đã đến).
+
+## 11. Testing và deployment
+Vitest cho `core/`; Playwright mở chính file build và chơi. CI chạy trên mọi PR và đính kèm file chơi thử. Build `--mode e2e` có test hook, build thường không có. Chưa deploy đâu. Staging/production và migration chỉ làm khi được duyệt.

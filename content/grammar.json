@@ -1,0 +1,152 @@
+{
+  "topics": [
+    {
+      "id": "g-first-conditional",
+      "name": "First Conditional",
+      "structure": "If + S + V(hiện tại đơn), S + will + V",
+      "explanationVi": "Dùng để nói về điều có thể xảy ra trong tương lai."
+    }
+  ],
+  "questions": [
+    {
+      "id": "g-fc-01",
+      "topicId": "g-first-conditional",
+      "prompt": "If it rains tomorrow, we _____ at home.",
+      "options": [
+        "stay",
+        "will stay",
+        "stayed",
+        "would stay"
+      ],
+      "answer": "will stay",
+      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
+      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+    },
+    {
+      "id": "g-fc-02",
+      "topicId": "g-first-conditional",
+      "prompt": "If you _____ hard, you will pass the test.",
+      "options": [
+        "study",
+        "will study",
+        "studied",
+        "studying"
+      ],
+      "answer": "study",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    },
+    {
+      "id": "g-fc-03",
+      "topicId": "g-first-conditional",
+      "prompt": "If she _____ early, she will catch the bus.",
+      "options": [
+        "get up",
+        "gets up",
+        "will get up",
+        "got up"
+      ],
+      "answer": "gets up",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    },
+    {
+      "id": "g-fc-04",
+      "topicId": "g-first-conditional",
+      "prompt": "I _____ you if I have time.",
+      "options": [
+        "help",
+        "helped",
+        "will help",
+        "helping"
+      ],
+      "answer": "will help",
+      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
+      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+    },
+    {
+      "id": "g-fc-05",
+      "topicId": "g-first-conditional",
+      "prompt": "If they don't hurry, they _____ late.",
+      "options": [
+        "are",
+        "were",
+        "will be",
+        "been"
+      ],
+      "answer": "will be",
+      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
+      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+    },
+    {
+      "id": "g-fc-06",
+      "topicId": "g-first-conditional",
+      "prompt": "If we _____ more trees, the air will be cleaner.",
+      "options": [
+        "plant",
+        "will plant",
+        "planted",
+        "planting"
+      ],
+      "answer": "plant",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    },
+    {
+      "id": "g-fc-07",
+      "topicId": "g-first-conditional",
+      "prompt": "He will feel better if he _____ some rest.",
+      "options": [
+        "take",
+        "takes",
+        "will take",
+        "took"
+      ],
+      "answer": "takes",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    },
+    {
+      "id": "g-fc-08",
+      "topicId": "g-first-conditional",
+      "prompt": "If you eat too much candy, you _____ a toothache.",
+      "options": [
+        "have",
+        "had",
+        "will have",
+        "having"
+      ],
+      "answer": "will have",
+      "hintVi": "Mệnh đề chính nói kết quả ở tương lai: will + động từ nguyên mẫu.",
+      "explanationVi": "Ở mệnh đề kết quả ta dùng will + động từ nguyên mẫu."
+    },
+    {
+      "id": "g-fc-09",
+      "topicId": "g-first-conditional",
+      "prompt": "If the weather _____ nice, we will go camping.",
+      "options": [
+        "is",
+        "will be",
+        "was",
+        "be"
+      ],
+      "answer": "is",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    },
+    {
+      "id": "g-fc-10",
+      "topicId": "g-first-conditional",
+      "prompt": "What will you do if you _____ your keys?",
+      "options": [
+        "lose",
+        "will lose",
+        "lost",
+        "losing"
+      ],
+      "answer": "lose",
+      "hintVi": "Mệnh đề có 'if' dùng thì hiện tại đơn.",
+      "explanationVi": "Sau 'if' ta dùng hiện tại đơn, dù đang nói về tương lai."
+    }
+  ]
+}
