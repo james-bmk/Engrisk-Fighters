@@ -1,29 +1,89 @@
 /** Pure combat types. Nothing in core/ may import Phaser, the DOM or a database. */
 export type Side = 'player' | 'opponent';
 
-export type Action = 'idle' | 'walk' | 'attack' | 'block' | 'dodge' | 'hit' | 'ultimate' | 'ko' | 'win';
+export type PlayerAction =
+  | 'idle' | 'walk' | 'jump' | 'jab1' | 'jab2' | 'kick' | 'heavy' | 'air' | 'fireball'
+  | 'block' | 'dodge' | 'hit' | 'ultimate' | 'ko' | 'win';
 
-/** `attack`, `dodge` and `ultimate` are one-shot presses; the rest are held. */
+export type BossAction =
+  | 'idle' | 'walk' | 'guard' | 'windup' | 'strike' | 'recover' | 'stunned' | 'enrage' | 'hit' | 'ko' | 'win';
+
+export type PlayerMove = 'jab1' | 'jab2' | 'kick' | 'heavy' | 'air';
+
+/** `left`, `right` and `block` are held; the rest are one-shot presses. */
 export interface InputFrame {
   left?: boolean;
   right?: boolean;
   block?: boolean;
+  jump?: boolean;
   attack?: boolean;
+  heavy?: boolean;
+  fireball?: boolean;
   dodge?: boolean;
   ultimate?: boolean;
 }
 
-export interface FighterState {
+/** What the boss wants to do this tick. The engine decides whether it can. */
+export interface BossIntent {
+  move?: string;
+  walk?: -1 | 0 | 1;
+  guard?: boolean;
+}
+
+interface Body {
   x: number;
+  /** Height above the floor. */
+  y: number;
   facing: 1 | -1;
   hp: number;
-  energy: number;
-  action: Action;
+  maxHp: number;
   actionTick: number;
+}
+
+export interface PlayerState extends Body {
+  action: PlayerAction;
+  vy: number;
+  energy: number;
   dodgeCooldown: number;
   dodgeDir: 1 | -1;
+  fireballCooldown: number;
+  /** After being hit the player is safe for a moment, so a boss cannot lock them down. */
+  safeTicks: number;
   /** True once the current attack has connected, so one swing damages once. */
   attackLanded: boolean;
+  /** Hits landed in a row, and the ticks left to continue the chain. */
+  combo: number;
+  comboTicks: number;
+}
+
+export interface BossState extends Body {
+  action: BossAction;
+  move: string | null;
+  /** Empties when hit. At zero the boss is stunned and takes extra damage. */
+  poise: number;
+  enraged: boolean;
+  /** Which hits of the current move have connected. */
+  landed: number;
+  /** Counts down after a move before the boss may start another. */
+  rest: number;
+  /** Length of the current windup, after difficulty and rage. */
+  windupTicks: number;
+}
+
+export type HazardKind = 'fireball' | 'rock' | 'orb' | 'wave' | 'bolt' | 'boulder' | 'moonbeam';
+
+export interface Hazard {
+  id: number;
+  owner: Side;
+  kind: HazardKind;
+  x: number;
+  y: number;
+  vx: number;
+  damage: number;
+  unblockable: boolean;
+  /** Ticks of floor warning before a falling hazard lands. */
+  delay: number;
+  ttl: number;
 }
 
 export type Phase = 'countdown' | 'fight' | 'challenge' | 'ultimate' | 'over';
@@ -36,14 +96,24 @@ export interface MatchState {
   suddenDeath: boolean;
   winner: Side | 'draw' | null;
   ultimatePower: number;
-  player: FighterState;
-  opponent: FighterState;
+  player: PlayerState;
+  opponent: BossState;
+  hazards: Hazard[];
+  nextHazard: number;
 }
 
 export type CombatEvent =
-  | { type: 'swing'; side: Side }
-  | { type: 'hit'; target: Side; damage: number; blocked: boolean }
+  | { type: 'swing'; side: Side; move: string }
+  | { type: 'jump' }
+  | { type: 'telegraph'; move: string }
+  | { type: 'hit'; target: Side; damage: number; blocked: boolean; heavy: boolean; combo: number }
+  | { type: 'parry'; reflected: boolean }
   | { type: 'dodged'; target: Side }
+  | { type: 'guardBreak' }
+  | { type: 'stunned' }
+  | { type: 'enraged' }
+  | { type: 'spawn'; kind: HazardKind }
+  | { type: 'land'; kind: HazardKind; x: number }
   | { type: 'ultimateRequested' }
   | { type: 'ultimateHit'; damage: number; power: number }
   | { type: 'suddenDeath' }
@@ -51,6 +121,7 @@ export type CombatEvent =
 
 export interface MatchRules {
   maxHp: number;
+  bossHpFactor: number;
   questionBudget: number;
   unchallengedPower: number;
   /** null disables the limit (for a later Free Battle mode). */
@@ -58,17 +129,89 @@ export interface MatchRules {
   timeLimitSeconds: number | null;
 }
 
+export interface MoveStats { startup: number; active: number; recovery: number; damage: number; range: number; poise: number; push: number }
+
 export interface CombatConfig {
   stageMinX: number;
   stageMaxX: number;
   bodyWidth: number;
   walkSpeed: number;
-  attack: { startup: number; active: number; recovery: number; damage: number; range: number };
-  block: { damageFactor: number; pushback: number };
+  jump: { velocity: number; gravity: number; airSpeed: number; clearHeight: number };
+  moves: Record<PlayerMove, MoveStats>;
+  /** How high above the floor a standing punch or kick can reach. */
+  groundReach: number;
+  fireball: { castAt: number; duration: number; cooldown: number; damage: number; poise: number; speed: number };
+  block: { damageFactor: number; pushback: number; parryWindow: number; parryPoise: number };
   dodge: { duration: number; speed: number; invulnerable: number; cooldown: number };
   hitStun: number;
-  energy: { max: number; onHit: number; onHurt: number; onBlock: number };
+  safeAfterHit: number;
+  comboWindow: number;
+  energy: { max: number; onHit: number; onHeavy: number; onHurt: number; onBlock: number; onParry: number };
   ultimate: { damage: number; duration: number; impactAt: number };
+  boss: { stunTicks: number; staggerTicks: number; provokedTicks: number; stunDamageFactor: number; guardDamageFactor: number; enrageAt: number; enrageTicks: number; enrageSpeed: number };
   countdownTicks: number;
   suddenDeathDamageFactor: number;
+}
+
+export interface BossSpawn {
+  kind: HazardKind;
+  /** Tick of the strike when it appears. */
+  at: number;
+  /** Falling hazards land near the player; the others leave from the boss. */
+  offset?: number;
+  delay?: number;
+  speed?: number;
+  y?: number;
+  /** Send one the other way too. */
+  both?: boolean;
+}
+
+export interface BossMove {
+  id: string;
+  /** The safest reply, shown to the player as a one-word cue. */
+  answer: 'BLOCK' | 'JUMP' | 'DODGE' | 'MOVE';
+  unblockable: boolean;
+  windup: number;
+  active: number;
+  recovery: number;
+  damage: number;
+  /** The boss uses the move when the gap to the player is inside these limits. */
+  minGap: number;
+  maxGap: number;
+  weight: number;
+  enragedOnly?: boolean;
+  /** Close contact. Absent when only the spawned hazards hurt. */
+  range?: number;
+  /** Ticks of the strike when each hit starts. */
+  hits?: number[];
+  /** A player above this height is missed. */
+  height?: number;
+  lunge?: number;
+  /** Hover this high during the strike. */
+  rise?: number;
+  spawn?: BossSpawn[];
+}
+
+export interface BossConfig {
+  id: string;
+  name: string;
+  hp: number;
+  width: number;
+  walkSpeed: number;
+  hover: number;
+  poise: number;
+  /** Share of normal damage taken while ready. Stunned or open after a move, it takes more. */
+  armour: number;
+  guardChance: number;
+  /** The gap the boss likes to keep. */
+  keepGap: number;
+  moves: BossMove[];
+}
+
+/** Difficulty changes the fight only. It never depends on English ability. */
+export interface AiProfile {
+  rest: number;
+  windupFactor: number;
+  damageFactor: number;
+  guardFactor: number;
 }

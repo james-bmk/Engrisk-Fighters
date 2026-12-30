@@ -24,9 +24,11 @@ export interface Progress {
   /** Calendar day of the last finished warm-up. */
   warmup: number;
   mission: Record<string, { step: number; done: boolean; sentences: string[] }>;
+  /** Bosses beaten at least once. Says nothing about English. */
+  bosses: string[];
 }
 
-export const emptyProgress = (): Progress => ({ lessons: [], answers: [], xp: 0, warmup: 0, mission: {} });
+export const emptyProgress = (): Progress => ({ lessons: [], answers: [], xp: 0, warmup: 0, mission: {}, bosses: [] });
 
 export function toRecord(a: Attempt, conceptId: string, id: string, at: number): AnswerRecord {
   const { exercise: e } = a;

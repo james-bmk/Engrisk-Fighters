@@ -1,0 +1,58 @@
+[
+  {
+    "id": "volt",
+    "name": "Volt",
+    "title": "The Storm Runner",
+    "about": "Fast. Blocks your punches.",
+    "tip": "Volt blocks light punches. Break the guard with a Power Hit (I).",
+    "tipVi": "Volt hay đỡ đòn nhẹ. Bấm I (Power Hit) để phá thế thủ.",
+    "color": "#8f7bff",
+    "hp": 440, "width": 70, "walkSpeed": 3.2, "hover": 0, "poise": 200, "armour": 0.5, "guardChance": 0.5, "keepGap": 70,
+    "moves": [
+      { "id": "flurry", "answer": "BLOCK", "unblockable": false, "windup": 28, "active": 40, "recovery": 28, "damage": 10, "minGap": 0, "maxGap": 90, "weight": 3, "range": 96, "hits": [0, 13, 26] },
+      { "id": "dash", "answer": "BLOCK", "unblockable": false, "windup": 36, "active": 20, "recovery": 30, "damage": 14, "minGap": 90, "maxGap": 900, "weight": 3, "range": 40, "lunge": 17 },
+      { "id": "thunder", "answer": "MOVE", "unblockable": true, "windup": 34, "active": 40, "recovery": 24, "damage": 13, "minGap": 60, "maxGap": 900, "weight": 2,
+        "spawn": [{ "kind": "bolt", "at": 4, "delay": 46 }, { "kind": "bolt", "at": 20, "delay": 46 }, { "kind": "bolt", "at": 36, "delay": 46 }] },
+      { "id": "storm-dash", "answer": "JUMP", "unblockable": true, "windup": 46, "active": 34, "recovery": 40, "damage": 15, "minGap": 0, "maxGap": 900, "weight": 3, "enragedOnly": true, "range": 30, "height": 50, "lunge": 20 }
+    ]
+  },
+  {
+    "id": "grumble",
+    "name": "Grumble",
+    "title": "The Stone Giant",
+    "about": "Slow and strong. Hard stone skin.",
+    "tip": "Empty the white bar to break the stone. Then hit hard! Jump over the waves.",
+    "tipVi": "Đánh cạn thanh trắng để đá vỡ ra, lúc đó đòn mới đau. Nhảy qua sóng đất.",
+    "color": "#ffb04d",
+    "hp": 400, "width": 120, "walkSpeed": 1.6, "hover": 0, "poise": 130, "armour": 0.35, "guardChance": 0, "keepGap": 50,
+    "moves": [
+      { "id": "swing", "answer": "BLOCK", "unblockable": false, "windup": 44, "active": 12, "recovery": 40, "damage": 17, "minGap": 0, "maxGap": 110, "weight": 3, "range": 112 },
+      { "id": "slam", "answer": "JUMP", "unblockable": true, "windup": 52, "active": 14, "recovery": 46, "damage": 15, "minGap": 0, "maxGap": 400, "weight": 3, "range": 50, "height": 36,
+        "spawn": [{ "kind": "wave", "at": 2, "speed": 7, "y": 0, "both": true }] },
+      { "id": "throw", "answer": "BLOCK", "unblockable": false, "windup": 42, "active": 16, "recovery": 30, "damage": 13, "minGap": 170, "maxGap": 900, "weight": 4,
+        "spawn": [{ "kind": "rock", "at": 2, "speed": 8, "y": 70 }] },
+      { "id": "rockfall", "answer": "MOVE", "unblockable": true, "windup": 50, "active": 60, "recovery": 40, "damage": 14, "minGap": 0, "maxGap": 900, "weight": 3, "enragedOnly": true,
+        "spawn": [{ "kind": "boulder", "at": 2, "delay": 54 }, { "kind": "boulder", "at": 14, "delay": 54, "offset": 150 }, { "kind": "boulder", "at": 26, "delay": 54, "offset": -150 }, { "kind": "boulder", "at": 50, "delay": 54 }] }
+    ]
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "title": "The Moth Queen",
+    "about": "Flies. Steals the light of lanterns.",
+    "tip": "When Vesper flies high, jump and kick (W then J), or throw a Fireball (O).",
+    "tipVi": "Khi Vesper bay cao, nhảy lên đá (W rồi J) hoặc ném Fireball (O).",
+    "color": "#ff7fc4",
+    "hp": 380, "width": 76, "walkSpeed": 2.6, "hover": 26, "poise": 120, "armour": 0.6, "guardChance": 0, "keepGap": 190,
+    "moves": [
+      { "id": "orbs", "answer": "BLOCK", "unblockable": false, "windup": 38, "active": 48, "recovery": 26, "damage": 8, "minGap": 90, "maxGap": 900, "weight": 3,
+        "spawn": [{ "kind": "orb", "at": 2, "speed": 6, "y": 80 }, { "kind": "orb", "at": 22, "speed": 6, "y": 80 }, { "kind": "orb", "at": 42, "speed": 7, "y": 80 }] },
+      { "id": "swoop", "answer": "DODGE", "unblockable": true, "windup": 44, "active": 34, "recovery": 40, "damage": 14, "minGap": 60, "maxGap": 900, "weight": 3, "range": 26, "lunge": 16 },
+      { "id": "staff", "answer": "BLOCK", "unblockable": false, "windup": 32, "active": 12, "recovery": 30, "damage": 11, "minGap": 0, "maxGap": 80, "weight": 4, "range": 92 },
+      { "id": "moonlight", "answer": "MOVE", "unblockable": true, "windup": 40, "active": 150, "recovery": 40, "damage": 12, "minGap": 0, "maxGap": 900, "weight": 2, "rise": 120,
+        "spawn": [{ "kind": "moonbeam", "at": 10, "delay": 50 }, { "kind": "moonbeam", "at": 50, "delay": 50 }, { "kind": "moonbeam", "at": 90, "delay": 50 }, { "kind": "moonbeam", "at": 130, "delay": 50 }] },
+      { "id": "gale", "answer": "JUMP", "unblockable": true, "windup": 40, "active": 60, "recovery": 34, "damage": 13, "minGap": 0, "maxGap": 900, "weight": 3, "enragedOnly": true,
+        "spawn": [{ "kind": "wave", "at": 2, "speed": 8, "y": 0 }, { "kind": "wave", "at": 46, "speed": 8, "y": 0 }] }
+    ]
+  }
+]

@@ -3,7 +3,7 @@ import './ui/styles.css';
 import combat from '../content/combat.json';
 import { createAdventure } from './app/adventure';
 import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
-import { MatchController, type Settings } from './app/matchController';
+import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
 import { createRng } from './core/ai/ai';
 import { createPicker } from './core/questions/picker';
@@ -42,6 +42,7 @@ async function start() {
   };
   const budget = params.get('questions');
   const settings: Settings = {
+    boss: BOSSES.find((b) => !progress.bosses.includes(b.id))?.id ?? BOSSES[0]!.id,
     difficulty: 'easy',
     mode: params.get('mode') === 'quick' ? 'quick' : 'standard',
     challenges: true,
@@ -145,7 +146,7 @@ async function start() {
 
   const menu = () => {
     world('arena');
-    show('menu', menuScreen(settings, sound.enabled, {
+    show('menu', menuScreen(settings, sound.enabled, progress.bosses, {
       play,
       back: home,
       change({ sound: soundOn, ...patch }) {
@@ -159,7 +160,8 @@ async function start() {
   const play = () => {
     controller = new MatchController({ ...settings }, nextQuestion, seed + ++matches);
     paused = false;
-    scene.resetEffects();
+    scene.prepare(controller.boss);
+    hud.start(controller);
     hud.node.hidden = false;
     show(null);
     (document.activeElement as HTMLElement | null)?.blur();
@@ -218,10 +220,12 @@ async function start() {
       hud.update(controller);
       const { state } = controller;
       // Give the KO pose a moment before the results appear.
-      if (state.phase === 'over' && overlay === null && state.player.actionTick > 75) {
+      if (state.phase === 'over' && overlay === null && state.player.actionTick > 95) {
+        const { id } = controller.boss;
+        if (state.winner === 'player' && !progress.bosses.includes(id)) progress.bosses.push(id);
         progress.xp += state.winner === 'player' ? MATCH_XP.win : MATCH_XP.other;
         study.save();
-        show('results', resultsScreen(controller, play, home));
+        show('results', resultsScreen(controller, play, menu));
       }
     },
   });
@@ -254,6 +258,8 @@ async function start() {
     pause();
   });
 
+  // Canvas text keeps the font it was first drawn with, so the font must be there first.
+  await Promise.allSettled([500, 700].map((weight) => document.fonts.load(`${weight} 20px 'Be Vietnam Pro'`)));
   new Phaser.Game({
     type: Phaser.AUTO,
     parent: game,

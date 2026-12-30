@@ -1,16 +1,22 @@
 import aiProfiles from '../../content/ai.json';
+import bossList from '../../content/bosses.json';
 import combat from '../../content/combat.json';
 import matchRules from '../../content/match-rules.json';
-import { createAi, createRng } from '../core/ai/ai';
+import { createBossAi, createRng } from '../core/ai/ai';
 import { answer, createChallenge, showHint, type Challenge } from '../core/challenge/challenge';
-import { canAct, createMatch, resolveUltimate, step } from '../core/combat/engine';
-import type { CombatEvent, InputFrame, MatchRules, MatchState } from '../core/combat/types';
+import { canPress, createMatch, resolveUltimate, step, type MatchSetup } from '../core/combat/engine';
+import type { BossConfig, CombatEvent, InputFrame, MatchRules, MatchState } from '../core/combat/types';
 import type { Question } from '../core/questions/types';
 
 export type Difficulty = keyof typeof aiProfiles;
 export type Mode = keyof typeof matchRules;
 
+/** Fighting numbers for the engine, plus what the menus show. */
+export interface Boss extends BossConfig { title: string; about: string; tip: string; tipVi: string; color: string }
+export const BOSSES = bossList as Boss[];
+
 export interface Settings {
+  boss: string;
   difficulty: Difficulty;
   mode: Mode;
   challenges: boolean;
@@ -29,6 +35,8 @@ export interface Practised {
  */
 export class MatchController {
   readonly rules: MatchRules;
+  readonly boss: Boss;
+  private setup: MatchSetup;
   state: MatchState;
   challenge: Challenge | null = null;
   practised: Practised[] = [];
@@ -42,16 +50,18 @@ export class MatchController {
   ) {
     const base = matchRules[settings.mode];
     this.rules = { ...base, questionBudget: settings.questionBudget ?? base.questionBudget };
-    this.state = createMatch(this.rules, combat);
-    this.think = createAi(() => aiProfiles[settings.difficulty], combat, createRng(seed));
+    this.boss = BOSSES.find((b) => b.id === settings.boss) ?? BOSSES[0]!;
+    this.setup = { rules: this.rules, config: combat, boss: this.boss, level: aiProfiles[settings.difficulty] };
+    this.state = createMatch(this.setup);
+    this.think = createBossAi(this.setup, createRng(seed));
   }
 
   get playerCanAct() {
-    return this.state.phase === 'fight' && canAct(this.state.player);
+    return canPress(this.state, combat);
   }
 
   tick(input: InputFrame): CombatEvent[] {
-    const events = step(this.state, { player: input, opponent: this.think(this.state) }, this.rules, combat);
+    const events = step(this.state, { player: input, opponent: this.think(this.state) }, this.setup);
     if (events.some((e) => e.type === 'ultimateRequested')) this.openChallenge();
     return events;
   }

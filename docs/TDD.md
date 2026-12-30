@@ -35,6 +35,20 @@ Chép một file trong `content/learning/`, sửa `id` cho trùng `id` trong `sk
 ### Dữ liệu tạm và Phase 3
 Tiến trình nằm trong `localStorage` (`engrisk-fighters:trial-progress:v1`), chấm ở client, học sinh sửa được, nên **không phải hồ sơ chính thức**. Mỗi bài xong là một `AnswerRecord` có id riêng, phiên bản câu hỏi, câu trả lời, các lần sai, kết quả và mức trợ giúp, khớp với `answer_history`. Phase 3 thay ProgressRepository bằng bản Supabase và chuyển chấm lên server.
 
+## 0b. Boss Arena (0.4.0)
+```
+content/bosses.json       chỉ số và bộ đòn của từng boss (thêm đòn, chỉnh sát thương ở đây)
+content/combat.json       đòn của người chơi, nhảy, đỡ, né, thanh trắng
+content/ai.json           ba mức độ khó: nhịp nghỉ, thời gian báo trước, sát thương
+src/core/combat/engine.ts luật: người chơi, boss, vật bay (hazards). Không biết gì về hình ảnh
+src/core/ai/ai.ts         boss chọn đòn nào theo khoảng cách
+src/game/painter.ts       vẽ tay chân, khối đá, cánh có ba tông màu và viền
+src/game/fighters/*.ts    mỗi nhân vật một file: các tư thế chính, máy tự vẽ hình ở giữa
+src/game/animation.ts     trạng thái trận đấu thành hình cần hiện
+src/game/stages.ts, fx.ts sân đấu, hiệu ứng
+```
+`FighterArt` (`frames`, `anchor`) là chỗ để thay bằng sprite sheet thật sau này. Boss mới cần: một mục trong `bosses.json`, một file trong `fighters/` có hình trùng tên từng đòn, một sân trong `stages.ts`. Tiến trình thêm trường `bosses`; bản lưu cũ vẫn mở được.
+
 ## 1. Stack và tương thích đã kiểm tra
 | Package | Phiên bản khóa | Ghi chú |
 | --- | --- | --- |

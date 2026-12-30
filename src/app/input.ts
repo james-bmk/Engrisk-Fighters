@@ -1,15 +1,17 @@
 import type { InputFrame } from '../core/combat/types';
 
-type Press = 'attack' | 'dodge' | 'ultimate';
+type Press = 'attack' | 'heavy' | 'fireball' | 'jump' | 'dodge' | 'ultimate';
 
 const HELD: Record<string, 'left' | 'right' | 'block'> = {
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyK: 'block',
 };
-const PRESSED: Record<string, Press> = { KeyJ: 'attack', KeyL: 'dodge', KeyU: 'ultimate' };
+const PRESSED: Record<string, Press> = {
+  KeyJ: 'attack', KeyI: 'heavy', KeyO: 'fireball', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
+};
 /** True while the learner is writing, so game keys must not swallow letters. */
 export const isTyping = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
 /** A press made slightly too early still counts: this many ticks of buffering. */
-const BUFFER_TICKS = 8;
+const BUFFER_TICKS = 10;
 
 /**
  * Keyboard input. Uses physical key codes so Vietnamese input methods do not
@@ -21,6 +23,8 @@ export function createKeyboardInput() {
 
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e)) return;
+    // Space on a focused menu button still presses that button.
+    if (e.code === 'Space' && e.target instanceof HTMLButtonElement) return;
     if (HELD[e.code]) held.add(e.code);
     const press = PRESSED[e.code];
     if (press && !e.repeat) buffer.set(press, BUFFER_TICKS);

@@ -21,7 +21,7 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 | --- | --- | --- |
 | Adventure | Khám phá, dùng tiếng Anh để hoàn thành nhiệm vụ | Hai nhiệm vụ: The Lantern Gate, The Golden Drum |
 | Dojo | Chọn chủ điểm, học và luyện, không cần đánh nhau | Skill Tree, 10 chủ điểm, 4 dạng bài |
-| Battle Arena | Vận dụng qua chiến đấu | Combat như Phase 1; cứ hai câu thì một câu lấy từ chủ điểm đã học ở Dojo |
+| Boss Arena | Vận dụng qua chiến đấu | Ba boss, xem A9; cứ hai câu thì một câu lấy từ chủ điểm đã học ở Dojo |
 
 ## A4. Nhiệm vụ "The Lantern Gate"
 1. Mia hỏi kế hoạch. Học *be going to*, tự viết kế hoạch; câu đó hiện trên màn hình suốt nhiệm vụ.
@@ -51,6 +51,52 @@ Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một 
 
 ## A8. Hướng mở rộng
 Navigation Missions (giới từ), Word Forge (từ loại), Messenger Missions (Reported Speech), Elite và Boss dùng bài viết câu. Chưa làm trong Phase 2A.
+
+## A9. Boss Arena (0.4.0)
+Mục tiêu: trận đấu phải đọc được và có lựa chọn, không chỉ bấm J liên tục. Phần này thay các mục B5, B6 và B7.
+
+| Phím | Đòn | Dùng khi |
+| --- | --- | --- |
+| A D, W (hoặc mũi tên, Space) | Đi, nhảy. Nhảy qua đầu boss được | Tránh sóng đất, thoát góc |
+| J J J | Combo hai đấm một đá | Boss vừa ra đòn xong |
+| W rồi J | Đá trên không | Boss đang bay |
+| I | Power Hit: chậm, mạnh, phá thế thủ | Boss đang đỡ |
+| O | Fireball, hồi 4 giây | Boss ở xa hoặc trên cao |
+| K | Block. Bấm sát lúc trúng đòn là Perfect Block: không mất máu, boss khựng lại, đá và cầu sáng bay ngược về | Cảnh báo vàng |
+| L | Dodge, lướt xuyên qua boss | Cảnh báo đỏ |
+| U | Ultimate, có câu hỏi như cũ | Đầy thanh cam |
+
+**Nhịp trận đấu.** Boss báo trước mọi đòn bằng chữ và màu: vàng là đỡ được, đỏ là không. Ở Hard chỉ còn dấu "!". Đánh khi boss đang thủ sẵn thì yếu và làm boss phản đòn sớm hơn; đánh ngay sau đòn của boss thì đủ sát thương. Cạn thanh trắng thì boss choáng 2,5 giây và chịu 150% sát thương. Còn nửa máu thì boss nổi giận, nhanh hơn và có một đòn mới.
+
+| Boss | Nét riêng | Cách thắng |
+| --- | --- | --- |
+| Volt, The Storm Runner | Mũ có mào sét, găng tay lớn; lao nhanh, gọi sét, hay đỡ | Power Hit phá thế thủ |
+| Grumble, The Stone Giant | Khối đá mọc cây, đèn lồng cháy trong ngực; chậm, da đá cứng | Nhảy qua sóng đất, làm cạn thanh trắng |
+| Vesper, The Moth Queen | Cánh có mắt, cầm đèn lồng bị trộm; bay, bắn cầu sáng, lao xuống | Đá trên không, Fireball, đỡ trả cầu sáng |
+
+**Học tiếng Anh.** Vẫn chỉ hỏi khi người chơi tự bấm Ultimate, tối đa 3 câu mỗi trận. Chữ BLOCK, JUMP, DODGE, MOVE, BREAK được gặp lại liên tục và gắn với hành động, nên được đọc mà không cần dừng trận.
+
+**Cân bằng** (mô phỏng 40 trận mỗi mức): chỉ bấm J thắng được ở Easy với Volt và Grumble, phần lớn thua ở Normal, gần như luôn thua ở Hard. Người chơi biết đỡ và nhảy thắng đa số trận ở Normal. Số thật phải lấy từ chơi thử.
+
+## A10. Hướng tương lai: Free Battle và Learning Campaign (chưa làm, EF-008)
+Hiện Boss Arena là **một** chế độ dùng chung cho cả giải trí lẫn ôn tập. Về sau nên tách thành hai, vì hai mục tiêu cần luật khác nhau.
+
+| | Free Battle | Learning Campaign |
+| --- | --- | --- |
+| Mục đích | Chơi vì thích, tập tay | Dùng tiếng Anh để đi tiếp |
+| Câu hỏi | Tắt được; không bắt buộc | Có mục tiêu học rõ cho từng trận, lấy từ chủ điểm đang học và bài đến hạn ôn |
+| Chọn boss, độ khó | Tự do | Theo lộ trình; độ khó chiến đấu vẫn do người chơi chọn |
+| Điều kiện đi tiếp | Không có | Bằng chứng học tập (tự làm đúng, đúng ở ngữ cảnh mới), không phải số lần thắng |
+| Thua trận | Chơi lại | Chơi lại, không mất tiến độ học |
+| Ghi nhận | Fighter XP, dấu sao boss | Thêm câu trả lời vào lịch sử học |
+
+Nguyên tắc giữ cho cả hai:
+- Thắng boss không bao giờ được tính là thành thạo tiếng Anh, và trả lời sai không làm thua trận.
+- Độ khó của boss không phụ thuộc trình độ tiếng Anh.
+- Câu hỏi chỉ xuất hiện khi trận đã dừng.
+- Cùng Combat Engine và boss; khác nhau ở cấu hình trận và nơi chọn câu hỏi, không viết engine thứ hai.
+
+Cần James quyết định trước khi làm: Campaign có khóa boss theo chủ điểm không, và Free Battle có mặc định tắt câu hỏi không.
 
 # B. Battle Arena (Phase 1)
 

@@ -1,13 +1,5 @@
-import { canAct } from '../combat/engine';
-import type { CombatConfig, InputFrame, MatchState } from '../combat/types';
-
-/** AI strength depends on fighting behaviour only, never on English ability. */
-export interface AiProfile {
-  reactionTicks: number;
-  aggression: number;
-  blockChance: number;
-  dodgeChance: number;
-}
+import { gapBetween, type MatchSetup } from '../combat/engine';
+import type { BossIntent, MatchState } from '../combat/types';
 
 /** Small seeded generator so matches can be reproduced in tests. */
 export function createRng(seed: number): () => number {
@@ -21,39 +13,49 @@ export function createRng(seed: number): () => number {
   };
 }
 
-export function createAi(getProfile: () => AiProfile, config: CombatConfig, rng: () => number) {
-  let plan: InputFrame = {};
-  let wait = 0;
-  return function think(state: MatchState): InputFrame {
+/** Picks what the boss tries next, from the moves in content/bosses.json. */
+export function createBossAi({ boss, level }: MatchSetup, rng: () => number) {
+  let last: string | null = null;
+  let guard = 0;
+  let sawAttack = false;
+  let shownRage = false;
+  return function think(state: MatchState): BossIntent {
+    const { player, opponent: me } = state;
     if (state.phase !== 'fight') {
-      plan = {};
-      wait = 0;
+      last = null;
+      guard = 0;
       return {};
     }
-    const me = state.opponent;
-    const foe = state.player;
-    if (wait > 0) {
-      wait -= 1;
-      return plan;
+    // One guard decision for each attack the player starts.
+    const attacking = player.action === 'jab1' && player.actionTick <= 1;
+    if (attacking && !sawAttack && guard === 0 && rng() < boss.guardChance * level.guardFactor) guard = 50;
+    sawAttack = attacking;
+    // After blocking a punch the boss strikes back at once.
+    if (guard > 0 && me.action === 'guard' && me.actionTick > 14 && me.rest === 0) guard = 0;
+    if (guard > 0) {
+      guard -= 1;
+      return { guard: true };
     }
-    if (!canAct(me)) return {};
-    const profile = getProfile();
-    wait = profile.reactionTicks;
-    const distance = Math.abs(foe.x - me.x);
-    const toward = foe.x > me.x ? 'right' : 'left';
-    const away = toward === 'right' ? 'left' : 'right';
-    let press: InputFrame = {};
-    if (foe.action === 'attack' && distance <= config.attack.range + 30 && rng() < profile.blockChance + profile.dodgeChance) {
-      if (rng() < profile.dodgeChance / (profile.blockChance + profile.dodgeChance)) press = { dodge: true };
-      plan = press.dodge ? {} : { block: true };
-    } else if (distance > config.attack.range - 10) {
-      plan = rng() < 0.85 ? { [toward]: true } : {};
-    } else if (rng() < profile.aggression) {
-      press = { attack: true };
-      plan = {};
-    } else {
-      plan = rng() < 0.5 ? { [away]: true } : {};
+    const gap = gapBetween(state, boss);
+    if (me.rest === 0) {
+      const options = boss.moves.filter((m) => gap >= m.minGap && gap <= m.maxGap && (me.enraged || !m.enragedOnly));
+      // Never the same move twice in a row when there is a choice.
+      let fresh = options.length > 1 ? options.filter((m) => m.id !== last) : options;
+      // An angry boss opens with its new move, so the player always gets to see it.
+      if (me.enraged && !shownRage) {
+        shownRage = true;
+        fresh = options.filter((m) => m.enragedOnly);
+      }
+      let roll = rng() * fresh.reduce((sum, m) => sum + m.weight, 0);
+      const move = fresh.find((m) => (roll -= m.weight) <= 0) ?? fresh[0];
+      if (move) {
+        last = move.id;
+        return { move: move.id };
+      }
     }
-    return { ...plan, ...press };
+    const toward = player.x >= me.x ? 1 : -1;
+    if (gap > boss.keepGap + 25) return { walk: toward };
+    if (gap < boss.keepGap - 45) return { walk: toward === 1 ? -1 : 1 };
+    return {};
   };
 }

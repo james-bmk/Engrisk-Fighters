@@ -1,5 +1,6 @@
 import type { Challenge } from '../core/challenge/challenge';
-import type { MatchController, Practised, Settings } from '../app/matchController';
+import { BOSSES, type MatchController, type Practised, type Settings } from '../app/matchController';
+import { bossPicture } from '../game/pictures';
 import { el } from './dom';
 import { STRINGS as S } from './strings';
 
@@ -15,28 +16,33 @@ export interface MenuActions {
   change(patch: Partial<Settings & { sound: boolean }>): void;
 }
 
-export function menuScreen(settings: Settings, sound: boolean, actions: MenuActions) {
+export function menuScreen(settings: Settings, sound: boolean, beaten: string[], actions: MenuActions) {
   const levels = (['easy', 'normal', 'hard'] as const).map((level) =>
     button(S.levels[level], () => actions.change({ difficulty: level }), `level-${level}`, settings.difficulty === level ? 'chip selected' : 'chip'),
   );
   const toggle = (label: string, value: boolean, set: () => void, testid: string) =>
     button(`${label}: ${value ? S.on : S.off}`, set, testid, value ? 'chip selected' : 'chip');
+  const chosen = BOSSES.find((b) => b.id === settings.boss)!;
+  const cards = BOSSES.map((b) => {
+    const picture = bossPicture(b.id);
+    const card = el('button', { type: 'button', className: `boss ${b === chosen ? 'selected' : ''}`, testid: `boss-${b.id}`, onclick: () => actions.change({ boss: b.id }) },
+      picture, el('b', {}, b.name), el('span', {}, b.title), el('small', {}, b.about));
+    card.style.setProperty('--tone', b.color);
+    if (beaten.includes(b.id)) card.append(el('em', { testid: `beaten-${b.id}` }, `★ ${S.beaten}`));
+    return card;
+  });
   return el(
     'div',
-    { className: 'screen menu', testid: 'menu' },
-    el('h1', {}, S.modes.arena[0]),
-    button(S.play, actions.play, 'play', 'primary'),
-    el('div', { className: 'row' }, el('span', {}, S.opponent), ...levels),
-    el(
-      'div',
-      { className: 'row' },
-      toggle(S.challenges, settings.challenges, () => actions.change({ challenges: !settings.challenges }), 'toggle-challenges'),
-      toggle(S.sound, sound, () => actions.change({ sound: !sound }), 'toggle-sound'),
-    ),
-    el('h2', {}, S.howTo),
+    { className: 'screen menu page arena-menu', testid: 'menu' },
+    el('header', {}, button(S.back, actions.back, 'back', 'chip'), el('h1', {}, S.chooseBoss),
+      el('div', { className: 'row options-row' },
+        toggle(S.challenges, settings.challenges, () => actions.change({ challenges: !settings.challenges }), 'toggle-challenges'),
+        toggle(S.sound, sound, () => actions.change({ sound: !sound }), 'toggle-sound'))),
+    el('div', { className: 'bosses' }, ...cards),
+    el('div', { className: 'boss-tip', testid: 'boss-tip' }, el('b', {}, chosen.tip), el('p', { className: 'vi', lang: 'vi' }, chosen.tipVi)),
+    el('div', { className: 'row' }, el('span', {}, S.opponent), ...levels, button(S.play, actions.play, 'play', 'primary')),
     controlsList(),
-    el('p', {}, S.tip),
-    button(S.back, actions.back, 'back', 'chip'),
+    el('p', { className: 'vi muted colors', lang: 'vi' }, S.colorsVi),
   );
 }
 
@@ -96,10 +102,12 @@ export function resultsScreen(controller: MatchController, again: () => void, me
   const review = (p: Practised) =>
     el('li', {}, el('strong', {}, `${p.question.prompt} → ${p.question.options[p.question.answerIndex]}`), el('span', { lang: 'vi' }, p.question.explanation));
   const screen = el('div', { className: 'screen dim', testid: 'results' }, el('h1', {}, title));
-  if (winner === 'opponent') screen.append(el('p', {}, S.loseSub));
+  if (winner !== 'player') {
+    screen.append(el('p', {}, S.loseSub), el('div', { className: 'boss-tip', testid: 'lose-tip' }, el('b', {}, `${S.bossTip}: ${controller.boss.tip}`), el('p', { className: 'vi', lang: 'vi' }, controller.boss.tipVi)));
+  } else screen.append(el('p', { className: 'gold' }, `${controller.boss.name} · ${S.beaten} ★`));
   if (controller.practised.length) {
     screen.append(el('h2', {}, S.learned), el('ul', { className: 'review' }, ...controller.practised.map(review)));
   }
-  screen.append(el('div', { className: 'row' }, button(S.again, again, 'again', 'primary'), button(S.menu, menu, 'to-menu', 'chip')));
+  screen.append(el('div', { className: 'row' }, button(S.again, again, 'again', 'primary'), button(S.otherBoss, menu, 'to-bosses', 'chip')));
   return screen;
 }

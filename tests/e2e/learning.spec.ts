@@ -99,7 +99,7 @@ test('Adventure: the whole mission, from the first talk to the reward', async ({
   await expect(page.getByTestId('made').locator('li')).toHaveCount(4);
 
   // Straight on to the Arena, which still works.
-  await page.getByTestId('fight-volt').click();
+  await page.getByTestId('fight-boss').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => page.evaluate(() => window.__test.state().phase)).toBe('fight');
   expect(errors).toEqual([]);

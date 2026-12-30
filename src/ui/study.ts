@@ -256,5 +256,5 @@ export function missionDone(mission: Mission, sentences: string[], xp: number, t
       el('h2', {}, S.sentences),
       el('ul', { className: 'made', testid: 'made' }, ...sentences.map((s) => el('li', {}, s))),
       vi('Những câu này đã làm thay đổi cả ngôi làng. Vào Dojo luyện thêm để nhớ lâu hơn nhé.'),
-      el('div', { className: 'row end' }, button(S.menu, on.menu, 'to-menu', 'chip'), button(S.modes.dojo[0], on.dojo, 'to-dojo', 'chip'), button(S.fightVolt, on.fight, 'fight-volt', 'primary small'))));
+      el('div', { className: 'row end' }, button(S.menu, on.menu, 'to-menu', 'chip'), button(S.modes.dojo[0], on.dojo, 'to-dojo', 'chip'), button(S.fightBoss, on.fight, 'fight-boss', 'primary small'))));
 }
