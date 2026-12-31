@@ -39,7 +39,7 @@ Trong `ending`, câu đầu tiên của `options` là câu đúng; game tự xá
 Khi em viết một câu lạ, game không tính là sai nhưng cũng không mở rương, cửa hay cứu người. Em trả lời thêm một câu chọn đáp án cùng chủ điểm, có sẵn gợi ý. Với Ultimate, câu lạ cho 50% sức mạnh, bằng với trả lời sai hết lượt (James quyết định 2026-12-31). Boss Arena vẫn cho 80%.
 
 ## Danh sách chơi thử
-1. Bấm nút đỏ **HUSH: THE VOICE THIEF**. Xem mở đầu, chọn hệ, gõ tên.
+1. Bấm ô **The Voice Thief** ở Main Menu. Xem mở đầu, chọn hệ, gõ tên.
 2. Đi theo mũi tên vàng tới lửa trại, bấm E.
 3. Đánh 4 con quái. Có skill đầu tiên, bấm I.
 4. Mở một cái rương, cố ý trả lời sai. Em có hiểu lời giải thích không? Có bị mất gì không?

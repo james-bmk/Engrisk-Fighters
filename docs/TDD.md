@@ -6,12 +6,10 @@ Cập nhật 2026-12-30. ERD và bảng dữ liệu: [ERD.md](ERD.md).
 ```
 content/learning/*.json   mỗi file một chủ điểm: lesson, checks, exercises
 content/skill-tree.json   các nhánh; chủ điểm có file thì mở, chưa có thì Coming Soon
-content/missions/*.json   các bước của nhiệm vụ
 src/core/learning/        text (chuẩn hóa), grade (chấm), evidence (tìm lỗi chắc chắn), attempt (hint, mức trợ giúp), progress (mastery)
-src/core/mission/         nhiệm vụ: đến đâu, xảy ra gì
 src/data/                 LearningRepository, ProgressRepository (bản local-trial)
-src/app/                  study (Dojo, bài tập), adventure (nhiệm vụ)
-src/game/                 villageScene, pixelArt
+src/app/                  study (Dojo, bài tập)
+src/game/                 villageScene (nền Main Menu), pixelArt
 ```
 Không thêm dependency. Combat Engine không đổi.
 

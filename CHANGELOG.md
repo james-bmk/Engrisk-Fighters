@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (chờ duyệt)
+- Ô Adventure ở Main Menu nay là The Voice Thief. Nút đỏ được gộp vào ô này, khi đã có game đang chơi thì ô hiện tên nhân vật và Level.
+- Gỡ hai nhiệm vụ cũ "The Lantern Gate" và "The Golden Drum". Fighter XP, bài đã học, lịch sử trả lời và Notebook của em được giữ nguyên.
+
 ## 0.6.0 (chờ duyệt)
 - Game phiêu lưu "Hush: The Voice Thief": ba chapter, 9 khu vực (ba vùng ngoài trời, sáu hang và đền), cutscene mở đầu nối thẳng vào game, hai kết cục.
 - Chọn 1 trong 4 hệ (Fire, Water, Earth, Wind) và đặt tên. Mỗi hệ có I, O, P và Ultimate U riêng. J, K, L giữ nguyên.

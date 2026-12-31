@@ -9,7 +9,7 @@ async function open(page: Page) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(`${URL}?seed=5`);
-  await expect(page.getByTestId('open-hush')).toBeVisible();
+  await expect(page.getByTestId('mode-hush')).toBeVisible();
   return errors;
 }
 const begin = (page: Page, element: string, patch: object) => page.evaluate(([e, p]) => window.__test.hush.begin(e, p), [element, patch] as const);
@@ -24,7 +24,7 @@ const finish = async (page: Page, right: boolean) => { while (!(await page.getBy
 
 test('a new player sees the opening, picks an element and a name, walks to the fire, and the game remembers it', async ({ page }) => {
   const errors = await open(page);
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   await page.keyboard.press('Escape');
   await expect(async () => { await page.keyboard.press('Enter'); await expect(page.getByTestId('hush-create')).toBeVisible({ timeout: 300 }); }).toPass();
   for (const e of ['fire', 'water', 'earth', 'wind']) await expect(page.getByTestId(`element-${e}`)).toBeVisible();
@@ -44,8 +44,8 @@ test('a new player sees the opening, picks an element and a name, walks to the f
   await page.evaluate(() => void window.__test.hush.use('camp'));
   await expect.poll(async () => (await save(page)).step).toBe(1);
   await page.reload();
-  await expect(page.getByTestId('open-hush')).toContainText('Continue (Test Hero, Level 1)');
-  await page.getByTestId('open-hush').click();
+  await expect(page.getByTestId('mode-hush')).toContainText('Continue (Test Hero, Level 1)');
+  await page.getByTestId('mode-hush').click();
   expect(await save(page)).toMatchObject({ name: 'Test Hero', element: 'water', step: 1, camp: 'village/camp' });
   expect(errors).toEqual([]);
 });
@@ -132,7 +132,7 @@ test('an item from a chest is not lost when the bag is full: it survives a reloa
   const key = `village/${chest}`;
   // The page closes while the reward is still on screen.
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   const { held, flags, xp } = await save(page);
   const { uid } = held[key];
   expect(flags).not.toContain(`chest:${key}`);
@@ -153,7 +153,7 @@ test('an item from a chest is not lost when the bag is full: it survives a reloa
   await use(chest);
   await expect(page.getByTestId('challenge')).toHaveCount(0);
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   const after = await save(page);
   expect(after.bag.filter((i: { uid: number }) => i.uid === uid)).toHaveLength(1);
   expect(after.flags.filter((f: string) => f === `chest:${key}`)).toHaveLength(1);
@@ -174,9 +174,9 @@ test('several items wait in full-bag chests through death, the menu and a reload
   expect([Object.keys(kept.held), kept.bag.length]).toEqual([['village/v1', 'village/v3'], 24]);
   await page.keyboard.press('Escape');
   await page.getByTestId('to-menu').click();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   expect(await save(page)).toEqual(kept);
   await page.keyboard.press('KeyB');
   for (let i = 0; i < 2; i++) { await page.getByTestId('bag-0').click(); await page.getByRole('button', { name: /Break/ }).click(); }
@@ -198,7 +198,7 @@ test('XP, coins and kills from a fight are still there after closing the page', 
   }).toPass();
   const { xp, kills, level } = await save(page);
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   expect(await save(page)).toMatchObject({ xp, kills, level });
 });
 
@@ -267,13 +267,13 @@ test('both endings: a wrong sentence explains, a right one ends the story, and t
   await expect(page.getByTestId('talk-next')).toBeVisible();
   // Closing the page here must not lock the story: the choice comes back.
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   await skip('ending');
   await page.getByTestId('ending-name-0').click();
   await skip('the-end');
   await page.getByTestId('to-menu').click();
   await page.reload();
-  await page.getByTestId('open-hush').click();
+  await page.getByTestId('mode-hush').click();
   expect((await save(page)).ending).toBe('name');
   await expect.poll(() => page.evaluate(() => window.__test.hush.busy())).toBe(false);
   expect(errors).toEqual([]);
@@ -365,7 +365,7 @@ for (const how of ['correct', 'missed', 'timeout'] as const) {
     else expect(before.topics).not.toEqual(topics);
     expect(before.arena.length).toBeGreaterThan(0);
     await page.reload();
-    await expect(page.getByTestId('open-hush')).toBeVisible();
+    await expect(page.getByTestId('mode-hush')).toBeVisible();
     expect(await learned()).toEqual(before);
   });
 }

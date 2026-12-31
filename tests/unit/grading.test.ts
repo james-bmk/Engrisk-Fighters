@@ -53,14 +53,10 @@ describe('exercise content', () => {
     for (const { exercise: e } of all) expect(modelAnswer(e), e.id).not.toMatch(/[{}|]| {2}/);
   });
 
-  it('links every open topic to the Skill Tree and every mission scene to real content', () => {
+  it('links every open topic to the Skill Tree', () => {
     const topics = content.branches.flatMap((b) => b.topics);
     for (const c of content.concepts) expect(topics.map((t) => t.id)).toContain(c.id);
     for (const t of topics) for (const a of t.after ?? []) expect(topics.map((x) => x.id)).toContain(a);
-    for (const s of content.missions.flatMap((m) => m.steps).flatMap((x) => x.scenes)) {
-      if ('exercise' in s) expect(findExercise(content, s.exercise), s.exercise).not.toBeNull();
-      if ('lesson' in s) expect(content.concepts.some((c) => c.id === s.lesson)).toBe(true);
-    }
   });
 });
 

@@ -2,7 +2,7 @@
 
 Mở Preview URL trong Pull Request bằng Chrome hoặc Edge trên máy tính. Tắt Unikey khi gõ câu trả lời (nếu quên, game sẽ nhắc và không tính lượt).
 
-## Adventure (khoảng 10 phút)
+## Adventure (đã gỡ ở 0.7.0, dùng danh sách trong [HUSH.md](HUSH.md))
 - [ ] Đi bằng WASD hoặc phím mũi tên, bấm E để nói chuyện và xem đồ vật, V để xem tiếng Việt, Esc để tạm dừng.
 - [ ] Trả lời Mia bằng `I will open the festival gate tonight`: phải bị từ chối và nói rõ cần *be going to*. Sửa lại cho đúng.
 - [ ] Đọc bảng thông báo, thử nhìn vào cái giếng trước: game giải thích, không phạt.

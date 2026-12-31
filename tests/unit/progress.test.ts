@@ -3,7 +3,6 @@ import { askHint, startAttempt, submit } from '../../src/core/learning/attempt';
 import { modelAnswer } from '../../src/core/learning/grade';
 import { emptyProgress, fighterLevel, forTeacher, masteryOf, practiceOrder, toRecord, toReview, type AnswerRecord } from '../../src/core/learning/progress';
 import { dayOf, schedule, warmupPicks, warmupReady } from '../../src/core/learning/schedule';
-import { effectsBefore, interact } from '../../src/core/mission/mission';
 import { findExercise, localLearningRepository } from '../../src/data/learningRepository';
 import { createLocalProgressRepository } from '../../src/data/progressRepository';
 
@@ -135,28 +134,6 @@ describe('local trial progress', () => {
     const blocked = createLocalProgressRepository(() => { throw new Error('blocked'); });
     await blocked.save(emptyProgress());
     expect(await blocked.load()).toEqual(emptyProgress());
-  });
-});
-
-describe.each(content.missions)('mission $id', (m) => {
-  it('moves on only at the right place and answers everywhere else', () => {
-    m.steps.forEach((s, i) => {
-      expect(interact(m, i, s.at).advance).toBe(true);
-      for (const place of ['mia', 'robot', 'well', 'barrels', 'tree', 'bridge', 'gate', 'board']) {
-        if (place !== s.at) expect(interact(m, i, place)).toMatchObject({ advance: false, scenes: [expect.anything()] });
-      }
-    });
-  });
-  it('explains a topic before the first exercise about it', () => {
-    const seen = new Set<string>();
-    for (const s of m.steps.flatMap((x) => x.scenes)) {
-      if ('lesson' in s) seen.add(s.lesson);
-      if ('exercise' in s) expect(seen).toContain(findExercise(content, s.exercise)!.concept.id);
-    }
-  });
-  it('restores world changes when a saved mission is opened again', () => {
-    expect(effectsBefore(m, 0)).toEqual(m.start ?? []);
-    if (m.id === 'lantern-gate') expect(effectsBefore(m, 5)).toEqual(['crystal', 'key', 'wake', 'lanterns', 'gate', 'clouds']);
   });
 });
 
