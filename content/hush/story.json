@@ -1,0 +1,110 @@
+{
+  "chapters": [{ "name": "The Silent Village", "vi": "Ngôi làng câm lặng" }, { "name": "The Lost Temple", "vi": "Đền đã mất" }, { "name": "The Fortress in the Sky", "vi": "Pháo đài trên mây" }],
+  "steps": [
+    { "id": "camp", "chapter": 1, "goal": "Walk to the campfire", "vi": "Đi tới đống lửa trại", "area": "village", "prop": "camp", "done": ["camp:village"], "start": "wake" },
+    { "id": "fight", "chapter": 1, "goal": "Beat 4 monsters", "vi": "Hạ 4 con quái", "area": "village", "prop": ["f0", "f1", "f3"], "done": ["kills>=4"], "start": "camp" },
+    { "id": "free", "chapter": 1, "goal": "Give 3 people their voices back", "vi": "Trả lại tiếng nói cho 3 người", "area": "village", "prop": ["mia", "ben", "lily"], "done": ["free>=3"], "start": "first-skill" },
+    { "id": "shrine", "chapter": 1, "goal": "Find the old shrine in the east", "vi": "Tìm bệ thờ cổ ở phía đông", "area": "village", "prop": "shrine-o", "done": ["skill:o"], "start": "shrine" },
+    { "id": "crypt", "chapter": 1, "goal": "Go down into the Bell Crypt", "vi": "Xuống Hầm mộ chuông", "area": "crypt", "prop": "in", "done": ["been:crypt"], "start": "crypt" },
+    { "id": "bell", "chapter": 1, "goal": "Reach the great bell", "vi": "Tới chỗ quả chuông lớn", "area": "crypt", "prop": ["shrine-p", "key", "shrine-u", "boss"], "done": ["boss:bellkeeper"], "start": "in-crypt" },
+    { "id": "woods", "chapter": 2, "goal": "Follow Kai into the Whisper Woods", "vi": "Đuổi theo Kai vào Khu rừng thì thầm", "area": "woods", "prop": "camp", "done": ["been:woods"], "start": "after-bellkeeper" },
+    { "id": "stones", "chapter": 2, "goal": "Read 3 memory stones", "vi": "Đọc 3 tảng đá ký ức", "area": "woods", "prop": ["s1", "s2", "s3"], "done": ["stone>=3"], "start": "in-woods" },
+    { "id": "temple", "chapter": 2, "goal": "Enter the Lost Temple", "vi": "Vào Đền đã mất", "area": "temple", "prop": "in", "done": ["been:temple"], "start": "temple" },
+    { "id": "mask", "chapter": 2, "goal": "Find Kai", "vi": "Tìm Kai", "area": "temple", "prop": ["west", "east", "door2", "boss"], "done": ["boss:kai"], "start": "in-temple" },
+    { "id": "cliffs", "chapter": 3, "goal": "Climb the Storm Cliffs with Kai", "vi": "Cùng Kai leo Vách đá bão tố", "area": "cliffs", "prop": "camp", "done": ["been:cliffs"], "start": "after-kai" },
+    { "id": "lights", "chapter": 3, "goal": "Light the 2 crystals", "vi": "Thắp sáng 2 viên pha lê", "area": "cliffs", "prop": ["west-light", "east-light"], "done": ["crystal:west-light", "crystal:east-light"], "start": "in-cliffs" },
+    { "id": "fortress", "chapter": 3, "goal": "Cross the bridge to the fortress", "vi": "Qua cầu tới pháo đài", "area": "fortress", "prop": "in", "done": ["been:fortress"], "start": "bridge" },
+    { "id": "hush", "chapter": 3, "goal": "Take back your Ultimate and find Hush", "vi": "Lấy lại Ultimate và tìm Hush", "area": "fortress", "prop": ["shrine-u2", "key", "boss"], "done": ["boss:hush"], "start": "in-fortress" }
+  ],
+  "after": { "goal": "The world has its voice again. Explore!", "vi": "Thế giới đã có lại tiếng nói. Hãy khám phá!" },
+  "talks": {
+    "wake": [
+      { "who": "Echo", "say": "Good. You are awake. My name is Echo.", "vi": "Tốt. Bạn tỉnh rồi. Tôi tên là Echo." },
+      { "who": "Echo", "say": "I am only a voice. I can show you the way.", "vi": "Tôi chỉ là một giọng nói. Tôi có thể chỉ đường cho bạn." },
+      { "who": "Echo", "say": "Monsters are on the road. Press J to attack!", "vi": "Có quái trên đường. Nhấn J để đánh!" }
+    ],
+    "camp": [
+      { "who": "Echo", "say": "This fire is safe. You will wake up here if you fall.", "vi": "Lửa trại này an toàn. Nếu gục ngã, bạn sẽ tỉnh lại ở đây." },
+      { "who": "Echo", "say": "Hold K to block. Press L to roll away.", "vi": "Giữ K để đỡ. Nhấn L để lăn né." },
+      { "who": "Echo", "say": "Your power is sleeping. Beat some monsters and wake it up!", "vi": "Sức mạnh của bạn đang ngủ. Hãy hạ vài con quái để đánh thức nó!" }
+    ],
+    "first-skill": [
+      { "who": "{hero}", "say": "My hands... I can feel it!", "vi": "Tay mình... mình cảm nhận được nó!" },
+      { "who": "Echo", "say": "That is your first skill. Press I to use it.", "vi": "Đó là skill đầu tiên của bạn. Nhấn I để dùng." },
+      { "who": "Echo", "say": "Hush took the people's voices. You can give them back with words.", "vi": "Hush đã lấy tiếng nói của mọi người. Bạn có thể trả lại cho họ bằng lời." }
+    ],
+    "free-mia": [{ "who": "Mia", "say": "I can speak again! Thank you, {hero}!", "vi": "Tớ nói được rồi! Cảm ơn cậu, {hero}!" }, { "who": "Mia", "say": "Kai didn't run away. He saved you.", "vi": "Kai không bỏ chạy đâu. Cậu ấy đã cứu cậu." }],
+    "free-ben": [{ "who": "Grandpa Ben", "say": "Ah, my voice! It is older than I remember.", "vi": "A, giọng của ông! Nghe già hơn ông nhớ." }, { "who": "Grandpa Ben", "say": "The bell under the village rang last night. Nobody touched it.", "vi": "Đêm qua quả chuông dưới làng đã vang lên. Không ai chạm vào nó cả." }],
+    "free-lily": [{ "who": "Lily", "say": "La la la! I am going to sing all day!", "vi": "La la la! Em sẽ hát cả ngày!" }, { "who": "Lily", "say": "I saw a boy with a white mask. He was sad.", "vi": "Em đã thấy một anh đeo mặt nạ trắng. Anh ấy buồn lắm." }],
+    "shrine": [{ "who": "Echo", "say": "You are getting stronger. There is an old shrine in the east.", "vi": "Bạn đang mạnh lên. Có một bệ thờ cổ ở phía đông." }, { "who": "Echo", "say": "Take its power. I need... I mean, you need it.", "vi": "Hãy lấy sức mạnh của nó. Tôi cần... ý tôi là bạn cần nó." }],
+    "crypt": [{ "who": "Echo", "say": "Now the door of the Bell Crypt will open.", "vi": "Giờ thì cửa Hầm mộ chuông sẽ mở." }, { "who": "Echo", "say": "The Bell Keeper is down there. Hush controls him.", "vi": "Người gác chuông ở dưới đó. Hush đang điều khiển ông ấy." }],
+    "in-crypt": [{ "who": "Echo", "say": "It is dark here. Two shrines are waiting for you.", "vi": "Ở đây tối quá. Có hai bệ thờ đang chờ bạn." }],
+    "boss-bellkeeper": [
+      { "who": "Bell Keeper", "say": "No sound. No song. No one may pass.", "vi": "Không âm thanh. Không bài hát. Không ai được qua." },
+      { "who": "Echo", "say": "Hide behind a pillar when he rings the bell!", "vi": "Khi ông ấy rung chuông, hãy nấp sau cột!" }
+    ],
+    "after-bellkeeper": [
+      { "who": "Bell Keeper", "say": "The silence is gone from my head. Thank you, child.", "vi": "Sự im lặng đã rời khỏi đầu ta. Cảm ơn con." },
+      { "who": "Bell Keeper", "say": "A boy came here before you. Look!", "vi": "Có một cậu bé tới đây trước con. Nhìn kìa!" },
+      { "do": "kai-appears", "who": "{hero}", "say": "Kai! You are alive!", "vi": "Kai! Cậu còn sống!" },
+      { "who": "Masked Kai", "say": "...", "vi": "..." },
+      { "do": "kai-leaves", "who": "{hero}", "say": "He is wearing the mask of Hush. Kai, wait!", "vi": "Cậu ấy đang đeo mặt nạ của Hush. Kai, đợi đã!" }
+    ],
+    "in-woods": [
+      { "who": "Echo", "say": "Kai went to the Lost Temple. Its door is closed.", "vi": "Kai đã tới Đền đã mất. Cửa đền đang đóng." },
+      { "who": "Echo", "say": "Three stones remember the past. You don't need to believe them.", "vi": "Có ba tảng đá nhớ chuyện ngày xưa. Bạn không cần tin chúng đâu." }
+    ],
+    "memory1": [{ "who": "Memory stone", "say": "One hundred years ago, a guardian lived in this village.", "vi": "Một trăm năm trước, có một người bảo vệ sống ở ngôi làng này." }, { "who": "Memory stone", "say": "He listened to every voice. He kept the people safe.", "vi": "Ông lắng nghe mọi tiếng nói. Ông giữ cho mọi người bình an." }],
+    "memory2": [{ "who": "Memory stone", "say": "The people grew rich and loud. They forgot him.", "vi": "Dân làng trở nên giàu có và ồn ào. Họ quên mất ông." }, { "who": "Memory stone", "say": "Nobody said his name. So he lost it.", "vi": "Không ai gọi tên ông nữa. Vì thế ông đánh mất tên mình." }],
+    "memory3": [{ "who": "Memory stone", "say": "His name was Orin.", "vi": "Tên ông là Orin." }, { "who": "Memory stone", "say": "His anger became Hush. The other half became... an echo.", "vi": "Cơn giận của ông trở thành Hush. Nửa còn lại trở thành... một tiếng vọng." }, { "who": "{hero}", "say": "An echo? Echo, what does it mean?", "vi": "Tiếng vọng ư? Echo, thế nghĩa là sao?" }, { "who": "Echo", "say": "Old stones tell lies. Hurry!", "vi": "Đá cũ hay nói dối lắm. Nhanh lên!" }],
+    "temple": [{ "who": "Echo", "say": "The temple is open. Kai is inside.", "vi": "Đền đã mở. Kai ở bên trong." }],
+    "in-temple": [{ "who": "Echo", "say": "Hit the two crystals. They will open the way.", "vi": "Hãy đánh vào hai viên pha lê. Chúng sẽ mở đường." }],
+    "boss-kai": [
+      { "who": "{hero}", "say": "Kai! It's me! Don't you know my voice?", "vi": "Kai! Là tớ đây! Cậu không nhận ra giọng tớ sao?" },
+      { "who": "Masked Kai", "say": "I have... no friends.", "vi": "Tôi... không có bạn." },
+      { "who": "{hero}", "say": "I won't fight you. I will break that mask!", "vi": "Tớ không đánh cậu. Tớ sẽ phá chiếc mặt nạ đó!" }
+    ],
+    "after-kai": [
+      { "who": "Kai", "say": "{hero}? I heard you. I always heard you.", "vi": "{hero}? Tớ nghe thấy cậu. Lúc nào tớ cũng nghe thấy cậu." },
+      { "who": "Kai", "say": "I told you! Don't trust the voice!", "vi": "Tớ đã bảo rồi mà! Đừng tin giọng nói đó!" },
+      { "do": "echo-turns", "who": "Echo", "say": "Too late. You collected so much power for me.", "vi": "Muộn rồi. Bạn đã gom cho tôi biết bao sức mạnh." },
+      { "who": "Echo", "say": "I am half of Hush. Now I will be whole again!", "vi": "Ta là một nửa của Hush. Giờ ta sẽ lại trọn vẹn!" },
+      { "do": "echo-steals", "who": "{hero}", "say": "My Ultimate! It's gone!", "vi": "Ultimate của mình! Mất rồi!" },
+      { "who": "Kai", "say": "His fortress is falling on our village. We have to stop it. Together!", "vi": "Pháo đài của hắn đang rơi xuống làng mình. Tụi mình phải chặn nó lại. Cùng nhau!" }
+    ],
+    "in-cliffs": [{ "who": "Kai", "say": "I'll fight next to you. Look for two crystals, west and east.", "vi": "Tớ sẽ chiến đấu cạnh cậu. Hãy tìm hai viên pha lê, phía tây và phía đông." }],
+    "bridge": [{ "who": "Kai", "say": "The bridge is open! Don't look down.", "vi": "Cầu mở rồi! Đừng nhìn xuống nhé." }],
+    "in-fortress": [{ "who": "Kai", "say": "Your Ultimate is somewhere in the west. Let's take it back!", "vi": "Ultimate của cậu ở đâu đó phía tây. Lấy lại thôi!" }],
+    "boss-hush": [
+      { "who": "Hush", "say": "They forgot me. Now no one will ever speak.", "vi": "Chúng đã quên ta. Giờ sẽ không ai được cất tiếng nữa." },
+      { "who": "Kai", "say": "He changes his element. Watch his colour!", "vi": "Hắn đổi hệ liên tục. Nhìn màu của hắn nhé!" },
+      { "who": "{hero}", "say": "You took our voices. I'm going to take them back!", "vi": "Ngươi đã lấy tiếng nói của bọn ta. Ta sẽ lấy lại!" }
+    ],
+    "after-hush": [
+      { "who": "Hush", "say": "I... don't remember... my name...", "vi": "Ta... không nhớ... tên của ta..." },
+      { "who": "Kai", "say": "He can't fight now. {hero}, you decide.", "vi": "Hắn không đánh được nữa rồi. {hero}, cậu quyết định đi." }
+    ],
+    "end-destroy": [
+      { "who": "{hero}", "say": "It's over. No one will be silent again.", "vi": "Kết thúc rồi. Sẽ không còn ai phải im lặng nữa." },
+      { "who": "Kai", "say": "Listen! I can hear the whole village!", "vi": "Nghe kìa! Tớ nghe thấy cả làng!" },
+      { "who": "Kai", "say": "But it's strange. The bell is ringing, and it sounds sad.", "vi": "Nhưng lạ thật. Chuông đang reo, mà nghe buồn quá." }
+    ],
+    "end-name": [
+      { "who": "{hero}", "say": "Your name is Orin. We remember you.", "vi": "Tên ông là Orin. Chúng cháu nhớ ông." },
+      { "who": "Orin", "say": "Orin... Yes. I was a guardian. I listened to them all.", "vi": "Orin... Phải rồi. Ta từng là người bảo vệ. Ta đã lắng nghe tất cả." },
+      { "who": "Orin", "say": "I will give every voice back. And I will listen again.", "vi": "Ta sẽ trả lại mọi tiếng nói. Và ta sẽ lại lắng nghe." },
+      { "who": "Kai", "say": "Come on, {hero}. The festival isn't over. Sing with me!", "vi": "Đi thôi, {hero}. Lễ hội chưa kết thúc đâu. Hát với tớ nào!" }
+    ],
+    "sign-controls": [{ "who": "Sign", "say": "J attack. K block. L roll. E open and talk. R drink a potion.", "vi": "J đánh. K đỡ. L lăn né. E mở và nói chuyện. R uống bình máu." }, { "who": "Sign", "say": "B bag. T skills. M map. Yellow: block it. Red: roll away!", "vi": "B túi đồ. T skill. M bản đồ. Vàng: đỡ được. Đỏ: lăn né!" }]
+  },
+  "chatter": {
+    "mia": [["", "Kai always sings too loud. I miss that.", "Kai lúc nào cũng hát to quá. Tớ nhớ điều đó."], ["boss:kai", "You found Kai! Bring him home.", "Cậu tìm thấy Kai rồi! Đưa cậu ấy về nhà nhé."], ["ending", "The festival is louder than ever!", "Lễ hội ồn ào hơn bao giờ hết!"]],
+    "ben": [["", "The old mine is in the west. Something big sleeps there.", "Mỏ cũ ở phía tây. Có thứ gì to lắm đang ngủ ở đó."], ["boss:bellkeeper", "You saved the Bell Keeper? He is my brother!", "Cháu cứu được Người gác chuông ư? Đó là em trai ông!"], ["ending", "In my hundred years, I never heard a better song.", "Cả trăm năm nay, ông chưa từng nghe bài hát nào hay hơn."]],
+    "lily": [["", "If you find a chest, it will ask you a question.", "Nếu anh chị tìm thấy rương, nó sẽ hỏi một câu đấy."], ["ending", "Sing with me! La la la!", "Hát với em nào! La la la!"]]
+  },
+  "ending": {
+    "ask": "Finish your sentence and choose the ending.",
+    "destroy": { "start": "If I destroy the mask,", "options": ["the voices will fly home.", "the voices flew home.", "the voices flying home."], "why": "Chuyện sẽ xảy ra sau này thì dùng will + động từ: will fly." },
+    "name": { "start": "If I give him his name back,", "options": ["he will remember who he is.", "he remembered who he is.", "he remembering who he is."], "why": "Chuyện sẽ xảy ra sau này thì dùng will + động từ: will remember." }
+  }
+}

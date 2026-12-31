@@ -1,0 +1,30 @@
+[
+  { "id": "fire", "name": "Fire", "vi": "Lửa", "about": "Strong attacks. Burns enemies.", "aboutVi": "Đánh mạnh, đốt cháy quái.", "strong": "wind", "color": "#ff7a3d", "light": "#ffe08a", "dark": "#a02a24", "effect": "burn",
+    "skills": {
+      "i": { "name": "Rising Flame", "vi": "Ngọn lửa bốc cao ngay trước mặt.", "cooldown": 4, "parts": [{ "do": "zone", "at": "front", "dist": 24, "radius": 22, "delay": 6, "damage": 24, "push": 3, "effect": "burn", "art": "flame" }] },
+      "o": { "name": "Flame Dash", "vi": "Lao tới, đốt mọi thứ trên đường.", "cooldown": 6, "parts": [{ "do": "dash", "speed": 5, "ticks": 16, "damage": 20, "effect": "burn", "trail": { "radius": 11, "hits": 4, "every": 20, "damage": 4, "art": "ember" } }] },
+      "p": { "name": "Fire Shield", "vi": "Khiên lửa đỡ đòn và đốt quái ở gần.", "cooldown": 14, "parts": [{ "do": "guard", "seconds": 6, "soak": 40 }, { "do": "zone", "at": "self", "radius": 28, "hits": 12, "every": 30, "damage": 5, "effect": "burn", "follow": true, "art": "firering" }] },
+      "u": { "name": "Meteor Rain", "vi": "Mưa thiên thạch rơi xuống đầu quái.", "cooldown": 0, "parts": [{ "do": "zone", "at": "foes", "count": 9, "dist": 130, "gap": 9, "radius": 26, "delay": 30, "damage": 36, "push": 3, "effect": "burn", "art": "meteor" }] }
+    } },
+  { "id": "water", "name": "Water", "vi": "Nước", "about": "Controls the fight. Slows and freezes.", "aboutVi": "Làm chậm và đóng băng quái.", "strong": "fire", "color": "#4aa8ff", "light": "#d4f4ff", "dark": "#1f4b9a", "effect": "chill",
+    "skills": {
+      "i": { "name": "Water Orb", "vi": "Cầu nước bay xuyên qua nhiều quái.", "cooldown": 3.2, "parts": [{ "do": "shot", "speed": 3.4, "damage": 29, "radius": 8, "life": 70, "pierce": true, "effect": "chill", "art": "orb" }] },
+      "o": { "name": "Tide", "vi": "Thủy triều đẩy quái ra xa.", "cooldown": 7, "parts": [{ "do": "shot", "speed": 2.7, "damage": 32, "radius": 22, "life": 50, "pierce": true, "push": 7, "effect": "chill", "art": "wave" }] },
+      "p": { "name": "Freeze", "vi": "Đóng băng mọi quái ở gần.", "cooldown": 13, "parts": [{ "do": "zone", "at": "self", "radius": 52, "delay": 4, "damage": 24, "effect": "freeze", "art": "ice" }] },
+      "u": { "name": "Water Dragon", "vi": "Rồng nước tự đuổi theo quái.", "cooldown": 0, "parts": [{ "do": "shot", "speed": 3, "damage": 38, "radius": 18, "life": 280, "pierce": true, "again": 18, "home": 0.09, "ghost": true, "effect": "chill", "art": "dragon" }] }
+    } },
+  { "id": "earth", "name": "Earth", "vi": "Đất", "about": "Slow but very tough. Stuns enemies.", "aboutVi": "Chậm mà chắc, làm quái choáng.", "strong": "water", "color": "#c79a4a", "light": "#f3e0a6", "dark": "#6b4a2a", "effect": "stun",
+    "skills": {
+      "i": { "name": "Rock Throw", "vi": "Ném tảng đá, nổ khi trúng.", "cooldown": 4, "parts": [{ "do": "shot", "speed": 3, "damage": 20, "radius": 8, "life": 60, "effect": "stun", "art": "rock", "burst": { "radius": 24, "damage": 12 } }] },
+      "o": { "name": "Stone Wall", "vi": "Dựng tường đá chặn quái và đạn.", "cooldown": 8, "parts": [{ "do": "zone", "at": "front", "dist": 22, "radius": 24, "damage": 16, "push": 5, "art": "dust" }, { "do": "wall", "seconds": 5, "width": 5 }] },
+      "p": { "name": "Earthquake", "vi": "Rung chuyển mặt đất, quái đứng im.", "cooldown": 14, "parts": [{ "do": "zone", "at": "self", "radius": 62, "delay": 8, "hits": 2, "every": 24, "damage": 15, "effect": "stun", "art": "quake" }] },
+      "u": { "name": "Stone Giant", "vi": "Hóa thành người khổng lồ đá.", "cooldown": 0, "parts": [{ "do": "zone", "at": "self", "radius": 60, "delay": 6, "damage": 50, "push": 6, "effect": "stun", "art": "quake" }, { "do": "giant", "seconds": 9 }] }
+    } },
+  { "id": "wind", "name": "Wind", "vi": "Gió", "about": "Very fast. Hits many enemies.", "aboutVi": "Rất nhanh, đánh nhiều quái cùng lúc.", "strong": "earth", "color": "#63d9b0", "light": "#eafff6", "dark": "#1f7a72", "effect": "push",
+    "skills": {
+      "i": { "name": "Wind Blade", "vi": "Ba lưỡi gió bay tỏa ra.", "cooldown": 3.2, "parts": [{ "do": "shot", "count": 3, "spread": 18, "speed": 4.6, "damage": 12, "radius": 7, "life": 45, "pierce": true, "push": 2, "art": "blade" }] },
+      "o": { "name": "Gust Dash", "vi": "Lướt theo gió, không bị trúng đòn.", "cooldown": 4.5, "parts": [{ "do": "dash", "speed": 7, "ticks": 14, "damage": 16, "push": 3 }, { "do": "haste", "seconds": 3, "speed": 0.35 }] },
+      "p": { "name": "Tornado", "vi": "Lốc xoáy hút quái vào giữa.", "cooldown": 13, "parts": [{ "do": "zone", "at": "front", "dist": 40, "radius": 36, "hits": 10, "every": 20, "damage": 6, "pull": 2.2, "art": "tornado" }] },
+      "u": { "name": "Storm", "vi": "Cuồng phong quét khắp nơi.", "cooldown": 0, "parts": [{ "do": "zone", "at": "self", "radius": 100, "hits": 10, "every": 24, "damage": 20, "push": 2, "follow": true, "art": "storm" }, { "do": "haste", "seconds": 5, "speed": 0.5 }] }
+    } }
+]
