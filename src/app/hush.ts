@@ -310,6 +310,8 @@ export function createHush(d: Deps) {
               // A right answer after help, or one nobody could check, says nothing about the topic.
               if (power === POWER.firstTry || (!right && !c.result!.review)) noteTopic(save, topic, right);
             }
+            // After the topic is noted: closing the page now must not lose the result or the question history.
+            persist();
             if (right || c.result!.review) screen.good(); else screen.bad();
           }
           render();

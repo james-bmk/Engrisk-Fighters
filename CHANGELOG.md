@@ -8,7 +8,7 @@
 - Mở rương, cứu dân làng, mở cửa rune và dùng Ultimate đều cần tiếng Anh. Câu hỏi lấy từ mọi chủ điểm trong cả ba chapter, chapter sau có nhiều câu tự gõ hơn.
 - Trả lời sai ở rương: xem đáp án, đọc lại bài nếu muốn, rồi thử câu khác, không mất gì. Ultimate vẫn có đồng hồ 30 giây và phản đòn khi hết giờ.
 - QA của PR 9: câu tự gõ mà game chưa chấm được không mở rương, cửa hay cứu người nữa, em trả lời thêm một câu chọn đáp án có gợi ý. Túi đầy thì món đồ nằm lại trong rương và được lưu, không mất khi tải lại trang. Trong Hush, câu chưa chấm được chỉ cho Ultimate 50% sức mạnh.
-- Ổn định trước khi duyệt: phím đang giữ vẫn có tác dụng khi qua cửa hoặc sau hội thoại. XP, xu và số quái đã hạ được lưu ngay sau mỗi con quái. Chọn "kết cục khác" rồi đóng trang thì vẫn chọn lại được. Câu chưa chấm được không còn mang nhãn "tự làm" trong lịch sử trả lời. Trả lời đúng nhờ gợi ý không xóa một chủ điểm khỏi danh sách còn yếu.
+- Ổn định trước khi duyệt: phím đang giữ vẫn có tác dụng khi qua cửa hoặc sau hội thoại. XP, xu và số quái đã hạ được lưu ngay sau mỗi con quái. Chọn "kết cục khác" rồi đóng trang thì vẫn chọn lại được. Câu chưa chấm được không còn mang nhãn "tự làm" trong lịch sử trả lời. Trả lời đúng nhờ gợi ý không xóa một chủ điểm khỏi danh sách còn yếu. Kết quả chủ điểm và lịch sử câu hỏi được lưu ngay khi câu hỏi kết thúc (BUG-03).
 - Lửa trại để hồi máu, đầy lại 3 bình máu và đi nhanh giữa các nơi. Thua thì tỉnh lại ở lửa trại, không mất gì. Thua hai lần liên tiếp thì quái đánh nhẹ hơn.
 
 ## 0.5.0 (chờ duyệt)

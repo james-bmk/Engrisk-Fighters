@@ -339,6 +339,37 @@ test('the Ultimate power on the screen is the power in the fight, and the saved 
   }
 });
 
+for (const how of ['correct', 'missed', 'timeout'] as const) {
+  test(`${how} Ultimate: topic results and question history are saved at once, before the screen is closed`, async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => { window.__test.progress().lessons = window.__test.topics(); });
+    await begin(page, 'fire', { step: 7, level: 9, ranks: { i: 1, o: 1, p: 1, u: 1 }, camp: 'woods/camp', flags: FLAGS });
+    const ultimate = async () => {
+      await page.evaluate(() => { window.__test.hush.world().hero.energy = 100; });
+      await expect(async () => { await page.keyboard.press('KeyU'); await expect(page.getByTestId('challenge')).toBeVisible({ timeout: 300 }); }).toPass();
+    };
+    await ultimate();
+    // A wrong option is always wrong. A wrong sentence can be one the game cannot judge.
+    while (how === 'missed' && (await page.getByTestId('check').isVisible())) {
+      await finish(page, true);
+      await page.getByTestId('unleash').click();
+      await ultimate();
+    }
+    const topics = (await save(page)).topics;
+    if (how === 'timeout') await page.evaluate(() => { for (let i = 0; i < 60 * 31; i++) window.__test.hush.clock(); });
+    else await finish(page, how === 'correct');
+    await expect(page.getByTestId('unleash')).toBeVisible();
+    const learned = () => page.evaluate(() => { const p = window.__test.progress(); return JSON.parse(JSON.stringify({ topics: p.hush.topics, arena: p.arena, answers: p.answers })); });
+    const before = await learned();
+    if (how === 'timeout') expect(before.topics).toEqual(topics);
+    else expect(before.topics).not.toEqual(topics);
+    expect(before.arena.length).toBeGreaterThan(0);
+    await page.reload();
+    await expect(page.getByTestId('open-hush')).toBeVisible();
+    expect(await learned()).toEqual(before);
+  });
+}
+
 test('when the 30 seconds of an Ultimate run out, it hits the hero back', async ({ page }) => {
   await open(page);
   await begin(page, 'earth', { step: 7, level: 9, ranks: { i: 1, o: 1, p: 1, u: 1 }, camp: 'woods/camp', flags: FLAGS });
