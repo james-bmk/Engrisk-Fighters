@@ -75,6 +75,7 @@ export const STRINGS = {
   next: 'Next',
   level: 'Fighter Level',
   notebook: 'Notebook',
+  story: '▶ Story: The Voice Thief',
   modes: {
     adventure: ['Adventure', 'Explore the village. Your English changes the world.'],
     dojo: ['Dojo', 'Learn a topic, then train it step by step.'],

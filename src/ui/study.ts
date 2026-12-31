@@ -12,14 +12,15 @@ export const button = (label: string, onclick: () => void, testid: string, class
 const vi = (text: string, className = 'vi') => el('p', { className, lang: 'vi' }, text);
 const face = (who: string) => { const c = portrait(who); c.className = 'face'; return c; };
 
-export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup'): void; sound(): void }) {
+export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup' | 'story'): void; sound(): void }) {
   const card = (mode: 'adventure' | 'dojo' | 'arena') =>
     el('button', { type: 'button', className: `mode ${mode}`, testid: `mode-${mode}`, onclick: () => on.open(mode) }, el('i'), el('b', {}, S.modes[mode][0]), el('span', {}, S.modes[mode][1]));
   const known = concepts.filter((c) => masteryOf(c, progress).level >= 3).length;
   return el('div', { className: 'screen home', testid: 'home' },
     el('h1', { className: 'logo' }, 'ENGRISK', el('br'), 'FIGHTERS'),
     el('div', { className: 'modes' }, card('adventure'), card('dojo'), card('arena')),
-    ...(warmup === 'ready' ? [button(S.warmup, () => on.open('warmup'), 'open-warmup', 'primary small')] : warmup === 'done' ? [el('span', { className: 'gold done-today', testid: 'warmup-done' }, `✓ ${S.warmupDone}`)] : []),
+    el('div', { className: 'row' }, button(S.story, () => on.open('story'), 'open-story', 'small'),
+      ...(warmup === 'ready' ? [button(S.warmup, () => on.open('warmup'), 'open-warmup', 'primary small')] : warmup === 'done' ? [el('span', { className: 'gold done-today', testid: 'warmup-done' }, `✓ ${S.warmupDone}`)] : [])),
     el('div', { className: 'row status' },
       el('span', { testid: 'fighter-level' }, `${S.level} ${fighterLevel(progress.xp)}`),
       el('span', {}, `Strong topics: ${known} of ${concepts.length}`),
