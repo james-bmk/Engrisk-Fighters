@@ -88,15 +88,15 @@ export function createHush(d: Deps) {
     tick,
     world: () => (active ? world : null),
     prop: (p) => ({ visible: visible(p), on: p.type === 'npc' ? true : isDone(p) }),
-    goal: () => (busy || paused ? null : goalPoint()),
+    goal: () => (busy || paused || world?.foes.some((f) => f.spec.boss && f.state !== 'sleep') ? null : goalPoint()),
     companion: () => (has(save, 'ultimate:stolen') ? 'none' : 'echo'),
     rendered() {
       if (!world) return;
       hud.update(world, save, world.info, marks);
       const cam = scene.cameras.main;
       if (busy || paused || !near) return hud.prompt(null);
-      const c = centre(near);
-      hud.prompt(`E: ${promptOf(near)}`, (c.x - cam.worldView.x) * cam.zoom, (c.y - cam.worldView.y) * cam.zoom + 22);
+      const { x, y } = world.hero;
+      hud.prompt(`E: ${promptOf(near)}`, (x - cam.worldView.x) * cam.zoom, (y - cam.worldView.y) * cam.zoom + 30);
     },
   });
   scene.items = ITEMS;

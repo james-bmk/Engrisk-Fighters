@@ -283,7 +283,10 @@ export class HushScene extends Phaser.Scene {
       this.arrow.setOrigin(0.5).setPosition(cx + dx * k, cy + dy * k + (inside ? Math.sin(this.clock * 6) * 2 : 0)).setRotation(inside ? 0 : Math.atan2(dy, dx) - Math.PI / 2);
     }
     // The camera looks a little ahead.
-    const [tx, ty] = [h.x + h.fx * 10, h.y - 8 + h.fy * 6];
+    let [tx, ty] = [h.x + h.fx * 10, h.y - 8 + h.fy * 6];
+    // In a boss fight it keeps both in the picture.
+    const boss = w.foes.find((f) => f.spec.boss && f.state !== 'sleep');
+    if (boss) { tx = h.x + Phaser.Math.Clamp((boss.x - h.x) * 0.45, -80, 80); ty = h.y - 8 + Phaser.Math.Clamp((boss.y - 24 - h.y) * 0.45, -42, 26); }
     cam.centerOn(Phaser.Math.Linear(cam.midPoint.x, tx, 0.12), Phaser.Math.Linear(cam.midPoint.y, ty, 0.12));
   }
 

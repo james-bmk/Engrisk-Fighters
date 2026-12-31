@@ -69,6 +69,8 @@ export interface World {
   /** Tiles closed by doors, people and things. */
   blocks: Map<string, string>;
   crystals: { id: string; x: number; y: number }[];
+  /** Campfires are safe places, unless the hero attacks from there. */
+  camps: V[]; calm: number;
   spawned: Set<string>; cleared: Set<string>;
   events: GameEvent[]; rng: () => number; nextId: number; foeData: Record<string, FoeSpec>; elements: ElementSpec[];
   /** Incoming damage by difficulty, and monster strength by area. */
@@ -85,7 +87,7 @@ const unit = (x: number, y: number): [number, number] => { const d = Math.hypot(
 
 export function createWorld(o: { area: Area; at: V; info: HeroInfo; hp: number; energy: number; foes: Record<string, FoeSpec>; elements: ElementSpec[]; hurtBy: number; ally: boolean; take: World['take']; rng: () => number }): World {
   const w: World = {
-    area: o.area, tick: 0, info: o.info, foes: [], shots: [], zones: [], rings: [], drops: [], walls: [], blocks: new Map(), crystals: [], spawned: new Set(), cleared: new Set(),
+    area: o.area, tick: 0, info: o.info, foes: [], shots: [], zones: [], rings: [], drops: [], walls: [], blocks: new Map(), crystals: [], camps: [], calm: 999, spawned: new Set(), cleared: new Set(),
     ally: o.ally ? { x: o.at.x - 14, y: o.at.y, fx: 1, t: 0, moving: false } : null,
     events: [], rng: o.rng, nextId: 1, foeData: o.foes, elements: o.elements, hurtBy: o.hurtBy, hold: false, take: o.take, field: new Map(),
     hero: {
@@ -117,10 +119,12 @@ export function spawnFoe(w: World, kind: string, x: number, y: number, prop = ''
 export function placeProps(w: World, visible: (p: Prop) => boolean, open: (p: Prop) => boolean, beaten: (p: Prop) => boolean) {
   w.blocks.clear();
   w.crystals = [];
+  w.camps = [];
   for (const p of w.area.spec.props) {
     if (!visible(p)) continue;
     for (const [x, y] of blockedTiles(p)) w.blocks.set(`${x},${y}`, p.id);
     if (p.type === 'door' && !open(p)) for (let j = 0; j < (p.h ?? 1); j++) for (let i = 0; i < (p.w ?? 1); i++) w.blocks.set(`${p.x + i},${p.y + j}`, p.id);
+    if (p.type === 'camp') w.camps.push(centre(p));
     if (p.type === 'crystal') w.crystals.push({ id: p.id, ...centre(p) });
     if ((p.type === 'foes' || p.type === 'boss') && !w.spawned.has(p.id)) {
       w.spawned.add(p.id);
@@ -175,6 +179,7 @@ export function advantage(elements: readonly ElementSpec[], attack: Element | nu
   return elements.find((e) => e.id === target)?.strong === attack ? 0.8 : 1;
 }
 
+const resting = (w: World) => w.calm > 90 && w.camps.some((c) => dist(c, w.hero) < 46);
 const awake = (f: Foe) => f.state !== 'sleep' && f.hp > 0;
 
 function hurtFoe(w: World, f: Foe, base: number, o: { push?: number; effect?: Effect | undefined; from: V; energy?: number; element?: Element | null }) {
@@ -186,6 +191,7 @@ function hurtFoe(w: World, f: Foe, base: number, o: { push?: number; effect?: Ef
   const open = f.stun > 0 ? 1.25 : 1;
   const amount = Math.max(1, Math.round(base * good * brave * open * (crit ? 2 : 1) * (f.stun > 0 ? 1 : 1 - (f.spec.armor ?? 0))));
   f.hp -= amount;
+  w.calm = 0;
   f.flash = 6;
   if (f.state === 'idle') { f.state = 'move'; f.wait = 20; }
   const tough = f.spec.steady ?? false;
@@ -259,7 +265,7 @@ export function heal(w: World, amount: number) {
 
 function hurtHero(w: World, base: number, from: V, o: { blockable: boolean; push?: number; effect?: Effect | undefined; foe?: Foe | undefined }): boolean {
   const h = w.hero;
-  if (h.action === 'dead' || w.hold) return false;
+  if (h.action === 'dead' || w.hold || resting(w)) return false;
   if (h.safe > 0) {
     if (h.action === 'dodge' && h.t === DODGE.ticks - 1) w.events.push({ type: 'dodged', x: h.x, y: h.y });
     return false;
@@ -612,6 +618,8 @@ function stepFoe(w: World, f: Foe) {
   if (h.action === 'dead') { if (f.state !== 'idle') { f.state = 'idle'; f.dash = null; } return; }
   const slow = f.chill > 0 ? 0.5 : 1;
 
+  // Monsters stop at the light of a campfire.
+  if (resting(w) && !spec.boss) { f.state = 'idle'; f.dash = null; return; }
   if (f.state === 'idle') {
     if (d < 108 && sees(w, f, h)) {
       for (const o of w.foes) if (o.state === 'idle' && (o === f || (o.prop === f.prop && dist(o, f) < 90))) { o.state = 'move'; o.wait = 25 + w.rng() * 50; }
@@ -785,6 +793,7 @@ export function step(w: World, input: Input): GameEvent[] {
   w.events = [];
   if (w.hold) return w.events;
   w.tick++;
+  w.calm++;
   if (w.tick % 12 === 1) chart(w);
   stepHero(w, input);
   if (!w.hold) {

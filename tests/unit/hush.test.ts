@@ -176,6 +176,17 @@ describe('growing', () => {
 });
 
 describe('fighting', () => {
+  test('a campfire is safe, until the hero attacks from it', () => {
+    const w = arena('fire', { spec: { ...FLAT, props: [{ id: 'camp', type: 'camp', x: 15, y: 13 } as Prop] } });
+    placeProps(w, () => true, () => true, () => false);
+    const foe = spawnFoe(w, 'shade', w.hero.x + 30, w.hero.y);
+    foe.state = 'move';
+    run(w, 400);
+    expect([w.hero.hp, foe.state]).toEqual([100, 'idle']);
+    run(w, 200, (t) => ({ x: foe.x > w.hero.x + 12 ? 1 : 0, y: 0, attack: t % 20 === 0 }));
+    expect(foe.hp).toBeLessThan(foe.maxHp);
+    expect(foe.state).not.toBe('idle');
+  });
   test('J hits what is in front, three hits make a combo', () => {
     const w = arena();
     const foe = spawnFoe(w, 'golem', 240, 262);
