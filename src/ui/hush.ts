@@ -23,7 +23,7 @@ export const T = {
   rankVi: 'Mỗi lần lên level em được 1 điểm. Bậc 3: skill rộng hơn. Bậc 5: hồi nhanh hẳn.',
   shop: "Penny's Cart", shopVi: 'Bán đồ thừa lấy xu, mua bình máu để dành.', buy: (n: number) => `Buy a potion: ${n} coins`,
   travel: 'Travel to a campfire', travelVi: 'Bấm vào một lửa trại đã thắp để tới đó.', noFires: 'Light a campfire first.',
-  won: 'You found', bagFull: 'Your bag is full. It is on the ground.', newSkill: 'NEW SKILL', press: 'Press',
+  won: 'You found', bagFull: 'Your bag is full. The chest keeps it for you.', bagFullVi: 'Em mở túi (B), bán hoặc phá bớt đồ, rồi quay lại lấy. Không cần trả lời lại.', take: 'Take your item', newSkill: 'NEW SKILL', press: 'Press',
   paused: 'PAUSED', resume: 'Resume', menu: 'Main Menu', restart: 'Start a new adventure', restartSure: 'Press again: this deletes the old one', difficulty: 'Monsters', levels: { easy: 'Easy', normal: 'Normal', hard: 'Hard' } as Record<Level, string>,
   help: 'WASD walk · J attack · K block · L roll · I O P skills · U Ultimate · E open, talk · R potion · B bag · T skills · M map · Esc pause',
   fell: 'You fell...', softerVi: 'Lần này quái đánh nhẹ hơn một chút. Em thử lại nhé!', fellVi: 'Không sao cả! Em tỉnh lại bên lửa trại và không mất gì.', wake: 'Get up (Enter)',
@@ -31,6 +31,7 @@ export const T = {
   uses: { chest: 'Open', npc: 'Talk', captive: 'Give the voice back', shrine: 'Touch', stone: 'Read', sign: 'Read', shop: 'Shop', camp: 'Light the fire', key: 'Take the key', door: 'Open' } as Partial<Record<Prop['type'], string>>, rest: 'Rest', opened: 'Empty chest',
   ask: { chest: 'The chest asks you...', captive: 'Find the right words', door: 'The stone asks you...', ultimate: 'ULTIMATE! Use your English' },
   good: { chest: 'Right! The chest opens!', captive: 'Right! The voice comes back!', door: 'Right! The door opens!', ultimate: '' },
+  unsure: 'Interesting! One more question to be sure.', unsureVi: 'Game chưa chắc câu của em đúng hay sai, nên không tính là sai. Em chọn đáp án cho một câu nữa để đi tiếp nhé.',
   missed: 'Good try! Look at the answer, then try another one.', again: 'Another question (Enter)', done: { chest: 'Open it! (Enter)', captive: 'Listen (Enter)', door: 'Go on (Enter)', ultimate: '' },
 };
 export type AskKind = keyof typeof T.ask;
@@ -175,7 +176,7 @@ export function mapScreen(save: HushSave, area: Area, marks: Mark[], canTravel: 
 export function rewardScreen(loot: Loot, note: string | null, close: () => void) {
   return el('div', { className: 'screen dim', testid: 'reward' }, el('div', { className: 'window reward' }, el('div', { className: 'title' }, T.won),
     'item' in loot ? itemCard(loot.item, undefined) : el('div', { className: 'item-card' }, el('div', { className: 'item-top' }, ...('potions' in loot ? [potionArt()] : []), el('b', { className: 'gold' }, 'potions' in loot ? `${loot.potions} potions` : `${loot.coins} coins`))),
-    ...(note ? [el('p', { className: 'gold' }, note)] : []), el('div', { className: 'row end' }, button(T.next, close, 'reward-next', 'primary small'))));
+    ...(note ? [el('p', { className: 'gold', testid: 'reward-note' }, note), vi(T.bagFullVi)] : []), el('div', { className: 'row end' }, button(T.next, close, 'reward-next', 'primary small'))));
 }
 export function skillFound(save: HushSave, k: SkillKey, close: () => void) {
   const e = elementSpec(save.element);

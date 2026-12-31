@@ -2,7 +2,7 @@ import opening from '../../content/cutscenes/opening.json';
 import { answer, answerText, createChallenge, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
 import { areaSpec, ELEMENTS, elementSpec, FOES, ITEMS, STORY, type TalkLine } from '../core/hush/content';
 import { createWorld, dropLoot, heal, placeProps, releaseUltimate, step, TPS, type GameEvent, type HeroInfo, type World } from '../core/hush/engine';
-import { addToBag, breakDown, buyPotion, chestLoot, heroStats, monsterLoot, nameOf, sell, takeOff, upgrade, wear, type Loot } from '../core/hush/loot';
+import { addToBag, breakDown, buyPotion, chestLoot, claimChest, heroStats, monsterLoot, nameOf, sell, takeOff, upgrade, wear, type Loot } from '../core/hush/loot';
 import { buildArea, centre, TILE } from '../core/hush/map';
 import { activeRanks, advanceStory, allTrue, flagOf, gainXp, has, isOpen, newSave, noteTopic, setFlag, unlockSkill, upgradeSkill, weakTopics, type HushSave } from '../core/hush/save';
 import type { Element, Item, Prop, SkillKey, Step } from '../core/hush/types';
@@ -11,6 +11,7 @@ import type { Progress } from '../core/learning/progress';
 import type { Concept } from '../core/learning/types';
 import { nextArenaQuestion, type ArenaItem } from '../core/questions/arena';
 import { shuffle } from '../core/questions/build';
+import type { Question } from '../core/questions/types';
 import { HushScene } from '../game/hush/scene';
 import { playCutscene } from '../ui/cutscene';
 import { bagScreen, chapterCard, createHero, creditsScreen, endingScreen, fallenScreen, hushHud, mapScreen, markOf, pauseHush, portraitOf, rewardScreen, skillFound, skillsScreen, T, talkedTo, type AskKind, type Mark, type Panel } from '../ui/hush';
@@ -104,6 +105,7 @@ export function createHush(d: Deps) {
   function promptOf(p: Prop) {
     if (p.type === 'camp' && isDone(p)) return T.rest;
     if (p.type === 'captive' && isDone(p)) return T.uses.npc!;
+    if (p.type === 'chest' && save.held?.[`${area().id}/${p.id}`]) return T.take;
     return T.uses[p.type] ?? 'Look';
   }
 
@@ -258,7 +260,13 @@ export function createHush(d: Deps) {
   }
 
   /* ---- English ---- */
-  function pickQuestion(only?: string) {
+  function pickQuestion(only?: string, unsure?: Question) {
+    if (unsure) {
+      // The model answer was just shown, so the guided question is another exercise of the same topic.
+      const met = unsure.id.replace(/:type$/, '');
+      const guided = nextArenaQuestion(d.pool, progress, d.rng, { typed: false, only: (q) => !q.typed && q.conceptId === unsure.conceptId && q.id !== met });
+      return { question: guided, topic: unsure.conceptId };
+    }
     const weak = weakTopics(save);
     const useWeak = !only && weak.length > 0 && d.rng() < 0.4;
     const chapter = STORY.steps[save.step]?.chapter ?? 3;
@@ -268,15 +276,19 @@ export function createHush(d: Deps) {
   }
 
   /**
-   * Asks until it is right, or until the player leaves. A miss shows the answer and
+   * Asks until an answer is checked and right, or until the player leaves. An answer the game
+   * cannot judge is not a mistake, but it opens nothing: one guided question decides. A miss shows the answer and
    * offers the short lesson, and nothing is lost. The Ultimate asks once, with a clock.
    */
   async function ask(kind: AskKind): Promise<Challenge | null> {
     let only: string | undefined;
+    let unsure: Question | undefined;
     for (;;) {
-      const { question, topic } = pickQuestion(only);
+      const { question, topic } = pickQuestion(only, unsure);
       const concept = d.concepts.find((c) => c.id === topic && c.lesson.length > 0);
-      let c = createChallenge(question);
+      // The question that decides after an ungraded answer comes with its hint.
+      let c = unsure ? showHint(createChallenge(question)) : createChallenge(question);
+      unsure = undefined;
       asking = c;
       let draft = '';
       const timed = kind === 'ultimate';
@@ -287,10 +299,10 @@ export function createHush(d: Deps) {
           c = asking = next;
           if (ended) {
             clock = null;
-            const right = c.result!.correct;
+            const { correct: right, review } = c.result!;
             // Time running out alone says nothing about English.
-            if (!c.result!.timeUp || c.wrongPicks.length || c.wrongTexts.length) { d.study.recordArena(c); if (!c.result!.review) noteTopic(save, topic, right); }
-            if (right) screen.good(); else screen.bad();
+            if (!c.result!.timeUp || c.wrongPicks.length || c.wrongTexts.length) { d.study.recordArena(c); if (!review) noteTopic(save, topic, right); }
+            if (right || review) screen.good(); else screen.bad();
           }
           render();
         };
@@ -299,7 +311,7 @@ export function createHush(d: Deps) {
             answer: (given) => set(typeof given === 'string' ? answerText(c, given) : answer(c, given)),
             draft: (text) => { draft = text; }, hint: () => set(showHint(c)), done: () => done('done'),
           }, {
-            title: T.ask[kind], good: T.good[kind], missed: T.missed, done: T.done[kind], again: T.again, timed,
+            title: T.ask[kind], good: T.good[kind], missed: T.missed, done: T.done[kind], again: T.again, unsure: T.unsure, unsureVi: T.unsureVi, timed,
             lesson: !timed && concept ? () => done('lesson') : undefined, ...(timed ? {} : { leave: () => done('leave') }),
           }));
           if (timed) showSecondsLeft(d.layer, Math.ceil((clock?.left ?? 0) / TPS), seconds);
@@ -312,6 +324,7 @@ export function createHush(d: Deps) {
       if (out === 'lesson') { await d.study.lesson(concept!, true); only = topic; continue; }
       if (timed || c.result?.correct) return c;
       only = undefined;
+      if (c.result?.review) unsure = question;
     }
   }
   let asking: Challenge | null = null;
@@ -379,15 +392,15 @@ export function createHush(d: Deps) {
     }
     if (p.type === 'door') { await hold(async () => { if (await ask('door')) { setFlag(save, flagOf(a, p)); reward(15); } }); return refresh(); }
     if (p.type === 'chest') {
+      if (isDone(p)) return;
       await hold(async () => {
-        if (!(await ask('chest'))) return;
-        setFlag(save, flagOf(a, p));
-        const loot = chestLoot(ITEMS, Math.max(save.level, area().level), save.nextUid++, d.rng);
-        let note: string | null = null;
-        if ('item' in loot) { if (!addToBag(save, loot.item)) { note = T.bagFull; dropLoot(world!, h.x, h.y + 6, loot); } }
-        else if ('potions' in loot) save.potions = Math.min(ITEMS.potion.max, save.potions + loot.potions);
-        else save.coins += loot.coins;
-        reward(15);
+        const kept = save.held?.[`${a}/${p.id}`];
+        // An item that did not fit was already earned: no second question, no second XP.
+        if (!kept && !(await ask('chest'))) return;
+        const loot: Loot = kept ? { item: kept } : chestLoot(ITEMS, Math.max(save.level, area().level), save.nextUid++, d.rng);
+        const note = claimChest(save, ITEMS, `${a}/${p.id}`, loot) === 'held' ? T.bagFull : null;
+        if (!kept) reward(15);
+        // Saved before it is shown, so closing the page here loses nothing.
         refresh();
         await wait<void>((done) => screen.show(rewardScreen(loot, note, () => done())));
       });

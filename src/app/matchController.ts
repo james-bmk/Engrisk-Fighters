@@ -101,7 +101,7 @@ export class MatchController {
 
   private settle(next: Challenge) {
     this.challenge = next;
-    if (next.result) this.practised.push({ question: next.question, correct: next.result.correct });
+    if (next.result) this.practised.push({ question: next.question, correct: next.result.correct || next.result.review === true });
   }
 
   /** Closes a finished challenge and lets the Ultimate play. */

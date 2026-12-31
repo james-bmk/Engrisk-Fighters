@@ -7,6 +7,7 @@
 - Túi đồ 24 ô, 4 ô mặc, 15 món, 3 độ hiếm, 6 khả năng đặc biệt. Quái rớt đồ 10%. Rương luôn có quà: 50% trang bị, 50% xu hoặc bình máu.
 - Mở rương, cứu dân làng, mở cửa rune và dùng Ultimate đều cần tiếng Anh. Câu hỏi lấy từ mọi chủ điểm trong cả ba chapter, chapter sau có nhiều câu tự gõ hơn.
 - Trả lời sai ở rương: xem đáp án, đọc lại bài nếu muốn, rồi thử câu khác, không mất gì. Ultimate vẫn có đồng hồ 30 giây và phản đòn khi hết giờ.
+- QA của PR 9: câu tự gõ mà game chưa chấm được không mở rương, cửa hay cứu người nữa, em trả lời thêm một câu chọn đáp án có gợi ý. Túi đầy thì món đồ nằm lại trong rương và được lưu, không mất khi tải lại trang.
 - Lửa trại để hồi máu, đầy lại 3 bình máu và đi nhanh giữa các nơi. Thua thì tỉnh lại ở lửa trại, không mất gì. Thua hai lần liên tiếp thì quái đánh nhẹ hơn.
 
 ## 0.5.0 (chờ duyệt)

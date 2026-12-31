@@ -197,7 +197,8 @@ async function start() {
         else controller?.answer(given);
         const result = controller?.challenge?.result;
         if (result) study.recordArena(controller!.challenge!);
-        sound.beep(result?.correct ? 660 : 300, 160, 'square', result?.correct ? 990 : 260);
+        const fine = result?.correct || result?.review;
+        sound.beep(fine ? 660 : 300, 160, 'square', fine ? 990 : 260);
         renderChallenge();
       },
       draft(text) { draft = text; },

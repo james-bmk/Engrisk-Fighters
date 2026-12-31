@@ -72,6 +72,21 @@ export function addToBag(save: HushSave, item: Item): boolean {
   save.bag.push(item);
   return true;
 }
+/**
+ * Gives what a solved chest holds, once. With a full bag the item stays in the chest, saved
+ * with the game, and the chest stays closed until there is room.
+ */
+export function claimChest(save: HushSave, data: ItemData, chest: string, loot: Loot): 'given' | 'held' | 'empty' {
+  const flag = `chest:${chest}`;
+  if (save.flags.includes(flag)) return 'empty';
+  if ('item' in loot) {
+    if (!addToBag(save, loot.item)) { save.held = { ...save.held, [chest]: loot.item }; return 'held'; }
+  } else if ('potions' in loot) save.potions = Math.min(data.potion.max, save.potions + loot.potions);
+  else save.coins += loot.coins;
+  if (save.held) delete save.held[chest];
+  save.flags.push(flag);
+  return 'given';
+}
 /** Wears an item. What was worn before goes back into its place in the bag. */
 export function wear(save: HushSave, data: ItemData, uid: number) {
   const i = at(save, uid);

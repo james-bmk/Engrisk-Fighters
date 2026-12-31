@@ -106,7 +106,32 @@ describe('Arena questions', () => {
     const twice = answerText(once, 'I is going to clean my room tomorrow');
     expect(twice.result).toBeNull();
     expect(answerText(twice, 'I going to clean my room tomorrow').result).toEqual({ correct: false, power: POWER.missed });
-    expect(answerText(c, 'Tomorrow is the day when I am going to clean my room').result).toMatchObject({ correct: true, review: true });
+    expect(answerText(c, 'Tomorrow is the day when I am going to clean my room').result).toEqual({ correct: false, power: POWER.withHint, review: true });
+  });
+
+  const NONSENSE = ['banana banana banana', 'asdf qwer zxcv', 'I like pizza', 'yes', 'hello my friend 123', 'I do not know'];
+  it('never counts a nonsense answer as right, whatever the question', () => {
+    let ungraded = 0;
+    for (const item of pool().filter((i) => i.typed)) for (const text of NONSENSE) {
+      const { result } = answerText(createChallenge(item.make()), text);
+      expect(result?.correct ?? false, `${item.id}: ${text}`).toBe(false);
+      if (result) { expect(result.review, `${item.id}: ${text}`).toBe(true); ungraded++; }
+    }
+    // Some of them cannot be judged. That is why "ungraded" must not mean "right".
+    expect(ungraded).toBeGreaterThan(0);
+  });
+
+  it('does not call another good sentence a mistake: no try is lost and the Ultimate keeps its power', () => {
+    const c = answerText(createChallenge(pool().find((i) => i.id === 'gt-a3:type')!.make()), 'Tomorrow is the day when I am going to clean my room');
+    expect(c).toMatchObject({ wrongTexts: [], result: { review: true, power: POWER.withHint } });
+  });
+
+  it('has a guided question for every typed one: Multiple Choice, same topic, another exercise', () => {
+    const p = pool();
+    for (const item of p.filter((i) => i.typed)) {
+      const others = p.filter((q) => !q.typed && q.conceptId === item.conceptId && q.id !== item.id.replace(/:type$/, ''));
+      expect(others.length, item.id).toBeGreaterThan(1);
+    }
   });
 
   it('starts with topics learned in the Dojo, and remembers after closing the page', () => {

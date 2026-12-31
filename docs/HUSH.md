@@ -35,6 +35,9 @@ Trong `ending`, câu đầu tiên của `options` là câu đúng; game tự xá
 - Mức Easy: quái đánh 60%. Normal 100%. Hard 140%. Đổi trong màn tạm dừng.
 - Các con số này chỉ được chỉnh bằng người chơi giả lập, chưa có học sinh nào thử.
 
+## Câu trả lời game chưa chấm được
+Khi em viết một câu lạ, game không tính là sai nhưng cũng không mở rương, cửa hay cứu người. Em trả lời thêm một câu chọn đáp án cùng chủ điểm, có sẵn gợi ý. Với Ultimate, câu lạ vẫn cho 80% sức mạnh như ở Boss Arena.
+
 ## Danh sách chơi thử
 1. Bấm nút đỏ **HUSH: THE VOICE THIEF**. Xem mở đầu, chọn hệ, gõ tên.
 2. Đi theo mũi tên vàng tới lửa trại, bấm E.

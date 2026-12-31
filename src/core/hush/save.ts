@@ -23,6 +23,8 @@ export interface HushSave {
   equip: Record<Slot, Item | null>;
   bag: Item[];
   nextUid: number;
+  /** Items still inside chests that were solved with a full bag, by "area/chest". Older saves have none. */
+  held?: Record<string, Item>;
   /** Everything that happened once: "chest:v1", "boss:kai", "free:mia"... */
   flags: string[];
   step: number;

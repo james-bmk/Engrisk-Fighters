@@ -62,6 +62,8 @@ export interface ChallengeWords {
   /** After a right answer, and after a missed one. */
   good: string; missed: string;
   done: string; again: string;
+  /** When the game cannot judge the answer, and one more question decides. */
+  unsure: string; unsureVi: string;
   timed: boolean;
   lesson?: (() => void) | undefined;
   leave?: () => void;
@@ -107,14 +109,14 @@ export function challengeScreen(c: Challenge, draft: string, actions: ChallengeA
   if (c.note && !result) card.append(el('p', { className: 'note', testid: 'note', lang: 'vi' }, c.note));
   if (c.hintShown && !result) card.append(el('p', { className: 'hint', testid: 'hint' }, `${S.hintLabel}: ${question.hint}`));
   if (result) {
-    const praise = words && !words.timed && !result.review ? (result.correct ? words.good : words.missed) : result.timeUp ? S.timeUp : result.review ? S.cannotJudge : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
+    const praise = words && !words.timed ? (result.review ? words.unsure : result.correct ? words.good : words.missed) : result.timeUp ? S.timeUp : result.review ? S.cannotJudge : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
       el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp || (words && !words.timed) ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
       ...(c.text && !result.timeUp ? [el('p', {}, `${S.yourAnswer}: ${c.text}`)] : []),
       el('p', {}, `${S.answerIs}: ${question.options[question.answerIndex]}`),
-      el('p', { className: 'hint', lang: 'vi' }, result.review ? S.cannotJudgeVi : question.explanation),
+      el('p', { className: 'hint', lang: 'vi' }, result.review ? (words && !words.timed ? words.unsureVi : S.cannotJudgeVi) : question.explanation),
       el('div', { className: 'row' },
-        ...(words?.lesson && !result.correct ? [button(S.readLesson, words.lesson, 'read-lesson', 'small')] : []),
+        ...(words?.lesson && !result.correct && !result.review ? [button(S.readLesson, words.lesson, 'read-lesson', 'small')] : []),
         button(words && !words.timed ? (result.correct ? words.done : words.again) : result.timeUp ? S.brace : S.unleash, actions.done, 'unleash', 'primary')),
     );
   } else {

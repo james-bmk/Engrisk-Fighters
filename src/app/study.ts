@@ -155,9 +155,9 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
     const wrong = question.typed ? wrongTexts : wrongPicks.map((i) => question.options[i]!);
     progress.answers.push({
       id: newId(), exerciseId: e.id, version: e.version, conceptId: concept.id, type: e.type, stage: e.stage,
-      answer: !result.correct ? wrong.at(-1) ?? '' : question.typed ? text.trim() : e.answers[0]!, wrong,
+      answer: !result.correct && !result.review ? wrong.at(-1) ?? '' : question.typed ? text.trim() : e.answers[0]!, wrong,
       verdict: result.review ? 'review' : result.correct ? 'correct' : 'incorrect',
-      support: !result.correct ? 'revealed' : wrong.length ? 'retry' : result.power === 1 || (result.review && !hintShown) ? 'independent' : 'hint', at: Date.now(),
+      support: !result.correct && !result.review ? 'revealed' : wrong.length ? 'retry' : result.power === 1 || (result.review && !hintShown) ? 'independent' : 'hint', at: Date.now(),
     });
     save();
   }

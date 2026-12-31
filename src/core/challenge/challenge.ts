@@ -11,7 +11,10 @@ export interface Challenge {
   wrongTexts: string[];
   text: string;
   note: string;
-  /** null while the learner is still answering. */
+  /**
+   * null while the learner is still answering. `correct` means the game checked the answer and it is right.
+   * `review` means the game cannot judge it: not wrong, but not shown to be right either.
+   */
   result: { correct: boolean; power: number; timeUp?: true; review?: true } | null;
 }
 
@@ -50,7 +53,7 @@ export function answerText(c: Challenge, text: string): Challenge {
   const { verdict, feedback } = grade(typed.exercise, typed.checks, text);
   const next = { ...c, text, note: feedback };
   if (verdict === 'retype') return next;
-  if (verdict === 'review') return { ...next, result: { correct: true, power: POWER.withHint, review: true } };
+  if (verdict === 'review') return { ...next, result: { correct: false, power: POWER.withHint, review: true } };
   if (verdict === 'correct') return { ...next, result: { correct: true, power: c.hintShown ? POWER.withHint : POWER.firstTry } };
   const wrongTexts = [...c.wrongTexts, text.trim()];
   if (wrongTexts.length >= TYPED_TRIES) return { ...next, wrongTexts, result: { correct: false, power: POWER.missed } };

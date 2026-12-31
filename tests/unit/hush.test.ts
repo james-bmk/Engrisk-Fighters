@@ -2,9 +2,9 @@ import { describe, expect, test } from 'vitest';
 import { createRng } from '../../src/core/ai/ai';
 import { areaSpec, ELEMENTS, FOES, ITEMS, STORY, WORLD } from '../../src/core/hush/content';
 import { advantage, createWorld, ENERGY, placeProps, releaseUltimate, spawnFoe, step, type GameEvent, type Input, type World } from '../../src/core/hush/engine';
-import { addToBag, BAG_SIZE, breakDown, chestLoot, heroStats, monsterLoot, rollItem, sell, statOf, upgrade, wear } from '../../src/core/hush/loot';
+import { addToBag, BAG_SIZE, breakDown, chestLoot, claimChest, heroStats, monsterLoot, rollItem, sell, statOf, upgrade, wear } from '../../src/core/hush/loot';
 import { blockedTiles, buildArea, centre, reachable, TILE, WALKABLE } from '../../src/core/hush/map';
-import { activeRanks, advanceStory, allTrue, flagOf, gainXp, isOpen, isTrue, newSave, setFlag, unlockSkill, upgradeSkill, weakTopics, noteTopic, xpToNext } from '../../src/core/hush/save';
+import { activeRanks, advanceStory, allTrue, flagOf, gainXp, isOpen, isTrue, newSave, setFlag, unlockSkill, upgradeSkill, weakTopics, noteTopic, xpToNext, type HushSave } from '../../src/core/hush/save';
 import type { AreaSpec, Element, Prop, SkillKey } from '../../src/core/hush/types';
 
 const FLAT: AreaSpec = { id: 'flat', name: '', vi: '', theme: 'cave', chapter: 1, level: 1, w: 30, h: 30, fill: '_', ops: [], props: [] };
@@ -101,6 +101,36 @@ describe('world', () => {
     expect([save.ranks, activeRanks(save).u]).toEqual([{ i: 1, o: 1, p: 1, u: 1 }, 0]);
     setFlag(save, 'ultimate:back');
     expect(activeRanks(save).u).toBe(1);
+  });
+});
+
+describe('chests', () => {
+  const item = (uid: number) => rollItem(ITEMS, 3, uid, createRng(uid));
+  const reload = (save: HushSave): HushSave => JSON.parse(JSON.stringify(save));
+  test('with a full bag the item waits in the chest, also after reloading, and is given once', () => {
+    let save = newSave('A', 'fire');
+    for (let i = 1; i <= BAG_SIZE; i++) save.bag.push(item(i));
+    const prize = item(99);
+    expect(claimChest(save, ITEMS, 'village/v1', { item: prize })).toBe('held');
+    expect(save.flags).not.toContain('chest:village/v1');
+    save = reload(save);
+    expect(save.held).toEqual({ 'village/v1': prize });
+    // Trying again while the bag is still full changes nothing.
+    expect(claimChest(save, ITEMS, 'village/v1', { item: save.held!['village/v1']! })).toBe('held');
+    expect(save.bag).toHaveLength(BAG_SIZE);
+    sell(save, 1);
+    expect(claimChest(save, ITEMS, 'village/v1', { item: save.held!['village/v1']! })).toBe('given');
+    save = reload(save);
+    expect([save.held, save.bag.filter((i) => i.uid === 99).length, save.flags.filter((f) => f === 'chest:village/v1').length]).toEqual([{}, 1, 1]);
+    expect(claimChest(save, ITEMS, 'village/v1', { item: prize })).toBe('empty');
+    expect(save.bag.filter((i) => i.uid === 99)).toHaveLength(1);
+  });
+  test('chests are kept apart, and a save from before this rule still works', () => {
+    const save = newSave('A', 'fire');
+    expect('held' in save).toBe(false);
+    expect(claimChest(save, ITEMS, 'village/v1', { coins: 30 })).toBe('given');
+    expect(claimChest(save, ITEMS, 'mine/c1', { potions: 2 })).toBe('given');
+    expect([save.coins, save.potions, save.flags]).toEqual([30, 5, ['chest:village/v1', 'chest:mine/c1']]);
   });
 });
 

@@ -18,7 +18,7 @@ export async function playHush(o: BotOptions): Promise<any> {
   const id = (name: string) => document.querySelector<HTMLButtonElement>(`#game [data-testid="${name}"], [data-testid="${name}"]`);
   const rest = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
   const log: string[] = [];
-  const stats = { deaths: 0, asked: 0, missed: 0, typed: 0, ticks: 0, chests: 0 };
+  const stats = { deaths: 0, asked: 0, missed: 0, typed: 0, ticks: 0, chests: 0, draws: 0 };
   let last = '';
   const note = (text: string) => { if (text !== last) { last = text; log.push(`${Math.round(stats.ticks / 60)}s ${text}`); } };
 
@@ -55,9 +55,10 @@ export async function playHush(o: BotOptions): Promise<any> {
   let skip = new Set<string>();
   const fixed = new Set<string>();
   let turn = 0;
+  const draw = async () => { stats.draws++; await rest(); };
   while (Date.now() < end) {
     // Drawing is the slow part without a graphics card, so the page draws only now and then.
-    if (hush.busy() || ++turn % 12 === 0) await rest(); else await Promise.resolve();
+    if (hush.busy() || ++turn % 12 === 0) await draw(); else await Promise.resolve();
     const save = hush.save();
     if (id('the-end')) { id('stay')!.click(); await rest(); return { over: 'ending', log, stats, save: hush.save() }; }
     if (save.flags.includes(o.until)) return { over: o.until, log, stats, save };
@@ -135,7 +136,7 @@ export async function playHush(o: BotOptions): Promise<any> {
       if (d < 90 && plan) for (const k of ['KeyI', 'KeyO', 'KeyP', 'KeyU']) press(k);
     } else {
       const shown = new Set<string>(hush.shown());
-      const list = area.props.filter((p: any) => shown.has(p.id) && !skip.has(p.id) && (['sign', 'shop'].includes(p.type) ? false : !hush.done(p.id)) && ['captive', 'chest', 'camp', 'shrine', 'stone', 'key', 'crystal', 'foes', 'boss', 'door'].includes(p.type) && !(p.type === 'door' && (p.lock === 'key' ? save.keys < 1 : p.lock !== 'rune' || p.needs?.some((n: string) => !save.flags.includes(n)))));
+      const list = area.props.filter((p: any) => shown.has(p.id) && !skip.has(p.id) && (['sign', 'shop'].includes(p.type) || (p.type === 'chest' && save.bag.length >= 24) ? false : !hush.done(p.id)) && ['captive', 'chest', 'camp', 'shrine', 'stone', 'key', 'crystal', 'foes', 'boss', 'door'].includes(p.type) && !(p.type === 'door' && (p.lock === 'key' ? save.keys < 1 : p.lock !== 'rune' || p.needs?.some((n: string) => !save.flags.includes(n)))));
       const goal = area.props.find((p: any) => p.id === hush.goal());
       const ways = list.map((p: any) => ({ p, steps: toProp(w, p) })).filter((x: any) => x.steps).sort((a: any, b: any) => a.steps.length - b.steps.length);
       const goalWay = goal && toProp(w, goal);
