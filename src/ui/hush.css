@@ -38,3 +38,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .map-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-self: stretch; } .map-picture { display: flex; flex-direction: column; align-items: center; gap: 6px; } .map-picture canvas { image-rendering: pixelated; box-shadow: 0 0 0 3px var(--edge); } .map-layout .branch { gap: 7px; } .map-layout .branch button { text-align: left; font-size: 15px; padding: 5px 12px 8px; }
 .reward { width: 480px; } .found { display: flex; align-items: center; gap: 20px; } .found h1 { margin: 0; text-align: left; color: var(--tone); }
 .ending { width: 860px; } .ending .option { align-self: stretch; margin: 0; }
+.hush-goal p.side { color: #b8ff9f; font-size: 14px; font-weight: 500; margin-top: 5px; }
+.quest-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; } .quest-list .quest { min-height: 72px; padding: 7px 12px; } .quest-list p { text-align: left; font-size: 15px; line-height: 1.2; } .quest-list .vi { font-size: 14px; }
+.quest-list .ready { box-shadow: inset 0 0 0 2px #8ff09a; } .quest-list .done h2, .quest-list .done p { color: var(--gold); } .quest-list .new { opacity: 0.65; }
+.tell { width: 700px; } .tell .option { align-self: stretch; margin: 0; }

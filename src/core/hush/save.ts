@@ -25,6 +25,8 @@ export interface HushSave {
   nextUid: number;
   /** Items still inside chests that were solved with a full bag, by "area/chest". Older saves have none. */
   held?: Record<string, Item>;
+  /** Side quests that were accepted, with the monsters beaten for them. Older saves have none. */
+  quests?: Record<string, number>;
   /** Everything that happened once: "chest:v1", "boss:kai", "free:mia"... */
   flags: string[];
   step: number;

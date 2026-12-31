@@ -76,7 +76,7 @@ export interface HeroStats { maxHp: number; damage: number; skill: number; armor
 /** Anything placed in an area. x and y are tiles. */
 export interface Prop {
   id: string;
-  type: 'camp' | 'chest' | 'foes' | 'boss' | 'npc' | 'captive' | 'shrine' | 'stone' | 'door' | 'crystal' | 'key' | 'exit' | 'sign' | 'shop' | 'house' | 'lamp' | 'statue';
+  type: 'camp' | 'chest' | 'foes' | 'boss' | 'npc' | 'captive' | 'shrine' | 'stone' | 'door' | 'crystal' | 'key' | 'exit' | 'sign' | 'shop' | 'house' | 'lamp' | 'statue' | 'find';
   x: number; y: number; w?: number; h?: number;
   /** foes: which monster and how many. boss: which boss. */
   foe?: string; count?: number; group?: string;
@@ -91,6 +91,8 @@ export interface Prop {
   to?: string; at?: string;
   skill?: SkillKey;
   name?: string; look?: string; talk?: string;
+  /** find: the side quest it belongs to. It is there only while the quest runs. */
+  quest?: string;
 }
 export type Op =
   | ['rect', string, number, number, number, number]
@@ -114,4 +116,18 @@ export interface Step {
   /** Also when it begins: a skill that wakes up, and flags that become true. */
   gives?: SkillKey;
   sets?: string[];
+}
+
+/** A side quest. Places are written "area/prop". */
+export interface Quest {
+  id: string; chapter: number; giver: string; name: string; vi: string; goal: string; goalVi: string;
+  target: { foe: string; count: number } | { find: number } | { clear: string; at: string } | { to: string };
+  /** Asks one English question at the end. Quests that already need careful reading do not. */
+  ask: boolean;
+  reward: { xp: number; coins: number; dust?: number; item?: boolean };
+  start: Line[]; busy: Line[]; end: Line[];
+  /** Said after the quest: English, Vietnamese. */
+  after: [string, string];
+  /** For a message: what was it? The first option is right. */
+  tell?: { ask: string; options: string[]; why: string; heard: Line[] };
 }

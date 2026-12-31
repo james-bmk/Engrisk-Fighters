@@ -1,8 +1,9 @@
 import './hush.css';
-import { ELEMENTS, FOES, ITEMS, STORY, WORLD, areaSpec, elementSpec, type EndingLine } from '../core/hush/content';
+import { ELEMENTS, FOES, ITEMS, QUESTS, STORY, WORLD, areaSpec, elementSpec, type EndingLine, type Quest } from '../core/hush/content';
 import { cooldownTicks, ENERGY, type Foe, type HeroInfo, type World } from '../core/hush/engine';
 import { BAG_SIZE, baseOf, dustOf, heroStats, MAX_PLUS, nameOf, sellPrice, statOf, upgradeCost, type Loot } from '../core/hush/loot';
 import { TILE, type Area } from '../core/hush/map';
+import { questCount, questState } from '../core/hush/quests';
 import { activeRanks, has, MAX_RANK, xpToNext, type HushSave, type Level } from '../core/hush/save';
 import { SKILL_KEYS, SLOTS, type Element, type Item, type Prop, type SkillKey, type Slot, type StatKey } from '../core/hush/types';
 import { VILLAGERS, villager } from '../game/cutscene/cast';
@@ -16,7 +17,7 @@ import { button } from './study';
 export const T = {
   chapter: 'CHAPTER', goal: 'GOAL', level: 'Level', back: 'Back', close: 'Close (Esc)', next: 'Continue (Enter)',
   choose: 'Choose your element', chooseVi: 'Chọn một hệ. Em sẽ dùng hệ này trong cả cuộc phiêu lưu.', name: 'Your name', start: 'Begin the adventure', strong: 'Strong against',
-  bag: 'Bag (B)', skills: 'Skills (T)', map: 'Map (M)', wearing: 'Wearing', empty: 'Empty', slots: { weapon: 'Weapon', armor: 'Armor', boots: 'Boots', charm: 'Charm' } as Record<Slot, string>,
+  bag: 'Bag (B)', skills: 'Skills (T)', map: 'Map (M)', quests: 'Quests (Q)', questsVi: 'Tìm người có dấu ! trên đầu. Dấu vàng: có việc cần nhờ em. Dấu xanh: quay lại nhận quà.', questDone: 'Done', questReady: 'Go back to', questNew: (area: string) => `Somebody needs help: ${area}`, questOpen: 'New quest', questBag: 'Make room in your bag first. Then come back!', questBagVi: 'Túi đang đầy. Em mở túi (B), bán hoặc phá bớt đồ rồi quay lại nhận quà nhé.', wearing: 'Wearing', empty: 'Empty', slots: { weapon: 'Weapon', armor: 'Armor', boots: 'Boots', charm: 'Charm' } as Record<Slot, string>,
   wear: 'Wear', off: 'Take off', breakIt: (n: number) => `Break: +${n} dust`, sell: (n: number) => `Sell: +${n} coins`, plus: (n: number) => `Upgrade: ${n} dust`, sure: 'Press again',
   bagEmpty: 'Your bag is empty. Beat monsters and open chests!', pick: 'Choose an item to see more.', now: 'Now', drink: 'Drink (R)',
   points: (n: number) => `${n} skill ${n === 1 ? 'point' : 'points'}`, rank: 'Rank', locked: 'Not found yet', improve: 'Improve', stolen: 'Stolen!',
@@ -25,14 +26,14 @@ export const T = {
   travel: 'Travel to a campfire', travelVi: 'Bấm vào một lửa trại đã thắp để tới đó.', noFires: 'Light a campfire first.',
   won: 'You found', bagFull: 'Your bag is full. The chest keeps it for you.', bagFullVi: 'Em mở túi (B), bán hoặc phá bớt đồ, rồi quay lại lấy. Không cần trả lời lại.', take: 'Take your item', newSkill: 'NEW SKILL', press: 'Press',
   paused: 'PAUSED', resume: 'Resume', menu: 'Main Menu', restart: 'Start a new adventure', restartSure: 'Press again: this deletes the old one', difficulty: 'Monsters', levels: { easy: 'Easy', normal: 'Normal', hard: 'Hard' } as Record<Level, string>,
-  help: 'WASD walk · J attack · K block · L roll · I O P skills · U Ultimate · E open, talk · R potion · B bag · T skills · M map · Esc pause',
+  help: 'WASD walk · J attack · K block · L roll · I O P skills · U Ultimate · E open, talk · R potion · B bag · T skills · M map · Q quests · Esc pause',
   fell: 'You fell...', softerVi: 'Lần này quái đánh nhẹ hơn một chút. Em thử lại nhé!', fellVi: 'Không sao cả! Em tỉnh lại bên lửa trại và không mất gì.', wake: 'Get up (Enter)',
   theEnd: 'THE END', stats: (s: HushSave) => `${T.level} ${s.level}  ·  ${s.kills} monsters beaten  ·  ${s.flags.filter((f) => f.startsWith('chest:')).length} chests opened`, stay: 'Keep exploring', other: { destroy: 'There is another ending: what if you give him his name back?', name: 'There is another ending: what if you destroy the mask?' }, otherAsk: 'See the other ending',
-  uses: { chest: 'Open', npc: 'Talk', captive: 'Give the voice back', shrine: 'Touch', stone: 'Read', sign: 'Read', shop: 'Shop', camp: 'Light the fire', key: 'Take the key', door: 'Open' } as Partial<Record<Prop['type'], string>>, rest: 'Rest', opened: 'Empty chest',
-  ask: { chest: 'The chest asks you...', captive: 'Find the right words', door: 'The stone asks you...', ultimate: 'ULTIMATE! Use your English' },
-  good: { chest: 'Right! The chest opens!', captive: 'Right! The voice comes back!', door: 'Right! The door opens!', ultimate: '' },
+  uses: { chest: 'Open', npc: 'Talk', captive: 'Give the voice back', shrine: 'Touch', stone: 'Read', sign: 'Read', shop: 'Shop', camp: 'Light the fire', key: 'Take the key', door: 'Open', find: 'Look' } as Partial<Record<Prop['type'], string>>, rest: 'Rest', opened: 'Empty chest',
+  ask: { chest: 'The chest asks you...', captive: 'Find the right words', door: 'The stone asks you...', quest: 'One question before your reward', ultimate: 'ULTIMATE! Use your English' },
+  good: { chest: 'Right! The chest opens!', captive: 'Right! The voice comes back!', door: 'Right! The door opens!', quest: 'Right! Here is your reward!', ultimate: '' },
   unsure: 'Interesting! One more question to be sure.', unsureVi: 'Game chưa chắc câu của em đúng hay sai, nên không tính là sai. Em chọn đáp án cho một câu nữa để đi tiếp nhé.',
-  missed: 'Good try! Look at the answer, then try another one.', again: 'Another question (Enter)', done: { chest: 'Open it! (Enter)', captive: 'Listen (Enter)', door: 'Go on (Enter)', ultimate: '' },
+  missed: 'Good try! Look at the answer, then try another one.', again: 'Another question (Enter)', done: { chest: 'Open it! (Enter)', captive: 'Listen (Enter)', door: 'Go on (Enter)', quest: 'Take it (Enter)', ultimate: '' },
 };
 export type AskKind = keyof typeof T.ask;
 
@@ -48,6 +49,8 @@ export function portraitOf(who: string, hero: Element): Canvas {
   const people: Record<string, () => [Canvas, string]> = {
     Kai: () => [kaiFrames(false).down0!, '#1f5a58'], 'Masked Kai': () => [kaiFrames(true).down0!, '#2a1d4d'],
     Mia: () => [villager(VILLAGERS[1]!), '#24506b'], 'Grandpa Ben': () => [villager(VILLAGERS[2]!), '#3a2b5e'], Lily: () => [villager(VILLAGERS[3]!), '#24506b'], Penny: () => [villager(VILLAGERS[3]!), '#5e3a2b'],
+    'Farmer Tom': () => [villager(VILLAGERS[4]!), '#3f5a2b'], 'Ranger Ivy': () => [villager(VILLAGERS[1]!), '#2f5d3a'], Noah: () => [villager(VILLAGERS[0]!), '#24506b'], Sam: () => [villager(VILLAGERS[4]!), '#3a2b5e'],
+    'Captain Rosa': () => [villager(VILLAGERS[1]!), '#6b2f3a'], Max: () => [villager(VILLAGERS[0]!), '#5e4a2b'], Nina: () => [villager(VILLAGERS[3]!), '#3a4a7a'],
     Echo: () => [spirit(['#ffffff', '#a8f0ff', '#62b4dc'])[0]!, '#1c3560'], 'Bell Keeper': () => [foeFrames('bellkeeper')[0]!, '#33245c'], Hush: () => [foeFrames('hush')[0]!, '#1a1040'], Orin: () => [foeFrames('hush')[0]!, '#6b5a2a'],
   };
   const [picture, back] = people[who]?.() ?? [heroFrames(hero).down0!, '#5a2a4d'];
@@ -102,8 +105,8 @@ function itemCard(item: Item, compare: Item | null | undefined) {
 }
 
 export interface BagActions { select(uid: number | null): void; wear(uid: number): void; off(slot: Slot): void; breakDown(uid: number): void; sell(uid: number): void; upgrade(item: Item): void; drink(): void; buy(): void; tab(name: Panel): void; close(): void }
-export type Panel = 'bag' | 'skills' | 'map';
-const tabs = (now: Panel, save: HushSave, on: { tab(name: Panel): void; close(): void }) => el('header', {}, ...(['bag', 'skills', 'map'] as const).map((t) => button(`${T[t]}${t === 'skills' && save.points ? ` ●` : ''}`, () => on.tab(t), `tab-${t}`, t === now ? 'chip selected' : 'chip')),
+export type Panel = 'bag' | 'skills' | 'map' | 'quests';
+const tabs = (now: Panel, save: HushSave, on: { tab(name: Panel): void; close(): void }) => el('header', {}, ...(['bag', 'skills', 'map', 'quests'] as const).map((t) => button(`${T[t]}${t === 'skills' && save.points ? ` ●` : ''}`, () => on.tab(t), `tab-${t}`, t === now ? 'chip selected' : 'chip')),
   el('span', {}, `${save.name} · ${T.level} ${save.level}`), button(T.close, on.close, 'panel-close', 'chip'));
 
 const purse = (save: HushSave) => el('div', { className: 'purse' }, el('span', { testid: 'coins' }, `${save.coins} coins`), el('span', { testid: 'dust' }, `${save.dust} dust`), el('span', { testid: 'potions' }, `${save.potions} potions`));
@@ -156,8 +159,8 @@ export function mapPicture(area: Area, scale: number): Canvas {
   return canvas(area.w * scale, area.h * scale, (c) => area.grid.forEach((row, y) => row.forEach((t, x) => { c.fillStyle = MAP_COLORS[t] ?? '#000'; c.fillRect(x * scale, y * scale, scale, scale); })));
 }
 export interface Mark { x: number; y: number; color: string; size?: number }
-const PROP_COLORS: Partial<Record<Prop['type'], string>> = { camp: '#ff9a3d', chest: '#ffd166', shrine: '#d08cff', stone: '#8ff0ff', captive: '#ff8fa3', shop: '#ffffff', exit: '#7ff0d0', crystal: '#7ff5ff', key: '#ffd166' };
-export const markOf = (p: Prop, on: boolean): Mark | null => (PROP_COLORS[p.type] && !(on && ['chest', 'captive', 'stone', 'key', 'crystal'].includes(p.type)) ? { x: p.x + (p.w ?? 1) / 2, y: p.y + 0.5, color: PROP_COLORS[p.type]! } : null);
+const PROP_COLORS: Partial<Record<Prop['type'], string>> = { camp: '#ff9a3d', chest: '#ffd166', shrine: '#d08cff', stone: '#8ff0ff', captive: '#ff8fa3', shop: '#ffffff', exit: '#7ff0d0', crystal: '#7ff5ff', key: '#ffd166', find: '#b8ff9f' };
+export const markOf = (p: Prop, on: boolean): Mark | null => (PROP_COLORS[p.type] && !(on && ['chest', 'captive', 'stone', 'key', 'crystal', 'find'].includes(p.type)) ? { x: p.x + (p.w ?? 1) / 2, y: p.y + 0.5, color: PROP_COLORS[p.type]! } : null);
 
 export function mapScreen(save: HushSave, area: Area, marks: Mark[], canTravel: boolean, on: { travel(camp: string): void; tab(name: Panel): void; close(): void }) {
   const scale = Math.max(4, Math.floor(Math.min(520 / area.w, 372 / area.h)));
@@ -171,6 +174,26 @@ export function mapScreen(save: HushSave, area: Area, marks: Mark[], canTravel: 
         b.disabled = !canTravel;
         return b;
       })) : [el('p', { className: 'muted' }, T.noFires)]))));
+}
+
+/** All side quests. The ones not met yet only say where somebody is waiting. */
+export function questsScreen(save: HushSave, on: { tab(name: Panel): void; close(): void }) {
+  const done = QUESTS.filter((q) => questState(save, q) === 'done').length;
+  return el('div', { className: 'screen page hush-panel', testid: 'quests' }, tabs('quests', save, on), el('div', { className: 'row' }, el('b', { className: 'gold', testid: 'quest-count' }, `${done} / ${QUESTS.length}`), vi(T.questsVi)),
+    el('div', { className: 'quest-list' }, ...QUESTS.map((q) => {
+      const state = questState(save, q);
+      const [area, who] = q.giver.split('/') as [string, string];
+      const place = save.flags.includes(`been:${area}`) ? areaSpec(area).name : '???';
+      if (state === 'new') return el('section', { className: 'branch quest new', testid: `quest-${q.id}` }, el('h2', {}, '? ? ?'), el('p', {}, T.questNew(place)));
+      const [have, need] = questCount(save, q);
+      const giver = areaSpec(area).props.find((p) => p.id === who)!.name!;
+      return el('section', { className: `branch quest ${state}`, testid: `quest-${q.id}` }, el('h2', {}, q.name), el('p', {}, state === 'done' ? `★ ${T.questDone}` : state === 'ready' ? `${T.questReady} ${giver} (${place})` : `${q.goal}${need > 1 ? ` (${have}/${need})` : ''}`), ...(state === 'done' ? [] : [vi(q.goalVi)]));
+    })));
+}
+/** Passing on a message: which one did the hero hear? */
+export function tellScreen(q: Quest, order: number[], missed: boolean, pick: (option: number) => void) {
+  const { ask, options, why } = q.tell!;
+  return el('div', { className: 'screen dim', testid: 'tell' }, el('div', { className: 'window tell' }, el('div', { className: 'title' }, ask), ...order.map((i) => button(options[i]!, () => pick(i), `tell-${i}`, 'option')), ...(missed ? [vi(why)] : [])));
 }
 
 export function rewardScreen(loot: Loot, note: string | null, close: () => void) {
@@ -215,6 +238,7 @@ export function hushHud() {
   const goal = el('p', { testid: 'hush-goal' });
   const goalVi = el('small', { lang: 'vi' });
   const count = el('b', {});
+  const side = el('p', { className: 'side', testid: 'hush-side', hidden: true });
   const prompt = el('div', { className: 'use', testid: 'use', hidden: true });
   const toast = el('div', { className: 'toasts', testid: 'toasts' });
   const ready = el('div', { className: 'ultimate-prompt', testid: 'hush-ultimate', hidden: true }, 'Press U: ULTIMATE!');
@@ -226,7 +250,7 @@ export function hushHud() {
   const mini = el('canvas', { width: 132, height: 92 });
   const node = el('div', { className: 'hud hush-hud', hidden: true },
     el('div', { className: 'panel player' }, portrait, el('div', { className: 'bars' }, el('div', { className: 'who-line' }, name, hpText), el('div', { className: 'bar hp' }, hp), el('div', { className: 'bar energy', testid: 'hush-energy' }, energy), el('div', { className: 'bar xp' }, xp))),
-    items, ready, el('div', { className: 'hush-goal' }, mini, el('div', {}, count, goal, goalVi)), boss, toast, place, skills, prompt, el('div', { className: 'help' }, 'J attack   K block   L roll   E use   R potion   B bag   T skills   M map'));
+    items, ready, el('div', { className: 'hush-goal' }, mini, el('div', {}, count, goal, goalVi, side)), boss, toast, place, skills, prompt, el('div', { className: 'help' }, 'J attack   K block   L roll   E use   R potion   B bag   T skills   M map   Q quests'));
   let skillNodes: { key: SkillKey; node: HTMLElement }[] = [];
   let mapOf: Area | null = null;
   let mapCache: Canvas | null = null;
@@ -245,6 +269,7 @@ export function hushHud() {
       skills.replaceChildren(...skillNodes.map((s) => s.node));
     },
     goal(chapter: number, text: string, viText: string) { set(count, chapter ? `${T.chapter} ${chapter}` : T.goal); set(goal, text); set(goalVi, viText); },
+    side(text: string | null) { side.hidden = text === null; set(side, text ?? ''); },
     place(text: string, viText: string) { place.replaceChildren(el('b', {}, text), el('span', { lang: 'vi' }, viText)); place.style.animation = 'none'; void place.offsetWidth; place.style.animation = ''; },
     toast(text: string, className = '') { const t = el('p', { className }, text); toast.append(t); while (toast.children.length > 4) toast.firstChild!.remove(); setTimeout(() => t.remove(), 3600); },
     prompt(text: string | null, x = 0, y = 0) { prompt.hidden = text === null; if (text !== null) { set(prompt, text); prompt.style.left = `${Math.max(120, Math.min(840, x))}px`; prompt.style.top = `${Math.max(120, Math.min(470, y))}px`; } },

@@ -444,3 +444,143 @@ for (const element of ['fire', 'water', 'earth', 'wind']) {
     expect(errors).toEqual([]);
   });
 }
+
+const use = (page: Page, id: string) => page.evaluate((x) => void window.__test.hush.use(x), id);
+/** Reads everything that is said, until the hero can move again. */
+const read = async (page: Page) => {
+  await expect(async () => {
+    const next = page.locator('[data-testid=talk-next], [data-testid=chapter-next], [data-testid=reward-next]');
+    if (await next.count()) await next.first().click({ timeout: 500 }).catch(() => {});
+    expect(await page.evaluate(() => window.__test.hush.busy())).toBe(false);
+  }).toPass({ intervals: [40] });
+};
+const FREED = ['free:mia', 'free:ben', 'free:lily', 'boss:kai', 'been:cliffs'];
+
+test('all ten side quests can be taken, done and handed in, and each pays once', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  await begin(page, 'fire', { step: 7, level: 5, camp: 'village/camp', camps: ['village/camp', 'woods/camp', 'cliffs/camp'], flags: [...FLAGS, ...FREED] });
+  await read(page);
+  const go = async (area: string) => { await page.evaluate((a) => window.__test.hush.enter(a, 'camp'), area); await read(page); };
+  const list: [id: string, area: string, finds: string[], clear?: string][] = [
+    ['mia', 'village', ['box1']], ['ben', 'village', [], 'golem'], ['lily', 'village', ['note1', 'note2', 'note3']], ['tom', 'village', []],
+    ['ivy', 'woods', []], ['noah', 'woods', ['box1']], ['sam', 'woods', [], 'queen'],
+    ['rosa', 'cliffs', []], ['max', 'cliffs', ['gear1', 'gear2', 'gear3', 'gear4']], ['nina', 'cliffs', []],
+  ];
+  let now = '';
+  for (const [i, [id, area, finds, clear]] of list.entries()) {
+    if (area !== now) await go((now = area));
+    await use(page, id);
+    await expect(page.locator('.dialogue')).toBeVisible();
+    await read(page);
+    await expect(page.getByTestId('hush-side')).toBeVisible();
+    for (const f of finds) await use(page, f);
+    await page.evaluate(([q, group]) => {
+      const s = window.__test.hush.save();
+      if (group) s.flags.push(`clear:${group}`);
+      if (['tom', 'ivy', 'rosa'].includes(q!)) s.quests[q!] = 8;
+    }, [id, clear ?? ''] as const);
+    if (id === 'nina') {
+      await go('village');
+      await use(page, 'mia');
+      await page.getByTestId('tell-2').click();
+      await expect(page.getByTestId('tell')).toContainText('Nina nói');
+      await page.getByTestId('tell-0').click();
+      await read(page);
+      await go('cliffs');
+    }
+    const before = await save(page);
+    await use(page, id);
+    if (!['mia', 'noah', 'nina'].includes(id)) { await finish(page, true); await page.getByTestId('unleash').click(); }
+    await read(page);
+    const after = await save(page);
+    expect(after.flags, id).toContain(`quest:${id}`);
+    expect(after.coins, id).toBeGreaterThan(before.coins);
+    // Handing in again gives only a chat.
+    await use(page, id);
+    await read(page);
+    expect((await save(page)).coins, id).toBe(after.coins);
+    await page.keyboard.press('KeyQ');
+    await expect(page.getByTestId('quest-count')).toHaveText(`${i + 1} / 10`);
+    await page.keyboard.press('Escape');
+  }
+  await expect(page.getByTestId('hush-side')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('a side quest survives a reload; a wrong box gives nothing; a full bag keeps the reward waiting', async ({ page }) => {
+  const errors = await open(page);
+  await begin(page, 'fire', { step: 7, level: 5, camp: 'village/camp', camps: ['village/camp'], flags: [...FLAGS, ...FREED], bag: FULL, nextUid: 100 });
+  await read(page);
+  expect(await page.evaluate(() => window.__test.hush.shown())).not.toContain('box1');
+  await use(page, 'mia');
+  await read(page);
+  await page.reload();
+  await page.getByTestId('mode-hush').click();
+  await read(page);
+  await use(page, 'box2');
+  await expect(page.locator('.dialogue')).toContainText('not the right box');
+  await read(page);
+  expect((await save(page)).flags).not.toContain('find:village/box1');
+  await use(page, 'box1');
+  await use(page, 'mia');
+  await expect(page.locator('.dialogue')).toContainText('Make room in your bag');
+  await read(page);
+  expect((await save(page)).flags).not.toContain('quest:mia');
+  await page.evaluate(() => window.__test.hush.save().bag.pop());
+  await use(page, 'mia');
+  // The page closes while the reward is still being told.
+  await expect(page.locator('.dialogue')).toBeVisible();
+  await page.reload();
+  await page.getByTestId('mode-hush').click();
+  await read(page);
+  const after = await save(page);
+  expect(after.flags).toContain('quest:mia');
+  expect(after.bag.filter((i: { uid: number }) => i.uid >= 100)).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
+test('Boss Arena: bosses are locked until their part of the story, and stay open in a new adventure', async ({ page }) => {
+  const errors = await open(page);
+  await page.getByTestId('mode-arena').click();
+  await expect(page.locator('[data-testid^=locked-]')).toHaveCount(6);
+  await expect(page.getByTestId('play')).toHaveCount(0);
+  await page.getByTestId('boss-nix').click();
+  await expect(page.getByTestId('boss-tip')).toContainText("Break Kai's mask (The Voice Thief, Chapter 2)");
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('arena-story')).toBeVisible();
+  await page.reload();
+  await begin(page, 'fire', { step: 7, level: 5, camp: 'village/camp', flags: [...FLAGS, 'free:mia', 'free:ben', 'free:lily'] });
+  await read(page);
+  await use(page, 'camp');
+  await expect(page.locator('body')).toContainText('Boss Arena: Volt is open!');
+  await page.evaluate(() => window.__test.hush.begin('water', {}));
+  await page.reload();
+  await page.getByTestId('mode-arena').click();
+  await expect(page.locator('[data-testid^=locked-]')).toHaveCount(4);
+  // An open boss is chosen already.
+  await page.getByTestId('play').click();
+  await expect.poll(async () => (await page.evaluate(() => window.__test.state())).phase).toBe('fight');
+  await page.reload();
+  await page.getByTestId('mode-arena').click();
+  await page.getByTestId('boss-rivet').click();
+  await expect(page.getByTestId('play')).toHaveCount(0);
+  await page.getByTestId('arena-story').click();
+  await expect.poll(() => page.evaluate(() => window.__test.hush.world()?.area.spec.id)).toBe('village');
+  expect(errors).toEqual([]);
+});
+
+test('the goal arrow keeps to one of two stones on a river bank, and changes when the other is much nearer', async ({ page }) => {
+  await open(page);
+  await begin(page, 'fire', { step: 7, level: 5, camp: 'woods/camp', camps: ['woods/camp'], flags: [...FLAGS, 'stone:s1'] });
+  await read(page);
+  const goals = await page.evaluate(() => {
+    const { hush } = window.__test;
+    hush.manual(true);
+    const w = hush.world();
+    const [a, b] = ['s2', 's3'].map((id) => w.area.spec.props.find((p: { id: string }) => p.id === id));
+    const at = (part: number) => { w.hero.x = 16 * (a.x + (b.x - a.x) * part); w.hero.y = 16 * (a.y + (b.y - a.y) * part); return hush.goal(); };
+    return [0.1, 0.45, 0.55, 0.45, 0.9, 0.55, 0.45].map(at);
+  });
+  expect(goals).toEqual(['s2', 's2', 's2', 's2', 's3', 's3', 's3']);
+});

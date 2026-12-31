@@ -1,6 +1,7 @@
 [
   {
     "id": "volt",
+    "unlock": {"chapter": 1, "needs": ["free>=3"], "goal": "Give 3 people their voices back", "goalVi": "Trả lại tiếng nói cho 3 người"},
     "name": "Volt",
     "title": "The Storm Runner",
     "about": "Fast. Blocks your punches.",
@@ -18,6 +19,7 @@
   },
   {
     "id": "grumble",
+    "unlock": {"chapter": 1, "needs": ["boss:bellkeeper"], "goal": "Beat the Bell Keeper", "goalVi": "Thắng The Bell Keeper"},
     "name": "Grumble",
     "title": "The Stone Giant",
     "about": "Slow and strong. Hard stone skin.",
@@ -37,6 +39,7 @@
   },
   {
     "id": "vesper",
+    "unlock": {"chapter": 2, "needs": ["stone>=3"], "goal": "Read the 3 memory stones", "goalVi": "Đọc 3 tảng đá ký ức"},
     "name": "Vesper",
     "title": "The Moth Queen",
     "about": "Flies. Steals the light of lanterns.",
@@ -57,6 +60,7 @@
   },
   {
     "id": "nix",
+    "unlock": {"chapter": 2, "needs": ["boss:kai"], "goal": "Break Kai's mask", "goalVi": "Phá chiếc mặt nạ của Kai"},
     "name": "Nix",
     "title": "The Frost Fox",
     "about": "Quick blade. Vanishes and strikes from behind.",
@@ -75,6 +79,7 @@
   },
   {
     "id": "bramble",
+    "unlock": {"chapter": 3, "needs": ["crystal:west-light", "crystal:east-light"], "goal": "Light the 2 crystals on the Storm Cliffs", "goalVi": "Thắp sáng 2 viên pha lê ở Vách đá bão tố"},
     "name": "Bramble",
     "title": "The Thorn King",
     "about": "Long vines. Heals with sunlight.",
@@ -95,6 +100,7 @@
   },
   {
     "id": "rivet",
+    "unlock": {"chapter": 3, "needs": ["boss:hush"], "goal": "Beat Hush", "goalVi": "Thắng Hush"},
     "name": "Rivet",
     "title": "The Clockwork Knight",
     "about": "Iron shield in front. Weak from behind.",

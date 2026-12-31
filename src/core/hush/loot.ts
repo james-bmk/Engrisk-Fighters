@@ -43,6 +43,12 @@ export function chestLoot(data: ItemData, level: number, uid: number, rng: Rng):
 }
 
 /** Each plus adds a tenth. */
+/** What a side quest gives: always at least the second rarity. */
+export function questItem(data: ItemData, level: number, uid: number, rng: Rng): Item {
+  for (let i = 0; i < 60; i++) { const item = rollItem(data, level, uid, rng); if (item.rarity > 0) return item; }
+  return rollItem(data, level, uid, rng);
+}
+
 export const statOf = (item: Item, key: StatKey) => Math.round((item.stats[key] ?? 0) * (1 + item.plus * 0.1));
 export const sellPrice = (item: Item) => Math.round((6 + item.level * 2) * [1, 2.5, 6][item.rarity]!);
 export const dustOf = (item: Item) => [1, 3, 8][item.rarity]! + item.plus;

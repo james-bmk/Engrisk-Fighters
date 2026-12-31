@@ -1,5 +1,6 @@
 import type { Challenge } from '../core/challenge/challenge';
 import { BOSSES, type MatchController, type Practised, type Settings } from '../app/matchController';
+import { UNLOCKS } from '../core/arena/locks';
 import { bossPicture } from '../game/pictures';
 import { answerInput, el } from './dom';
 import { STRINGS as S } from './strings';
@@ -12,23 +13,28 @@ const controlsList = () =>
 
 export interface MenuActions {
   play(): void;
+  /** To The Voice Thief, which opens the bosses. */
+  story(): void;
   back(): void;
   change(patch: Partial<Settings & { sound: boolean }>): void;
 }
 
-export function menuScreen(settings: Settings, sound: boolean, beaten: string[], actions: MenuActions) {
+export function menuScreen(settings: Settings, sound: boolean, beaten: string[], open: string[], actions: MenuActions) {
   const levels = (['easy', 'normal', 'hard'] as const).map((level) =>
     button(S.levels[level], () => actions.change({ difficulty: level }), `level-${level}`, settings.difficulty === level ? 'chip selected' : 'chip'),
   );
   const toggle = (label: string, value: boolean, set: () => void, testid: string) =>
     button(`${label}: ${value ? S.on : S.off}`, set, testid, value ? 'chip selected' : 'chip');
   const chosen = BOSSES.find((b) => b.id === settings.boss)!;
+  const locked = !open.includes(chosen.id);
+  const need = UNLOCKS[chosen.id]!;
   const cards = BOSSES.map((b) => {
     const picture = bossPicture(b.id);
-    const card = el('button', { type: 'button', className: `boss ${b === chosen ? 'selected' : ''}`, testid: `boss-${b.id}`, onclick: () => actions.change({ boss: b.id }) },
-      picture, el('b', {}, b.name), el('span', {}, b.title), el('small', {}, b.about));
+    const card = el('button', { type: 'button', className: `boss ${b === chosen ? 'selected' : ''} ${open.includes(b.id) ? '' : 'locked'}`, testid: `boss-${b.id}`, onclick: () => actions.change({ boss: b.id }) },
+      picture, el('b', {}, b.name), el('span', {}, b.title), el('small', {}, open.includes(b.id) ? b.about : `${S.chapter} ${UNLOCKS[b.id]!.chapter}: ${UNLOCKS[b.id]!.goal}`));
     card.style.setProperty('--tone', b.color);
     if (beaten.includes(b.id)) card.append(el('em', { testid: `beaten-${b.id}` }, `★ ${S.beaten}`));
+    else if (!open.includes(b.id)) card.append(el('em', { testid: `locked-${b.id}` }, S.locked));
     return card;
   });
   return el(
@@ -39,8 +45,8 @@ export function menuScreen(settings: Settings, sound: boolean, beaten: string[],
         toggle(S.challenges, settings.challenges, () => actions.change({ challenges: !settings.challenges }), 'toggle-challenges'),
         toggle(S.sound, sound, () => actions.change({ sound: !sound }), 'toggle-sound'))),
     el('div', { className: 'bosses' }, ...cards),
-    el('div', { className: 'boss-tip', testid: 'boss-tip' }, el('b', {}, chosen.tip), el('p', { className: 'vi', lang: 'vi' }, chosen.tipVi)),
-    el('div', { className: 'row' }, el('span', {}, S.opponent), ...levels, button(S.play, actions.play, 'play', 'primary')),
+    el('div', { className: 'boss-tip', testid: 'boss-tip' }, el('b', {}, locked ? S.toOpen(chosen.name, need.chapter, need.goal) : chosen.tip), el('p', { className: 'vi', lang: 'vi' }, locked ? S.toOpenVi(need.chapter, need.goalVi) : chosen.tipVi)),
+    el('div', { className: 'row' }, el('span', {}, S.opponent), ...levels, locked ? button(S.toStory, actions.story, 'arena-story', 'primary') : button(S.play, actions.play, 'play', 'primary')),
     controlsList(),
     el('p', { className: 'vi muted colors', lang: 'vi' }, S.colorsVi),
   );

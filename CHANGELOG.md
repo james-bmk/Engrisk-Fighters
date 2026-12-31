@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (chờ duyệt)
+- Boss Arena: mỗi boss bị khóa cho tới khi em làm xong một mốc của The Voice Thief. Ô boss ghi rõ chapter và việc cần làm. Boss đã mở hoặc đã thắng trước đây vẫn mở, kể cả khi bắt đầu game mới.
+- Ba bản đồ ngoài trời rộng hơn khoảng một nửa về phía đông: Old Farm, Lake Camp, Old Watchtower, mỗi nơi có lửa trại, người dân và rương.
+- Nhiều quái hơn ở cả chín khu vực.
+- 10 side quest có người giao, mục tiêu trên màn hình, dấu trên bản đồ và bảng Quests (phím Q).
+- Mũi tên mục tiêu không còn nhảy qua lại khi có hai mục tiêu cách đều nhau.
+
 ## 0.7.0 (chờ duyệt)
 - Ô Adventure ở Main Menu nay là The Voice Thief. Nút đỏ được gộp vào ô này, khi đã có game đang chơi thì ô hiện tên nhân vật và Level.
 - Gỡ hai nhiệm vụ cũ "The Lantern Gate" và "The Golden Drum". Fighter XP, bài đã học, lịch sử trả lời và Notebook của em được giữ nguyên.

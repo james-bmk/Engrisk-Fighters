@@ -53,6 +53,8 @@ Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một 
 Navigation Missions (giới từ), Word Forge (từ loại), Messenger Missions (Reported Speech), Elite và Boss dùng bài viết câu. Chưa làm trong Phase 2A.
 
 ## A9. Boss Arena (0.4.0)
+Từ 0.8.0 mỗi boss được mở bằng một mốc của The Voice Thief, xem [HUSH.md](HUSH.md).
+
 Mục tiêu: trận đấu phải đọc được và có lựa chọn, không chỉ bấm J liên tục. Phần này thay các mục B5, B6 và B7.
 
 | Phím | Đòn | Dùng khi |

@@ -4,6 +4,7 @@ import './ui/styles.css';
 import combat from '../content/combat.json';
 import opening from '../content/cutscenes/opening.json';
 import { createHush } from './app/hush';
+import { openBosses } from './core/arena/locks';
 import { WORLD } from './core/hush/content';
 import { createKeyboardInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
@@ -43,7 +44,7 @@ async function start() {
   };
   const budget = params.get('questions');
   const settings: Settings = {
-    boss: BOSSES.find((b) => !progress.bosses.includes(b.id))?.id ?? BOSSES[0]!.id,
+    boss: BOSSES[0]!.id,
     difficulty: 'easy',
     mode: params.get('mode') === 'quick' ? 'quick' : 'standard',
     challenges: true,
@@ -108,6 +109,7 @@ async function start() {
   /** The main menu. */
   const home = () => {
     hush.stop();
+    openBosses(progress);
     controller = null;
     paused = false;
     hud.node.hidden = true;
@@ -120,7 +122,12 @@ async function start() {
         else if (mode === 'dojo') study.dojo(home);
         else if (mode === 'story') story();
         else if (mode === 'notebook') study.notebook(home);
-        else menu();
+        else {
+          // Start at an open boss that was not beaten yet.
+          const open = BOSSES.filter((b) => progress.open.includes(b.id));
+          settings.boss = (open.find((b) => !progress.bosses.includes(b.id)) ?? open[0] ?? BOSSES[0]!).id;
+          menu();
+        }
       },
       sound() {
         sound.enabled = !sound.enabled;
@@ -146,8 +153,9 @@ async function start() {
 
   const menu = () => {
     world('arena');
-    show('menu', menuScreen(settings, sound.enabled, progress.bosses, {
+    show('menu', menuScreen(settings, sound.enabled, progress.bosses, progress.open, {
       play,
+      story: () => hush.open(),
       back: home,
       change({ sound: soundOn, ...patch }) {
         if (soundOn !== undefined) sound.enabled = soundOn;
@@ -294,6 +302,7 @@ async function start() {
       __test: {
         hush: hush.test,
         topics: () => learning.concepts.map((c) => c.id),
+        openAll: () => { progress.open = BOSSES.map((b) => b.id); study.save(); },
         places: () => WORLD.flatMap((a) => a.props.filter((p) => p.type === 'exit' || p.type === 'camp').map((p) => [a.id, p.id])),
         progress: () => progress,
         state: () => controller?.state,

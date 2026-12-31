@@ -14,6 +14,7 @@ async function begin(page: Page, query = '?seed=5') {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(URL + query);
+  await page.evaluate(() => window.__test.openAll());
   await page.getByTestId('mode-arena').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => (await state(page)).phase).toBe('fight');
@@ -57,6 +58,7 @@ test('choosing a boss: each one fights, and a win is remembered', async ({ page 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(URL + '?seed=5&mode=quick');
+  await page.evaluate(() => window.__test.openAll());
   await page.getByTestId('mode-arena').click();
   for (const [i, id] of ['volt', 'grumble', 'vesper', 'nix', 'bramble', 'rivet'].entries()) {
     await page.getByTestId(`boss-${id}`).click();
@@ -173,6 +175,7 @@ test('the second question is typed: the letters go into the box, not to the figh
 
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {
   await page.goto(URL);
+  await page.evaluate(() => window.__test.openAll());
   await page.getByTestId('mode-arena').click();
   await page.getByTestId('toggle-challenges').click();
   await page.getByTestId('play').click();

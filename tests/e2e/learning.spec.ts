@@ -144,6 +144,7 @@ test('Battle Arena asks about a topic learned in the Dojo and records only Multi
   await open(page);
   await seedProgress(page, 0);
   await page.reload();
+  await page.evaluate(() => window.__test.openAll());
   await page.getByTestId('mode-arena').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => page.evaluate(() => window.__test.state().phase)).toBe('fight');
