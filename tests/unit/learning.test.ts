@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../../src/core/ai/ai';
-import { answer, createChallenge, POWER, showHint, timeUp } from '../../src/core/challenge/challenge';
+import { answer, answerText, createChallenge, POWER, showHint, timeUp } from '../../src/core/challenge/challenge';
 import { buildVocabularyQuestion } from '../../src/core/questions/build';
 import { buildArenaPool, nextArenaQuestion } from '../../src/core/questions/arena';
 import { grade } from '../../src/core/learning/grade';
@@ -70,6 +70,7 @@ describe('Arena questions', () => {
     expect([...new Set(p.map((q) => q.form))].sort()).toEqual(['build', 'choice', 'gap', 'meaning', 'transform']);
     for (const item of p) {
       const q = item.make();
+      if (q.typed) { expect(grade(q.typed.exercise, q.typed.checks, q.options[0]!).verdict, q.id).toBe('correct'); continue; }
       expect(new Set(q.options).size, q.id).toBe(4);
       expect(q.answerIndex, q.id).toBeGreaterThanOrEqual(0);
     }
@@ -84,8 +85,28 @@ describe('Arena questions', () => {
   it('asks about all topics before one comes back, and repeats no question for a long time', () => {
     const topics = concepts.length + 1;
     const asked = ask(60);
-    for (let i = 0; i + topics <= 60; i += topics) expect(new Set(asked.slice(i, i + topics).map((q) => q.conceptId)).size).toBeGreaterThanOrEqual(topics);
+    for (let i = 0; i + topics <= 60; i += topics) expect(new Set(asked.slice(i, i + topics).map((q) => q.conceptId)).size).toBeGreaterThanOrEqual(topics - 1); // one topic has no typed questions and waits a turn
     expect(new Set(asked.map((q) => q.id.split(':')[0] + q.prompt)).size).toBe(60);
+  });
+
+  it('takes turns between choosing and typing, starting with choosing', () => {
+    const typed = ask(12, fresh(['past-simple'])).map((q) => Boolean(q.typed));
+    expect(typed).toEqual(typed.map((_, i) => i % 2 === 1));
+  });
+
+  it('grades typed answers like the Dojo: retyping is free, three misses end it, and an unknown answer is not wrong', () => {
+    const q = pool().find((i) => i.id === 'gt-a3:type')!.make();
+    const c = createChallenge(q);
+    expect(answerText(c, 'I am going to clean my room tomorrow.').result).toEqual({ correct: true, power: POWER.firstTry });
+    expect(answerText(c, '  ')).toMatchObject({ result: null, wrongTexts: [], hintShown: false });
+    expect(answerText(c, 'Tôi dọn phòng')).toMatchObject({ result: null, wrongTexts: [] });
+    const once = answerText(c, 'I going to clean my room tomorrow');
+    expect(once).toMatchObject({ result: null, hintShown: true });
+    expect(answerText(once, 'I am going to clean my room tomorrow').result?.power).toBe(POWER.withHint);
+    const twice = answerText(once, 'I is going to clean my room tomorrow');
+    expect(twice.result).toBeNull();
+    expect(answerText(twice, 'I going to clean my room tomorrow').result).toEqual({ correct: false, power: POWER.missed });
+    expect(answerText(c, 'Tomorrow is the day when I am going to clean my room').result).toMatchObject({ correct: true, review: true });
   });
 
   it('starts with topics learned in the Dojo, and remembers after closing the page', () => {

@@ -1,3 +1,5 @@
+import type { Check, Exercise } from '../learning/types';
+
 export type Category = 'vocabulary' | 'grammar';
 
 export interface VocabularyItem {
@@ -29,7 +31,7 @@ export interface GrammarQuestion {
   explanationVi: string;
 }
 
-/** A ready-to-show Multiple Choice question. */
+/** A ready-to-show question: Multiple Choice, or typed when `typed` is set. */
 export interface Question {
   id: string;
   conceptId: string;
@@ -37,6 +39,8 @@ export interface Question {
   prompt: string;
   options: string[];
   answerIndex: number;
+  /** The learner types the answer. `options` then holds only the model answer. */
+  typed?: { exercise: Exercise; checks: Check[] };
   hint: string;
   explanation: string;
   /** The grammar point being practised, shown with the question. */

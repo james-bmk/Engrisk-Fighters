@@ -4,7 +4,7 @@ import { dueForRetain, fighterLevel, forTeacher, masteryOf, MASTERY_NAMES, toRev
 import { STAGES, type Concept, type LessonCard, type SkillBranch, type Stage } from '../core/learning/types';
 import type { Mission } from '../core/mission/mission';
 import { portrait } from '../game/pixelArt';
-import { el } from './dom';
+import { answerInput, el } from './dom';
 import { STRINGS as S } from './strings';
 
 export const button = (label: string, onclick: () => void, testid: string, className = '') =>
@@ -90,15 +90,7 @@ export function exerciseScreen({ heading, attempt: a, draft }: ExerciseView, on:
   const e = a.exercise;
   const done = a.done;
   const typed = e.type !== 'choice';
-  const input = el('input', {
-    type: 'text', value: draft, testid: 'answer', disabled: Boolean(done), placeholder: S.typeHere, spellcheck: false, maxLength: 200,
-    oninput: () => on.draft(input.value),
-    onkeydown: (ev) => { if (ev.key === 'Enter' && !ev.isComposing && !ev.repeat) { ev.preventDefault(); on.submit(input.value); } },
-  });
-  input.setAttribute('autocomplete', 'off');
-  input.setAttribute('autocorrect', 'off');
-  input.setAttribute('autocapitalize', 'off');
-  input.setAttribute('aria-label', S.typeHere);
+  const input = answerInput(draft, Boolean(done), on.draft, on.submit);
   const verdict = done && (done.verdict === 'review' ? S.verdict.review : S.verdict[done.support as keyof typeof S.verdict]);
   const tone = !done ? 'bad' : done.verdict === 'review' ? 'unsure' : done.verdict === 'correct' ? 'good' : 'shown';
   return el('div', { className: 'screen dim', testid: 'exercise' },

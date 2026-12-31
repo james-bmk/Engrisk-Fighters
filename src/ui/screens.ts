@@ -1,7 +1,7 @@
 import type { Challenge } from '../core/challenge/challenge';
 import { BOSSES, type MatchController, type Practised, type Settings } from '../app/matchController';
 import { bossPicture } from '../game/pictures';
-import { el } from './dom';
+import { answerInput, el } from './dom';
 import { STRINGS as S } from './strings';
 
 const button = (label: string, onclick: () => void, testid: string, className = '') =>
@@ -57,7 +57,9 @@ export function pauseScreen(resume: () => void, menu: () => void) {
 }
 
 export interface ChallengeActions {
-  answer(index: number): void;
+  /** A number picks an option; a string is a typed answer. */
+  answer(given: number | string): void;
+  draft(text: string): void;
   hint(): void;
   done(): void;
 }
@@ -71,9 +73,10 @@ export function showSecondsLeft(root: ParentNode, seconds: number, total: number
   clock.classList.toggle('hurry', seconds <= 5);
 }
 
-export function challengeScreen(c: Challenge, actions: ChallengeActions) {
+export function challengeScreen(c: Challenge, draft: string, actions: ChallengeActions) {
   const { question, result } = c;
-  const options = question.options.map((option, i) => {
+  const input = question.typed && answerInput(draft, Boolean(result), actions.draft, actions.answer);
+  const options = question.typed ? [] : question.options.map((option, i) => {
     const b = button(`${i + 1}. ${option}`, () => actions.answer(i), `option-${i}`, 'option');
     if (result && i === question.answerIndex) b.classList.add('correct');
     if (c.wrongPicks.includes(i)) b.classList.add('wrong');
@@ -88,20 +91,24 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
       ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${question.focus.task ?? `${S.useStructure}: ${question.focus.structure}`}`)]
       : []),
     el('p', { className: 'prompt', testid: 'prompt' }, question.prompt),
-    el('div', { className: 'options' }, ...options),
+    input ?? el('div', { className: 'options' }, ...options),
   );
   if (!result) card.prepend(el('div', { className: 'timer', testid: 'timer', role: 'timer', ariaLabel: S.secondsLeft }));
+  if (c.note && !result) card.append(el('p', { className: 'note', testid: 'note', lang: 'vi' }, c.note));
   if (c.hintShown && !result) card.append(el('p', { className: 'hint', testid: 'hint' }, `${S.hintLabel}: ${question.hint}`));
   if (result) {
-    const praise = result.timeUp ? S.timeUp : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
+    const praise = result.timeUp ? S.timeUp : result.review ? S.cannotJudge : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
       el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
+      ...(c.text && !result.timeUp ? [el('p', {}, `${S.yourAnswer}: ${c.text}`)] : []),
       el('p', {}, `${S.answerIs}: ${question.options[question.answerIndex]}`),
-      el('p', { className: 'hint', lang: 'vi' }, question.explanation),
+      el('p', { className: 'hint', lang: 'vi' }, result.review ? S.cannotJudgeVi : question.explanation),
       button(result.timeUp ? S.brace : S.unleash, actions.done, 'unleash', 'primary'),
     );
-  } else if (!c.hintShown) {
-    card.append(button(S.hint, actions.hint, 'hint-button', 'chip'));
+  } else {
+    card.append(el('div', { className: 'row' },
+      ...(c.hintShown ? [] : [button(input ? S.hintButton : S.hint, actions.hint, 'hint-button', 'chip')]),
+      ...(input ? [button(S.check, () => actions.answer(input.value), 'check', 'primary small')] : [])));
   }
   return el('div', { className: 'screen dim', testid: 'challenge' }, card);
 }

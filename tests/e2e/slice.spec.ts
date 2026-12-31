@@ -149,6 +149,27 @@ test('two wrong answers still fire a weaker Ultimate; the second question is abo
   expect(await page.evaluate(() => window.__test.challenge()!.question.conceptId)).not.toBe(topic);
 });
 
+test('the second question is typed: the letters go into the box, not to the fight or the hint', async ({ page }) => {
+  const errors = await begin(page);
+  await openUltimate(page);
+  await page.getByTestId(`option-${await correctIndex(page)}`).click();
+  await unleash(page);
+  await openUltimate(page);
+  const answerBox = page.getByTestId('answer');
+  await expect(answerBox).toBeFocused();
+  await page.keyboard.type('huh 12');
+  await expect(answerBox).toHaveValue('huh 12');
+  await expect(page.getByTestId('hint')).toHaveCount(0);
+  await page.getByTestId('hint-button').click();
+  await expect(page.getByTestId('hint')).toBeVisible();
+  await expect(answerBox).toHaveValue('huh 12');
+  await answerBox.fill(await page.evaluate(() => window.__test.challenge()!.question.options[0]!));
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('feedback')).toContainText('80%');
+  expect(await unleash(page)).toBe(48);
+  expect(errors).toEqual([]);
+});
+
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {
   await page.goto(URL);
   await page.getByTestId('mode-arena').click();

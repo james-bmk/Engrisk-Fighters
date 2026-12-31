@@ -2,7 +2,7 @@ import { askHint, startAttempt, submit, type Attempt } from '../core/learning/at
 import { shownAnswer } from '../core/learning/grade';
 import { emptyProgress, practiceOrder, dueForRetain, toRecord, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
 import { dayOf, recallCard, schedule, warmupPicks, warmupReady } from '../core/learning/schedule';
-import type { Question } from '../core/questions/types';
+import type { Challenge } from '../core/challenge/challenge';
 import type { Concept, Exercise, Stage } from '../core/learning/types';
 import { findExercise, type LearningContent } from '../data/learningRepository';
 import type { ProgressRepository } from '../data/progressRepository';
@@ -143,17 +143,21 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
   }
 
   /**
-   * Multiple Choice exercises of topics learned in the Dojo count as evidence. Choosing a sentence
-   * does not prove that the learner can write it, so the other Arena questions are not recorded.
+   * Typed answers and Multiple Choice exercises of topics learned in the Dojo count as evidence.
+   * Choosing a sentence does not prove that the learner can write it, so a typed exercise shown
+   * as Multiple Choice is not recorded.
    */
-  function recordArena(question: Question, result: { correct: boolean; power: number }, picks: number[], firstTry: boolean) {
-    const found = findExercise(content, question.id);
-    if (!found || found.exercise.type !== 'choice' || !progress.lessons.includes(found.concept.id)) return;
+  function recordArena({ question, result, wrongPicks, wrongTexts, text, hintShown }: Challenge) {
+    if (!result) return;
+    const found = findExercise(content, question.typed?.exercise.id ?? question.id);
+    if (!found || (found.exercise.type !== 'choice' && !question.typed) || !progress.lessons.includes(found.concept.id)) return;
     const { exercise: e, concept } = found;
+    const wrong = question.typed ? wrongTexts : wrongPicks.map((i) => question.options[i]!);
     progress.answers.push({
       id: newId(), exerciseId: e.id, version: e.version, conceptId: concept.id, type: e.type, stage: e.stage,
-      answer: result.correct ? e.answers[0]! : question.options[picks.at(-1)!] ?? '', wrong: picks.map((i) => question.options[i]!),
-      verdict: result.correct ? 'correct' : 'incorrect', support: !result.correct ? 'revealed' : firstTry ? 'independent' : picks.length ? 'retry' : 'hint', at: Date.now(),
+      answer: !result.correct ? wrong.at(-1) ?? '' : question.typed ? text.trim() : e.answers[0]!, wrong,
+      verdict: result.review ? 'review' : result.correct ? 'correct' : 'incorrect',
+      support: !result.correct ? 'revealed' : wrong.length ? 'retry' : result.power === 1 || (result.review && !hintShown) ? 'independent' : 'hint', at: Date.now(),
     });
     save();
   }

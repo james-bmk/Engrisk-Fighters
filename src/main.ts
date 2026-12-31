@@ -165,18 +165,22 @@ async function start() {
   };
 
   let shown: Challenge | null = null;
+  let draft = '';
   const renderChallenge = () => {
     const c = controller?.challenge;
+    if (c?.question !== shown?.question) draft = '';
     shown = c ?? null;
     if (!c) return show(null);
-    show('challenge', challengeScreen(c, {
-      answer(index) {
-        controller?.answer(index);
+    show('challenge', challengeScreen(c, draft, {
+      answer(given) {
+        if (typeof given === 'string') controller?.answerText(given);
+        else controller?.answer(given);
         const result = controller?.challenge?.result;
-        if (result) study.recordArena(c.question, result, controller!.challenge!.wrongPicks, result.power === 1);
+        if (result) study.recordArena(controller!.challenge!);
         sound.beep(result?.correct ? 660 : 300, 160, 'square', result?.correct ? 990 : 260);
         renderChallenge();
       },
+      draft(text) { draft = text; },
       hint() {
         controller?.hint();
         renderChallenge();
@@ -186,8 +190,8 @@ async function start() {
         show(null);
       },
     }));
-    showSecondsLeft(layer, controller!.secondsLeft, controller!.rules.answerSeconds);
-    if (c.result) layer.querySelector<HTMLButtonElement>('[data-testid=unleash]')?.focus();
+    showSecondsLeft(layer, controller!.secondsLeft, controller!.secondsAllowed);
+    layer.querySelector<HTMLElement>(c.result ? '[data-testid=unleash]' : '[data-testid=answer]')?.focus();
   };
 
   const pause = () => {
@@ -216,11 +220,11 @@ async function start() {
       if (c && c !== shown) {
         // Running out of time says nothing about English unless a wrong answer was picked first.
         if (c.result?.timeUp) {
-          if (c.wrongPicks.length) study.recordArena(c.question, c.result, c.wrongPicks, false);
+          if (c.wrongPicks.length || c.wrongTexts.length) study.recordArena(c);
           sound.beep(300, 160, 'square', 260);
         }
         renderChallenge();
-      } else if (c) showSecondsLeft(layer, controller.secondsLeft, controller.rules.answerSeconds);
+      } else if (c) showSecondsLeft(layer, controller.secondsLeft, controller.secondsAllowed);
       return events;
     },
     rendered() {
@@ -246,7 +250,7 @@ async function start() {
       if (!controller) adventure.togglePause();
       else if (overlay === 'pause') resume();
       else pause();
-    } else if (overlay === 'challenge' && !e.repeat) {
+    } else if (overlay === 'challenge' && !e.repeat && !isTyping(e)) {
       const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code)?.[1];
       if (digit) layer.querySelector<HTMLButtonElement>(`[data-testid=option-${Number(digit) - 1}]`)?.click();
       else if (e.code === 'KeyH') layer.querySelector<HTMLButtonElement>('[data-testid=hint-button]')?.click();

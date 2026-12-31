@@ -146,6 +146,8 @@ export interface MatchRules {
   questionBudget: number;
   /** Time to answer one Ultimate question, both tries together. */
   answerSeconds: number;
+  /** Typing a whole sentence takes longer than choosing. */
+  sentenceSeconds: number;
   unchallengedPower: number;
   /** null disables the limit (for a later Free Battle mode). */
   suddenDeathSeconds: number | null;
