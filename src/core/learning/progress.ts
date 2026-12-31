@@ -26,9 +26,11 @@ export interface Progress {
   mission: Record<string, { step: number; done: boolean; sentences: string[] }>;
   /** Bosses beaten at least once. Says nothing about English. */
   bosses: string[];
+  /** Latest Arena questions, newest last, so they do not come back soon. */
+  arena: string[];
 }
 
-export const emptyProgress = (): Progress => ({ lessons: [], answers: [], xp: 0, warmup: 0, mission: {}, bosses: [] });
+export const emptyProgress = (): Progress => ({ lessons: [], answers: [], xp: 0, warmup: 0, mission: {}, bosses: [], arena: [] });
 
 export function toRecord(a: Attempt, conceptId: string, id: string, at: number): AnswerRecord {
   const { exercise: e } = a;

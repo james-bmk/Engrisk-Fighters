@@ -2,10 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../src/core/ai/ai';
 import { answer, createChallenge, POWER, showHint, timeUp } from '../../src/core/challenge/challenge';
 import { buildVocabularyQuestion } from '../../src/core/questions/build';
-import { createPicker } from '../../src/core/questions/picker';
+import { buildArenaPool, nextArenaQuestion } from '../../src/core/questions/arena';
+import { grade } from '../../src/core/learning/grade';
+import { emptyProgress } from '../../src/core/learning/progress';
+import { localLearningRepository } from '../../src/data/learningRepository';
+import trapList from '../../content/arena-traps.json';
 import { localContentRepository } from '../../src/data/contentRepository';
 
 const content = await localContentRepository.load();
+const { concepts } = await localLearningRepository.load();
+const traps: Record<string, string[]> = trapList;
 const wrong = (answerIndex: number) => [0, 1, 2, 3].filter((i) => i !== answerIndex) as [number, number, number];
 
 describe('seed content', () => {
@@ -40,13 +46,6 @@ describe('questions', () => {
     }
   });
 
-  it('tells the learner which grammar point and structure a grammar question practises', () => {
-    const next = createPicker(content, createRng(3));
-    const [vocabulary, grammar] = [next(), next()];
-    expect(vocabulary.focus).toBeUndefined();
-    expect(grammar.focus).toEqual({ name: 'First Conditional', structure: content.topics[0]!.structure });
-  });
-
   it('builds four distinct options with a correct answer for every word', () => {
     const rng = createRng(7);
     for (let round = 0; round < 20; round++) {
@@ -58,16 +57,48 @@ describe('questions', () => {
     }
   });
 
-  it('alternates vocabulary and grammar and does not repeat within a deck', () => {
-    const next = createPicker(content, createRng(3));
-    const asked = Array.from({ length: 20 }, () => next());
-    expect(asked.map((q) => q.category)).toEqual(Array.from({ length: 20 }, (_, i) => (i % 2 ? 'grammar' : 'vocabulary')));
-    expect(new Set(asked.map((q) => q.id.split(':')[0])).size).toBe(20);
+});
+
+describe('Arena questions', () => {
+  const pool = () => buildArenaPool(content, concepts, traps, createRng(3));
+  const fresh = (lessons: string[] = []) => ({ ...emptyProgress(), lessons });
+  const ask = (n: number, progress = fresh()) => { const rng = createRng(5); const p = pool(); return Array.from({ length: n }, () => nextArenaQuestion(p, progress, rng)); };
+
+  it('covers every topic and exercise type, each with four different options', () => {
+    const p = pool();
+    expect(new Set(p.map((q) => q.conceptId)).size).toBe(concepts.length + 1);
+    expect([...new Set(p.map((q) => q.form))].sort()).toEqual(['build', 'choice', 'gap', 'meaning', 'transform']);
+    for (const item of p) {
+      const q = item.make();
+      expect(new Set(q.options).size, q.id).toBe(4);
+      expect(q.answerIndex, q.id).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('has wrong options for every typed grammar exercise, and none of them is accepted as correct', () => {
+    const typed = concepts.filter((c) => !c.words).flatMap((c) => c.exercises.filter((e) => e.type !== 'choice' && !e.mission).map((e) => ({ c, e })));
+    expect(Object.keys(traps).sort()).toEqual(typed.map(({ e }) => e.id).sort());
+    for (const { c, e } of typed) for (const t of traps[e.id]!) expect(grade(e, c.checks, t).verdict, `${e.id}: ${t}`).not.toBe('correct');
+  });
+
+  it('asks about all topics before one comes back, and repeats no question for a long time', () => {
+    const topics = concepts.length + 1;
+    const asked = ask(60);
+    for (let i = 0; i + topics <= 60; i += topics) expect(new Set(asked.slice(i, i + topics).map((q) => q.conceptId)).size).toBeGreaterThanOrEqual(topics);
+    expect(new Set(asked.map((q) => q.id.split(':')[0] + q.prompt)).size).toBe(60);
+  });
+
+  it('starts with topics learned in the Dojo, and remembers after closing the page', () => {
+    const progress = fresh(['past-simple']);
+    const first = ask(1, progress)[0]!;
+    expect(first.conceptId).toBe('past-simple');
+    const later = ask(1, JSON.parse(JSON.stringify(progress)))[0]!;
+    expect(later.conceptId).not.toBe('past-simple');
   });
 });
 
 describe('challenge power', () => {
-  const make = () => createChallenge(createPicker(content, createRng(1))());
+  const make = () => createChallenge(nextArenaQuestion(buildArenaPool(content, concepts, traps, createRng(1)), emptyProgress(), createRng(1)));
 
   it('gives full power on a first-try correct answer', () => {
     const c = make();

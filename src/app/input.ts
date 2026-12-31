@@ -6,7 +6,7 @@ const HELD: Record<string, 'left' | 'right' | 'block'> = {
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyK: 'block',
 };
 const PRESSED: Record<string, Press> = {
-  KeyJ: 'attack', KeyI: 'heavy', KeyO: 'fireball', KeyQ: 'rising', KeyE: 'rush', KeyF: 'shield', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
+  KeyJ: 'attack', KeyI: 'rising', KeyO: 'rush', KeyP: 'shield', KeyQ: 'fireball', KeyE: 'heavy', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
 };
 /** True while the learner is writing, so game keys must not swallow letters. */
 export const isTyping = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;

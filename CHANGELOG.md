@@ -2,8 +2,10 @@
 
 ## 0.5.0 (chờ duyệt)
 - Ba boss mới, mỗi boss có hình, sân đấu và chiêu riêng: Nix (biến mất, chém sau lưng), Bramble (nở hoa hồi máu), Rivet (khiên phía trước, yếu sau lưng). Tổng cộng sáu boss.
-- Ba skill mới cho Blaze: Rising Flame (Q), Flame Dash (E), Fire Shield (F), có ô báo hồi chiêu trên màn hình.
+- Ba skill mới cho Blaze: Rising Flame (I), Flame Dash (O), Fire Shield (P), có ô báo hồi chiêu trên màn hình.
+- Đổi phím: Power Hit sang E, Fireball sang Q. J, K, L, U giữ nguyên.
 - Màn chọn boss xếp hai hàng.
+- Câu hỏi Ultimate lấy từ cả 11 chủ điểm và nhiều dạng (nghĩa của từ, điền vào câu, chọn câu đúng, viết lại câu), các chủ điểm thay phiên nhau và câu cũ không quay lại sớm.
 
 ## 0.4.1 (chờ duyệt)
 - Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì hiện đáp án, boss phản đòn và người chơi mất 50% sát thương của Ultimate.

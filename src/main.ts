@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import arenaTraps from '../content/arena-traps.json';
 import './ui/styles.css';
 import combat from '../content/combat.json';
 import { createAdventure } from './app/adventure';
@@ -7,7 +8,7 @@ import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
 import { createRng } from './core/ai/ai';
 import type { Challenge } from './core/challenge/challenge';
-import { createPicker } from './core/questions/picker';
+import { buildArenaPool, nextArenaQuestion } from './core/questions/arena';
 import { localContentRepository } from './data/contentRepository';
 import { localLearningRepository } from './data/learningRepository';
 import { createLocalProgressRepository } from './data/progressRepository';
@@ -29,16 +30,11 @@ async function start() {
   const progress = await progressRepo.load();
   const params = new URLSearchParams(location.search);
   const seed = Number(params.get('seed')) || Date.now();
-  // One picker per browser session, so questions do not repeat across rematches.
-  const basicQuestion = createPicker(content, createRng(seed));
-  let turn = 0;
-  const asked = new Set<string>();
-  /** Every other question comes from topics learned in the Dojo, once there are any. */
+  const arenaRng = createRng(seed);
+  const arenaPool = buildArenaPool(content, learning.concepts, arenaTraps, arenaRng);
   const nextQuestion = () => {
-    const pool = study.arenaPool();
-    const question = turn++ % 2 === 0 ? pool.find((q) => !asked.has(q.id)) : undefined;
-    if (!question) return basicQuestion();
-    asked.add(question.id);
+    const question = nextArenaQuestion(arenaPool, progress, arenaRng);
+    study.save();
     return question;
   };
   const budget = params.get('questions');

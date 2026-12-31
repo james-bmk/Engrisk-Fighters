@@ -67,7 +67,7 @@ test('choosing a boss: each one fights, and a win is remembered', async ({ page 
     await expect.poll(async () => (await state(page)).opponent.move, { intervals: [50] }).not.toBeNull();
     await page.evaluate(() => window.__test.setHp('opponent', 1));
     await expect(async () => {
-      await page.keyboard.press('KeyO');
+      await page.keyboard.press('KeyQ');
       expect((await state(page)).winner).toBe('player');
     }).toPass({ timeout: 20_000 });
     await expect(page.getByTestId('results')).toBeVisible();
@@ -135,9 +135,10 @@ test('hint: reduced power', async ({ page }) => {
   expect(await unleash(page)).toBe(48);
 });
 
-test('two wrong answers still fire a weaker Ultimate; the second question is grammar', async ({ page }) => {
+test('two wrong answers still fire a weaker Ultimate; the second question is about another topic', async ({ page }) => {
   await begin(page);
   await openUltimate(page);
+  const topic = await page.evaluate(() => window.__test.challenge()!.question.conceptId);
   const right = await correctIndex(page);
   const [a, b] = [0, 1, 2, 3].filter((i) => i !== right);
   await page.getByTestId(`option-${a}`).click();
@@ -145,9 +146,7 @@ test('two wrong answers still fire a weaker Ultimate; the second question is gra
   await page.getByTestId(`option-${b}`).click();
   expect(await unleash(page)).toBe(30);
   await openUltimate(page);
-  await expect(page.getByTestId('challenge')).toContainText('Grammar Power');
-  await expect(page.getByTestId('focus')).toContainText('First Conditional');
-  await expect(page.getByTestId('focus')).toContainText('will + V');
+  expect(await page.evaluate(() => window.__test.challenge()!.question.conceptId)).not.toBe(topic);
 });
 
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {

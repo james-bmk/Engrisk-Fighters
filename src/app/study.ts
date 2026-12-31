@@ -142,23 +142,13 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
     screen.show(warmupEndScreen(alone, picks.length, tomorrow, WARMUP_XP, home));
   }
 
-  /** Battle Arena questions about topics learned in the Dojo, unsolved ones first. */
-  function arenaPool(): Question[] {
-    const learned = content.concepts.filter((c) => progress.lessons.includes(c.id));
-    return practiceOrder(learned.flatMap((c) => c.exercises.filter((e) => e.type === 'choice')), progress).map((e) => {
-      const { concept } = findExercise(content, e.id)!;
-      return {
-        id: e.id, conceptId: concept.id, category: concept.id.startsWith('vocabulary') ? 'vocabulary' : 'grammar',
-        focus: { name: concept.name, structure: '', task: e.task }, prompt: e.prompt, options: e.options!.map((o) => o.text),
-        answerIndex: e.options!.findIndex((o) => o.text === e.answers[0]), hint: e.hints[1], explanation: e.explain,
-      };
-    });
-  }
-
-  /** Answers given in the Arena count as evidence like any other. */
+  /**
+   * Multiple Choice exercises of topics learned in the Dojo count as evidence. Choosing a sentence
+   * does not prove that the learner can write it, so the other Arena questions are not recorded.
+   */
   function recordArena(question: Question, result: { correct: boolean; power: number }, picks: number[], firstTry: boolean) {
     const found = findExercise(content, question.id);
-    if (!found) return;
+    if (!found || found.exercise.type !== 'choice' || !progress.lessons.includes(found.concept.id)) return;
     const { exercise: e, concept } = found;
     progress.answers.push({
       id: newId(), exerciseId: e.id, version: e.version, conceptId: concept.id, type: e.type, stage: e.stage,
@@ -190,6 +180,6 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
     }));
   }
 
-  return { progress, save, lesson, exercise, dojo, notebook, warmup, warmupState, arenaPool, recordArena };
+  return { progress, save, lesson, exercise, dojo, notebook, warmup, warmupState, recordArena };
 }
 export type Study = ReturnType<typeof createStudy>;

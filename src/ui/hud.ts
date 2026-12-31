@@ -33,15 +33,15 @@ export function createHud() {
   const banner = el('div', { className: 'banner', testid: 'banner' });
   const prompt = el('div', { className: 'ultimate-prompt', testid: 'ultimate-prompt' }, S.ultimateReady);
   const skills = ([
-    ['O', 'fireball', (p) => p.fireballCooldown, combat.fireball.cooldown],
-    ['Q', 'rising', (p) => p.cooldowns.rising, combat.rising.cooldown],
-    ['E', 'rush', (p) => p.cooldowns.rush, combat.rush.cooldown],
-    ['F', 'shield', (p) => p.cooldowns.shield, combat.fireShield.cooldown],
+    ['I', 'rising', (p) => p.cooldowns.rising, combat.rising.cooldown],
+    ['O', 'rush', (p) => p.cooldowns.rush, combat.rush.cooldown],
+    ['P', 'shield', (p) => p.cooldowns.shield, combat.fireShield.cooldown],
+    ['Q', 'fireball', (p) => p.fireballCooldown, combat.fireball.cooldown],
   ] as [string, string, (p: PlayerState) => number, number][]).map(([key, id, left, full]) => {
     const name = S.controls.find(([k]) => k === key)![1];
     return { left, full, node: el('div', { className: 'skill', testid: `${id}-ready` }, el('b', {}, key), ` ${name}`) };
   });
-  const skillKeys = ['O', 'Q', 'E', 'F'];
+  const skillKeys = ['I', 'O', 'P', 'Q'];
   const combo = el('div', { className: 'combo', testid: 'combo' });
   const help = el('div', { className: 'help' }, ...S.controls.slice(0, -1).filter(([k]) => !skillKeys.includes(k)).flatMap(([k, w]) => [el('b', {}, k), ` ${w}  `]));
   const node = el('div', { className: 'hud', hidden: true }, player.node, opponent.node, banner, prompt, el('div', { className: 'skills' }, ...skills.map((s) => s.node)), combo, help);
