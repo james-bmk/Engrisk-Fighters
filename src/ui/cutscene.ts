@@ -14,7 +14,7 @@ const button = (label: string, testid: string, className: string, onclick: () =>
   el('button', { type: 'button', testid, className, onclick: (e) => { e.stopPropagation(); onclick(); } }, label);
 
 /** Plays a cutscene over the whole stage. `done` runs once, when it is skipped or closed. */
-export function playCutscene(script: Cutscene, root: HTMLElement, soundOn: () => boolean, done: () => void) {
+export function playCutscene(script: Cutscene, root: HTMLElement, soundOn: () => boolean, done: () => void, onward?: string) {
   const audio = createCutsceneAudio(soundOn);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let player = new CutscenePlayer(script);
@@ -80,8 +80,8 @@ export function playCutscene(script: Cutscene, root: HTMLElement, soundOn: () =>
       text.className = '';
       text.replaceChildren(...(ending ? [el('div', { className: 'cine-end', testid: 'cine-end' },
         el('h1', {}, script.title.toUpperCase()),
-        el('div', {}, el('p', {}, el('b', { className: 'gold' }, TEXT.chapter)), el('p', {}, TEXT.soon),
-          el('div', { className: 'row' }, button(TEXT.menu, 'cine-menu', 'primary small', close), button(TEXT.again, 'cine-again', 'small', again))))] : []));
+        el('div', {}, el('p', {}, el('b', { className: 'gold' }, TEXT.chapter)), ...(onward ? [] : [el('p', {}, TEXT.soon)]),
+          el('div', { className: 'row' }, button(onward ?? TEXT.menu, 'cine-menu', 'primary small', close), button(TEXT.again, 'cine-again', 'small', again))))] : []));
       text.querySelector('button')?.focus();
       return;
     }

@@ -75,7 +75,9 @@ export const STRINGS = {
   next: 'Next',
   level: 'Fighter Level',
   notebook: 'Notebook',
-  story: '▶ Story: The Voice Thief',
+  story: '▶ Watch the opening',
+  hushNew: 'HUSH: THE VOICE THIEF  ·  New adventure',
+  hushContinue: (name: string, level: number) => `HUSH: THE VOICE THIEF  ·  Continue (${name}, Level ${level})`,
   modes: {
     adventure: ['Adventure', 'Explore the village. Your English changes the world.'],
     dojo: ['Dojo', 'Learn a topic, then train it step by step.'],

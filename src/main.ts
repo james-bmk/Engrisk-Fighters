@@ -4,6 +4,7 @@ import './ui/styles.css';
 import combat from '../content/combat.json';
 import opening from '../content/cutscenes/opening.json';
 import { createAdventure } from './app/adventure';
+import { createHush } from './app/hush';
 import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
@@ -104,14 +105,15 @@ async function start() {
   };
   const study = createStudy(learning, progressRepo, progress, screen);
 
-  const world = (name: 'village' | 'arena') => {
-    const [on, off] = name === 'arena' ? [scene, village] : [village, scene];
-    off.scene.sleep();
-    on.scene.wake();
+  const world = (name: 'village' | 'arena' | 'hush') => {
+    const all = { village, arena: scene, hush: hush.scene };
+    for (const [key, s] of Object.entries(all)) if (key !== name) s.scene.sleep();
+    all[name].scene.wake();
   };
 
-  /** The three modes. */
+  /** The main menu. */
   const home = () => {
+    hush.stop();
     controller = null;
     paused = false;
     hud.node.hidden = true;
@@ -124,6 +126,7 @@ async function start() {
         else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
         else if (mode === 'story') story();
+        else if (mode === 'hush') { world('hush'); hush.open(); }
         else if (mode === 'notebook') study.notebook(home);
         else menu();
       },
@@ -144,8 +147,11 @@ async function start() {
     });
   };
 
+  const hush = createHush({ progress, study, screen, cover, layer, pool: arenaPool, concepts: learning.concepts, rng: arenaRng, sound, home });
+  stage.insertBefore(hush.node, layer);
+
   const village = new VillageScene({
-    ready: () => village.scene.launch('arena'),
+    ready: () => village.scene.launch('hush').launch('arena'),
     canMove: () => adventure.canMove(),
     move: () => walk.direction(),
     near(place) {
@@ -264,6 +270,7 @@ async function start() {
   // Holding Enter must not skip the feedback that appears after an answer.
   addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }, true);
   addEventListener('keydown', (e) => {
+    if (hush.active) return hush.key(e);
     const press = (id: string) => layer.querySelector<HTMLButtonElement>(`[data-testid=${id}]`)?.click();
     if (e.code === 'Escape') {
       if (!controller) adventure.togglePause();
@@ -286,6 +293,7 @@ async function start() {
   addEventListener('blur', () => {
     input.clear();
     walk.clear();
+    hush.blur();
     pause();
   });
 
@@ -300,13 +308,14 @@ async function start() {
     banner: false,
     audio: { noAudio: true },
     input: { keyboard: false },
-    scene: [village, scene],
+    scene: [village, hush.scene, scene],
   });
 
   // Test hook, compiled only into the end-to-end test build.
   if (import.meta.env.MODE === 'e2e') {
     Object.assign(window, {
       __test: {
+        hush: hush.test,
         village: () => ({ ...village.player, near: near?.id ?? null }),
         teleport: (x: number, y: number) => Object.assign(village.player, { x, y }),
         progress: () => progress,

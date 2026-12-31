@@ -3,7 +3,7 @@
   "steps": [
     { "id": "camp", "chapter": 1, "goal": "Walk to the campfire", "vi": "Đi tới đống lửa trại", "area": "village", "prop": "camp", "done": ["camp:village"], "start": "wake" },
     { "id": "fight", "chapter": 1, "goal": "Beat 4 monsters", "vi": "Hạ 4 con quái", "area": "village", "prop": ["f0", "f1", "f3"], "done": ["kills>=4"], "start": "camp" },
-    { "id": "free", "chapter": 1, "goal": "Give 3 people their voices back", "vi": "Trả lại tiếng nói cho 3 người", "area": "village", "prop": ["mia", "ben", "lily"], "done": ["free>=3"], "start": "first-skill" },
+    { "id": "free", "chapter": 1, "goal": "Give 3 people their voices back", "vi": "Trả lại tiếng nói cho 3 người", "area": "village", "prop": ["mia", "ben", "lily"], "done": ["free>=3"], "start": "first-skill", "gives": "i" },
     { "id": "shrine", "chapter": 1, "goal": "Find the old shrine in the east", "vi": "Tìm bệ thờ cổ ở phía đông", "area": "village", "prop": "shrine-o", "done": ["skill:o"], "start": "shrine" },
     { "id": "crypt", "chapter": 1, "goal": "Go down into the Bell Crypt", "vi": "Xuống Hầm mộ chuông", "area": "crypt", "prop": "in", "done": ["been:crypt"], "start": "crypt" },
     { "id": "bell", "chapter": 1, "goal": "Reach the great bell", "vi": "Tới chỗ quả chuông lớn", "area": "crypt", "prop": ["shrine-p", "key", "shrine-u", "boss"], "done": ["boss:bellkeeper"], "start": "in-crypt" },
@@ -11,7 +11,7 @@
     { "id": "stones", "chapter": 2, "goal": "Read 3 memory stones", "vi": "Đọc 3 tảng đá ký ức", "area": "woods", "prop": ["s1", "s2", "s3"], "done": ["stone>=3"], "start": "in-woods" },
     { "id": "temple", "chapter": 2, "goal": "Enter the Lost Temple", "vi": "Vào Đền đã mất", "area": "temple", "prop": "in", "done": ["been:temple"], "start": "temple" },
     { "id": "mask", "chapter": 2, "goal": "Find Kai", "vi": "Tìm Kai", "area": "temple", "prop": ["west", "east", "door2", "boss"], "done": ["boss:kai"], "start": "in-temple" },
-    { "id": "cliffs", "chapter": 3, "goal": "Climb the Storm Cliffs with Kai", "vi": "Cùng Kai leo Vách đá bão tố", "area": "cliffs", "prop": "camp", "done": ["been:cliffs"], "start": "after-kai" },
+    { "id": "cliffs", "chapter": 3, "goal": "Climb the Storm Cliffs with Kai", "vi": "Cùng Kai leo Vách đá bão tố", "area": "cliffs", "prop": "camp", "done": ["been:cliffs"], "start": "after-kai", "sets": ["ultimate:stolen"] },
     { "id": "lights", "chapter": 3, "goal": "Light the 2 crystals", "vi": "Thắp sáng 2 viên pha lê", "area": "cliffs", "prop": ["west-light", "east-light"], "done": ["crystal:west-light", "crystal:east-light"], "start": "in-cliffs" },
     { "id": "fortress", "chapter": 3, "goal": "Cross the bridge to the fortress", "vi": "Qua cầu tới pháo đài", "area": "fortress", "prop": "in", "done": ["been:fortress"], "start": "bridge" },
     { "id": "hush", "chapter": 3, "goal": "Take back your Ultimate and find Hush", "vi": "Lấy lại Ultimate và tìm Hush", "area": "fortress", "prop": ["shrine-u2", "key", "boss"], "done": ["boss:hush"], "start": "in-fortress" }

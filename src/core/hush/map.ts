@@ -20,6 +20,8 @@ const seeded = (text: string) => {
 /** Tiles a prop stands on, so nothing can be walked through or built over. */
 export function blockedTiles(p: Prop): [number, number][] {
   if (p.type === 'house') return [-2, -1, 0, 1].flatMap((dx) => [[p.x + dx, p.y], [p.x + dx, p.y - 1]] as [number, number][]);
+  // The rock around a cave mouth or gate.
+  if (p.type === 'exit' && p.look && p.look !== 'stairs') return [-1, 0, 1].flatMap((dx) => [[p.x + dx, p.y - 1], [p.x + dx, p.y - 2]] as [number, number][]);
   if (['chest', 'npc', 'captive', 'shrine', 'stone', 'crystal', 'sign', 'shop', 'camp', 'statue'].includes(p.type)) return [[p.x, p.y]];
   return [];
 }
@@ -49,7 +51,7 @@ export function buildArea(spec: AreaSpec): Area {
       }
     } else {
       const [, t, density, x, y, rw, rh] = op;
-      const clear = (px: number, py: number) => spec.props.every((p) => Math.abs(p.x - px) > (p.type === 'foes' ? 1 : 2) + (p.type === 'house' ? 2 : 0) || Math.abs(p.y - py) > (p.type === 'house' ? 4 : 2));
+      const clear = (px: number, py: number) => spec.props.every((p) => Math.abs(p.x - px) > (p.type === 'foes' ? 1 : 2) + (p.type === 'house' ? 2 : 0) || Math.abs(p.y - py) > (p.type === 'house' || p.look === 'cave' ? 4 : 2));
       const edge = (px: number, py: number) => [[0, 1], [1, 0], [0, -1], [-1, 0]].every(([dx, dy]) => grid[py + dy!]?.[px + dx!] !== ',');
       for (let j = y; j < y + rh; j++) for (let i = x; i < x + rw; i++) if (rng() < density && grid[j]?.[i] === '.' && clear(i, j) && edge(i, j)) put(i, j, t);
     }
@@ -58,7 +60,6 @@ export function buildArea(spec: AreaSpec): Area {
     const door = spec.props.some((p) => p.type === 'exit' && x >= p.x && x < p.x + (p.w ?? 1) && Math.abs(y - p.y) < 2);
     if ((x < 2 || y < 2 || x >= w - 2 || y >= h - 2) && !door) put(x, y, spec.border);
   }
-  // Houses and people stand on solid ground tiles that nobody can enter.
   return { spec, w, h, grid };
 }
 

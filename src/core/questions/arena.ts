@@ -68,9 +68,10 @@ export function buildArenaPool(content: QuestionContent, concepts: readonly Conc
  * Choosing and typing take turns, and so do topics: the one asked longest ago comes next, topics
  * learned in the Dojo first. Inside a topic it takes a question not seen lately, of another kind
  * than last time, not yet solved alone.
+ * `want` lets the adventure choose the kind, or stay with some topics.
  * What was asked is kept in the saved progress, so a new match or a new day does not start over.
  */
-export function nextArenaQuestion(pool: readonly ArenaItem[], progress: Pick<Progress, 'arena' | 'lessons' | 'answers'>, rng: () => number): Question {
+export function nextArenaQuestion(pool: readonly ArenaItem[], progress: Pick<Progress, 'arena' | 'lessons' | 'answers'>, rng: () => number, want: { typed?: boolean; only?: (q: ArenaItem) => boolean } = {}): Question {
   const byId = new Map(pool.map((q) => [q.id, q]));
   const seen = progress.arena.filter((id) => byId.has(id));
   // The same exercise can be typed or chosen: having met one, the other is not new either.
@@ -79,14 +80,18 @@ export function nextArenaQuestion(pool: readonly ArenaItem[], progress: Pick<Pro
   const topicAt = new Map(seen.map((id, i) => [byId.get(id)!.conceptId, i]));
   const solved = new Set(progress.answers.filter(isIndependent).map((r) => r.exerciseId));
   const last = byId.get(seen.at(-1) ?? '');
-  const typingNext = last !== undefined && !last.typed;
+  const typingNext = want.typed ?? (last !== undefined && !last.typed);
+  const fits = pool.filter((q) => (want.only?.(q) ?? true));
+  const same = fits.filter((q) => Boolean(q.typed) === typingNext);
+  // A small group may have no question of the wanted kind.
+  const from = same.length ? same : fits.length ? fits : pool;
   const rank = (q: ArenaItem) => [
     topicAt.get(q.conceptId) ?? -1, progress.lessons.includes(q.conceptId) ? 0 : 1,
     at.get(exerciseOf(q.id)) ?? -1, q.form === last?.form ? 1 : 0, solved.has(exerciseOf(q.id)) ? 1 : 0,
   ];
-  const topics = shuffle([...new Set(pool.map((q) => q.conceptId))], rng);
+  const topics = shuffle([...new Set(from.map((q) => q.conceptId))], rng);
   const compare = (a: number[], b: number[]) => a.reduce((d, x, i) => d || x - b[i]!, 0);
-  const [pick] = shuffle(pool.filter((q) => Boolean(q.typed) === typingNext), rng)
+  const [pick] = shuffle(from, rng)
     .map((q) => ({ q, r: rank(q) }))
     // Topics that tie are taken in a random order, whatever number of questions they have.
     .sort((a, b) => compare(a.r.slice(0, 2), b.r.slice(0, 2)) || topics.indexOf(a.q.conceptId) - topics.indexOf(b.q.conceptId) || compare(a.r, b.r));

@@ -111,4 +111,7 @@ export interface Step {
   done: string[];
   /** Said when the step begins. */
   start?: string;
+  /** Also when it begins: a skill that wakes up, and flags that become true. */
+  gives?: SkillKey;
+  sets?: string[];
 }

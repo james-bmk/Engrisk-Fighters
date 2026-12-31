@@ -4,7 +4,7 @@ import { areaSpec, ELEMENTS, FOES, ITEMS, STORY, WORLD } from '../../src/core/hu
 import { advantage, createWorld, ENERGY, placeProps, releaseUltimate, spawnFoe, step, type GameEvent, type Input, type World } from '../../src/core/hush/engine';
 import { addToBag, BAG_SIZE, breakDown, chestLoot, heroStats, monsterLoot, rollItem, sell, statOf, upgrade, wear } from '../../src/core/hush/loot';
 import { blockedTiles, buildArea, centre, reachable, TILE, WALKABLE } from '../../src/core/hush/map';
-import { advanceStory, allTrue, gainXp, isTrue, newSave, setFlag, unlockSkill, upgradeSkill, weakTopics, noteTopic, xpToNext } from '../../src/core/hush/save';
+import { activeRanks, advanceStory, allTrue, flagOf, gainXp, isOpen, isTrue, newSave, setFlag, unlockSkill, upgradeSkill, weakTopics, noteTopic, xpToNext } from '../../src/core/hush/save';
 import type { AreaSpec, Element, Prop, SkillKey } from '../../src/core/hush/types';
 
 const FLAT: AreaSpec = { id: 'flat', name: '', vi: '', theme: 'cave', chapter: 1, level: 1, w: 30, h: 30, fill: '_', ops: [], props: [] };
@@ -55,7 +55,6 @@ describe('world', () => {
     const save = newSave('A', 'fire');
     const areas = new Map(WORLD.map((a) => [a.id, buildArea(a)]));
     const at = new Map<string, Set<string>>();
-    const open = (p: Prop) => allTrue(save, p.needs) && (!p.lock || save.flags.includes(`door:${p.id}`));
     const key = (a: string, p: Prop) => `${a}/${p.id}`;
     const explore = () => {
       const starts: [string, number, number][] = [['village', 28, 33]];
@@ -64,7 +63,7 @@ describe('world', () => {
       for (const [id, x, y] of starts) {
         setFlag(save, `been:${id}`);
         const spec = areaSpec(id);
-        const closed = new Set(spec.props.filter((p) => allTrue(save, p.when)).flatMap((p) => [...blockedTiles(p), ...(p.type === 'door' && !open(p) ? Array.from({ length: p.w ?? 1 }, (_, i) => [p.x + i, p.y] as [number, number]) : [])].map(([a, b]) => `${a},${b}`)));
+        const closed = new Set(spec.props.filter((p) => allTrue(save, p.when)).flatMap((p) => [...blockedTiles(p), ...(p.type === 'door' && !isOpen(save, id, p) ? Array.from({ length: p.w ?? 1 }, (_, i) => [p.x + i, p.y] as [number, number]) : [])].map(([a, b]) => `${a},${b}`)));
         const seen = reachable(areas.get(id)!, x, y, closed);
         at.set(id, new Set([...(at.get(id) ?? []), ...seen]));
         for (const p of spec.props) {
@@ -82,7 +81,7 @@ describe('world', () => {
           if (p.type === 'crystal') setFlag(save, `crystal:${p.id}`);
           if (p.type === 'shrine') unlockSkill(save, p.skill!);
           if (p.type === 'key' && !save.flags.includes(key(id, p))) { setFlag(save, key(id, p)); save.keys += 1; }
-          if (p.type === 'door' && p.lock && allTrue(save, p.needs) && !save.flags.includes(`door:${p.id}`)) { if (p.lock === 'rune') setFlag(save, `door:${p.id}`); else if (save.keys) { save.keys -= 1; setFlag(save, `door:${p.id}`); } }
+          if (p.type === 'door' && p.lock && allTrue(save, p.needs) && !isOpen(save, id, p)) { if (p.lock === 'rune') setFlag(save, flagOf(id, p)); else if (save.keys) { save.keys -= 1; setFlag(save, flagOf(id, p)); } }
           if (p.type === 'boss') setFlag(save, `boss:${p.foe}`);
         }
       }
@@ -92,6 +91,9 @@ describe('world', () => {
     for (let round = 0; round < 40 && save.step < STORY.steps.length; round++) { explore(); order.push(...advanceStory(save, STORY.steps).map((s) => s.id)); }
     expect(order).toEqual(STORY.steps.slice(1).map((s) => s.id));
     expect(save.step).toBe(STORY.steps.length);
+    expect([save.ranks, activeRanks(save).u]).toEqual([{ i: 1, o: 1, p: 1, u: 1 }, 0]);
+    setFlag(save, 'ultimate:back');
+    expect(activeRanks(save).u).toBe(1);
   });
 });
 

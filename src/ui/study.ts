@@ -12,13 +12,14 @@ export const button = (label: string, onclick: () => void, testid: string, class
 const vi = (text: string, className = 'vi') => el('p', { className, lang: 'vi' }, text);
 const face = (who: string) => { const c = portrait(who); c.className = 'face'; return c; };
 
-export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup' | 'story'): void; sound(): void }) {
+export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup' | 'story' | 'hush'): void; sound(): void }) {
   const card = (mode: 'adventure' | 'dojo' | 'arena') =>
     el('button', { type: 'button', className: `mode ${mode}`, testid: `mode-${mode}`, onclick: () => on.open(mode) }, el('i'), el('b', {}, S.modes[mode][0]), el('span', {}, S.modes[mode][1]));
   const known = concepts.filter((c) => masteryOf(c, progress).level >= 3).length;
   return el('div', { className: 'screen home', testid: 'home' },
     el('h1', { className: 'logo' }, 'ENGRISK', el('br'), 'FIGHTERS'),
     el('div', { className: 'modes' }, card('adventure'), card('dojo'), card('arena')),
+    button(progress.hush ? S.hushContinue(progress.hush.name, progress.hush.level) : S.hushNew, () => on.open('hush'), 'open-hush', 'primary hush-start'),
     el('div', { className: 'row' }, button(S.story, () => on.open('story'), 'open-story', 'small'),
       ...(warmup === 'ready' ? [button(S.warmup, () => on.open('warmup'), 'open-warmup', 'primary small')] : warmup === 'done' ? [el('span', { className: 'gold done-today', testid: 'warmup-done' }, `✓ ${S.warmupDone}`)] : [])),
     el('div', { className: 'row status' },
@@ -201,8 +202,9 @@ export function notebookScreen(progress: Progress, describe: (r: AnswerRecord) =
 }
 
 /* Adventure overlays. */
-export function dialogue(who: string, text: string, viText: string | undefined, showVi: boolean, on: { next(): void; translate(): void }) {
-  return el('div', { className: 'dialogue', testid: 'dialogue' }, face(who),
+/** One line of a talk. `picture` replaces the usual portrait. */
+export function dialogue(who: string, text: string, viText: string | undefined, showVi: boolean, on: { next(): void; translate(): void }, picture?: HTMLCanvasElement) {
+  return el('div', { className: 'dialogue', testid: 'dialogue' }, picture ?? face(who),
     el('div', { className: 'speech' }, el('b', {}, who), el('p', { testid: 'speech' }, text), ...(showVi && viText ? [vi(viText)] : [])),
     el('div', { className: 'talk-buttons' }, button(S.talkNext, on.next, 'talk-next', 'primary small'),
       ...(viText ? [button(showVi ? S.english : S.translate, on.translate, 'translate', 'chip tiny')] : [])));

@@ -1,4 +1,4 @@
-import { SKILL_KEYS, type Element, type Item, type SkillKey, type Slot, type Step } from './types';
+import { SKILL_KEYS, type Element, type Item, type Prop, type SkillKey, type Slot, type Step } from './types';
 
 export type Level = 'easy' | 'normal' | 'hard';
 /** The whole adventure. Kept inside the learning progress, in this browser only. */
@@ -80,13 +80,23 @@ export function isTrue(save: HushSave, rule: string): boolean {
 }
 export const allTrue = (save: HushSave, rules: readonly string[] = []) => rules.every((r) => isTrue(save, r));
 
+/** What is remembered about one thing in one area: "chest:crypt/c1". */
+export const flagOf = (area: string, p: Pick<Prop, 'type' | 'id'>) => `${p.type}:${area}/${p.id}`;
+export const isOpen = (save: HushSave, area: string, p: Prop) => (p.lock ? has(save, flagOf(area, p)) : allTrue(save, p.needs));
+/** The Ultimate is stolen for a while in Chapter 3. */
+export const activeRanks = (save: HushSave): Record<SkillKey, number> => ({ ...save.ranks, u: has(save, 'ultimate:stolen') && !has(save, 'ultimate:back') ? 0 : save.ranks.u });
+
 /** Moves the story on. Returns the steps that have just begun. */
 export function advanceStory(save: HushSave, steps: readonly Step[]): Step[] {
   const begun: Step[] = [];
   while (save.step < steps.length && allTrue(save, steps[save.step]!.done)) {
     save.step += 1;
     save.stepKills = 0;
-    if (steps[save.step]) begun.push(steps[save.step]!);
+    const next = steps[save.step];
+    if (!next) break;
+    if (next.gives) unlockSkill(save, next.gives);
+    for (const flag of next.sets ?? []) setFlag(save, flag);
+    begun.push(next);
   }
   return begun;
 }
