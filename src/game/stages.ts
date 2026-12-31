@@ -3,7 +3,7 @@ import { canvas, cloud, glow, lantern, VIEW_H, VIEW_W, type Canvas } from './pix
 /** Where the fighters stand, in 320x180 art pixels. */
 export const FLOOR_Y = 154;
 
-const noise = (x: number, y: number) => {
+export const noise = (x: number, y: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return n - Math.floor(n);
 };

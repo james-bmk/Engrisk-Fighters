@@ -10,3 +10,4 @@
 | Làng, nhân vật Mia, Robot, Blaze (bản Adventure) | Vẽ bằng code (`src/game/pixelArt.ts`) | Tự tạo |
 | Bài học và bài tập Phase 2A | Soạn cho dự án, **giáo viên cần duyệt** (`content/learning/`) | Tự tạo |
 | Font Be Vietnam Pro (toàn bộ chữ), Press Start 2P (chỉ logo) | Fontsource (npm), file trong `src/assets/fonts/` | SIL OFL 1.1, kèm license |
+| Cutscene mở đầu: Kai, Hush, dân làng, nhân vật trùm mũ, 10 cảnh, nhạc và hiệu ứng | Vẽ và tổng hợp bằng code (`src/game/cutscene/`, `src/ui/cutsceneAudio.ts`) | Tự tạo |

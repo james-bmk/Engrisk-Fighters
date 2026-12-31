@@ -1,0 +1,22 @@
+.cine { position: absolute; inset: 0; background: #05030f; cursor: pointer; overflow: hidden; }
+.cine > canvas { position: absolute; inset: 0; width: 960px; height: 540px; image-rendering: pixelated; }
+.cine::before, .cine::after { content: ''; position: absolute; left: 0; right: 0; height: 34px; background: #05030f; z-index: 1; }
+.cine::before { top: 0; } .cine::after { bottom: 0; }
+.cine-top { position: absolute; top: 44px; right: 16px; z-index: 3; display: flex; gap: 8px; }
+.cine-top button { font-size: 15px; padding: 5px 12px 8px; background: rgba(23, 16, 51, 0.82); }
+.cine-text { position: absolute; z-index: 2; left: 60px; right: 60px; bottom: 12px; min-height: 84px; display: flex; gap: 20px; align-items: center; padding: 10px 20px 12px; background: rgba(16, 9, 44, 0.9); box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--tone, var(--edge)); }
+.cine-text > div { flex: 1; }
+.cine-text b { display: block; font: 700 16px/1.35 var(--text); color: var(--tone); }
+.cine-text p { text-align: left; font: 700 24px/1.35 var(--text); }
+.cine-text p.vi { font: 500 17px/1.4 var(--text); margin-top: 2px; }
+.cine-text .rest { visibility: hidden; }
+.cine-text button { visibility: hidden; white-space: nowrap; } .cine-text.waiting button { visibility: visible; }
+.cine-text.narrator { --tone: #8d84bb; } .cine-text.kai { --tone: #7fe0c8; } .cine-text.hush { --tone: #d08cff; } .cine-text.voice { --tone: #a8f0ff; }
+.cine-text.hush p.en { letter-spacing: 3px; }
+.cine-text.shout p.en { font-size: 34px; line-height: 1.2; color: #ffe08a; text-transform: uppercase; }
+.cine-end { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 58px 0 44px; pointer-events: none; animation: cine-in 1.2s; }
+.cine-end button { pointer-events: auto; }
+.cine-end h1 { font: 38px/1.5 var(--logo); text-align: center; text-shadow: 4px 4px 0 #4a1f7a; color: #f0e4ff; }
+.cine-end p { text-shadow: 2px 2px 0 #0a0618; font-size: 18px; }
+.cine-end > div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+@keyframes cine-in { from { opacity: 0; } }

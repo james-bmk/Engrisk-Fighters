@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import './ui/styles.css';
 import combat from '../content/combat.json';
+import opening from '../content/cutscenes/opening.json';
 import { createAdventure } from './app/adventure';
 import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
@@ -13,6 +14,8 @@ import { localLearningRepository } from './data/learningRepository';
 import { createLocalProgressRepository } from './data/progressRepository';
 import { ArenaScene, HEIGHT, WIDTH } from './game/arenaScene';
 import { VillageScene, ZOOM, type Place } from './game/villageScene';
+import type { Cutscene } from './core/cutscene/cutscene';
+import { playCutscene } from './ui/cutscene';
 import { el } from './ui/dom';
 import { createHud } from './ui/hud';
 import { challengeScreen, menuScreen, pauseScreen, resultsScreen, showSecondsLeft } from './ui/screens';
@@ -124,6 +127,7 @@ async function start() {
         if (mode === 'adventure') screen.show(missionList(learning.missions, progress, { start: (m) => adventure.start(m), back: home }));
         else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
+        else if (mode === 'story') story();
         else if (mode === 'notebook') study.notebook(home);
         else menu();
       },
@@ -132,6 +136,16 @@ async function start() {
         home();
       },
     }));
+  };
+
+  /** The opening of the story. It covers everything and gives the screen back at the end. */
+  const story = (then = home) => {
+    screen.show(null);
+    layer.inert = true;
+    playCutscene(opening as Cutscene, cover, () => sound.enabled, () => {
+      layer.inert = false;
+      then();
+    });
   };
 
   const village = new VillageScene({
@@ -206,9 +220,14 @@ async function start() {
 
   const scene = new ArenaScene({
     ready: () => {
-      home();
-      // The first thing after opening the game on a new day.
-      if (study.warmupState() === 'ready') void study.warmup(home);
+      const begin = () => {
+        home();
+        // The first thing after opening the game on a new day.
+        if (study.warmupState() === 'ready') void study.warmup(home);
+      };
+      // A direct link for showing the opening: ?cutscene=opening
+      if (params.get('cutscene') === opening.id) story(begin);
+      else begin();
     },
     controller: () => controller,
     paused: () => paused,
