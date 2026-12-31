@@ -13,7 +13,7 @@ const FONT = "'Be Vietnam Pro', sans-serif";
 type Image = Phaser.GameObjects.Image;
 
 /** How one thing looks right now. */
-export interface PropState { visible: boolean; on: boolean }
+export interface PropState { visible: boolean; on: boolean; /** Colour of the "!" over somebody with a side quest. */ sign?: string | undefined }
 export interface HushHooks {
   /** Runs one tick when the game is not paused, and returns what happened. */
   tick(): GameEvent[] | null;
@@ -27,7 +27,7 @@ export interface HushHooks {
 
 export class HushScene extends Phaser.Scene {
   private ground: Image | null = null;
-  private props = new Map<string, { p: Prop; image: Image; light?: Image }>();
+  private props = new Map<string, { p: Prop; image: Image; light?: Image; sign?: string | undefined }>();
   private fixed: Phaser.GameObjects.GameObject[] = [];
   private spikes: Image[] = [];
   private pool = new Map<string, Image>();
@@ -126,6 +126,7 @@ export class HushScene extends Phaser.Scene {
         this.props.set(p.id, had);
       }
       had.image.setTexture(look);
+      had.sign = s.sign;
       const light = p.type === 'camp' && s.on ? [255, 150, 60, 52] : p.type === 'lamp' ? [255, 180, 90, 34] : p.type === 'crystal' && s.on ? [120, 240, 255, 40] : p.type === 'shrine' && s.on ? [200, 160, 255, 34] : null;
       if (light && !had.light) {
         const [r, g, b, size] = light as [number, number, number, number];
@@ -147,6 +148,7 @@ export class HushScene extends Phaser.Scene {
       case 'crystal': return this.tex(`crystal-${on}`, () => art.crystalArt(on));
       case 'sign': return this.tex('sign', art.signArt);
       case 'statue': return this.tex(`statue-${p.look}`, () => art.statueArt(p.look ?? ''));
+      case 'find': return on ? null : this.tex(`find-${p.look}`, () => art.findArt(p.look!));
       case 'key': return on ? null : this.tex('key', art.keyArt);
       case 'door': return on ? null : this.tex(`door-${p.w ?? 1}-${p.lock}-${theme}`, () => art.doorArt(p.w ?? 1, p.lock, theme));
       case 'exit': return p.look ? this.tex(`way-${p.look}`, () => art.entranceArt(p.look!)) : on ? null : this.tex('way-closed', () => art.boomArt('roots', 22, 2));
@@ -237,10 +239,11 @@ export class HushScene extends Phaser.Scene {
     this.top.clear().setDepth(h.y + 6);
     const flicker = Math.floor(this.clock * 9);
 
-    for (const { p, image, light } of this.props.values()) {
+    for (const { p, image, light, sign } of this.props.values()) {
+      if (sign) this.sprite(`quest-${p.id}`, this.tex(`sign-${sign}`, () => art.signMark(sign)), image.x, image.y - image.height - 7 + Math.sin(this.clock * 4) * 1.5, 9400);
       if (p.type === 'camp' && image.texture.key.startsWith('camp-1')) image.setTexture(`camp-1${flicker % 4}`);
       light?.setAlpha(0.85 + Math.sin(this.clock * 4 + p.x) * 0.13);
-      if (p.type === 'key') image.y = p.y * TILE + 12 + Math.sin(this.clock * 3) * 2;
+      if (p.type === 'key' || (p.type === 'find' && p.look !== 'box')) image.y = p.y * TILE + 12 + Math.sin(this.clock * 3) * 2;
     }
     const up = spikesUp(w.tick) ? 'spike-1' : 'spike-0';
     for (const s of this.spikes) if (s.texture.key !== up) s.setTexture(up);

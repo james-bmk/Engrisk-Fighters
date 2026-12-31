@@ -304,7 +304,7 @@ describe('fighting', () => {
     const place = () => placeProps(w, (p) => allTrue(save, p.when), (p) => allTrue(save, p.needs) && !p.lock, () => false);
     place();
     expect(w.blocks.get('22,23')).toBe('door1');
-    for (const f of w.foes) if (f.group === 'hall') f.hp = f.maxHp = 1;
+    for (const f of w.foes) if (f.group === 'hall') { f.hp = f.maxHp = 1; f.x = w.hero.x; f.y = w.hero.y - 20; }
     const events: GameEvent[] = [];
     for (let i = 0; i < 1500 && !events.some((e) => e.type === 'clear'); i++) { w.hero.hp = 100; events.push(...step(w, { ...NONE, attack: true })); }
     expect(events.filter((e) => e.type === 'clear')).toEqual([{ type: 'clear', group: 'hall' }]);

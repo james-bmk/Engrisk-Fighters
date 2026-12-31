@@ -1,9 +1,11 @@
 import opening from '../../content/cutscenes/opening.json';
 import { answer, answerText, createChallenge, POWER, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
-import { areaSpec, ELEMENTS, elementSpec, FOES, ITEMS, STORY, type TalkLine } from '../core/hush/content';
+import { openBosses } from '../core/arena/locks';
+import { areaSpec, ELEMENTS, elementSpec, FOES, ITEMS, QUESTS, STORY, type Quest, type TalkLine } from '../core/hush/content';
 import { createWorld, dropLoot, heal, placeProps, releaseUltimate, step, TPS, type GameEvent, type HeroInfo, type World } from '../core/hush/engine';
-import { addToBag, breakDown, buyPotion, chestLoot, claimChest, heroStats, monsterLoot, nameOf, sell, takeOff, upgrade, wear, type Loot } from '../core/hush/loot';
+import { addToBag, BAG_SIZE, breakDown, buyPotion, chestLoot, claimChest, heroStats, monsterLoot, nameOf, questItem, sell, takeOff, upgrade, wear, type Loot } from '../core/hush/loot';
 import { buildArea, centre, TILE } from '../core/hush/map';
+import { acceptQuest, countKill, finishQuest, questCount, questState, running } from '../core/hush/quests';
 import { activeRanks, advanceStory, allTrue, flagOf, gainXp, has, isOpen, newSave, noteTopic, setFlag, unlockSkill, upgradeSkill, weakTopics, type HushSave } from '../core/hush/save';
 import type { Element, Item, Prop, SkillKey, Step } from '../core/hush/types';
 import type { Cutscene } from '../core/cutscene/cutscene';
@@ -14,7 +16,7 @@ import { shuffle } from '../core/questions/build';
 import type { Question } from '../core/questions/types';
 import { HushScene } from '../game/hush/scene';
 import { playCutscene } from '../ui/cutscene';
-import { bagScreen, chapterCard, createHero, creditsScreen, endingScreen, fallenScreen, hushHud, mapScreen, markOf, pauseHush, portraitOf, rewardScreen, skillFound, skillsScreen, T, talkedTo, type AskKind, type Mark, type Panel } from '../ui/hush';
+import { bagScreen, chapterCard, createHero, creditsScreen, endingScreen, fallenScreen, hushHud, mapScreen, markOf, pauseHush, portraitOf, questsScreen, rewardScreen, skillFound, skillsScreen, T, talkedTo, tellScreen, type AskKind, type Mark, type Panel } from '../ui/hush';
 import { challengeScreen, showSecondsLeft } from '../ui/screens';
 import type { createSound } from '../ui/sound';
 import { dialogue } from '../ui/study';
@@ -63,7 +65,8 @@ export function createHush(d: Deps) {
   let falls = 0;
 
   const area = () => world!.area.spec;
-  const visible = (p: Prop) => allTrue(save, p.when);
+  const questOf = (id: string) => QUESTS.find((q) => q.id === id)!;
+  const visible = (p: Prop) => allTrue(save, p.when) && (p.type !== 'find' || questState(save, questOf(p.quest!)) === 'on');
   const persist = () => {
     if (world) save.area = area().id;
     progress.hush = save;
@@ -90,7 +93,7 @@ export function createHush(d: Deps) {
   const scene = new HushScene({
     tick: () => (manual ? null : tick()),
     world: () => (active ? world : null),
-    prop: (p) => ({ visible: visible(p), on: p.type === 'npc' ? true : isDone(p) }),
+    prop: (p) => ({ visible: visible(p), on: p.type === 'npc' ? true : isDone(p), sign: signOf(p) }),
     goal: () => (busy || paused || world?.foes.some((f) => f.spec.boss && f.state !== 'sleep') ? null : goalPoint()),
     companion: () => (has(save, 'ultimate:stolen') ? 'none' : 'echo'),
     rendered() {
@@ -104,6 +107,15 @@ export function createHush(d: Deps) {
   });
   scene.items = ITEMS;
 
+  /** Yellow: has a side quest. Green: waits for the hero to come back, or for a message. */
+  function signOf(p: Prop): string | undefined {
+    if (p.type !== 'npc' && !(p.type === 'captive' && isDone(p))) return undefined;
+    const me = `${area().id}/${p.id}`;
+    if (QUESTS.some((q) => 'to' in q.target && q.target.to === me && questState(save, q) === 'on')) return '#8ff09a';
+    const mine = QUESTS.find((q) => q.giver === me);
+    const state = mine && questState(save, mine);
+    return state === 'new' ? '#ffd166' : state === 'ready' ? '#8ff09a' : undefined;
+  }
   function promptOf(p: Prop) {
     if (p.type === 'camp' && isDone(p)) return T.rest;
     if (p.type === 'captive' && isDone(p)) return T.uses.npc!;
@@ -113,6 +125,7 @@ export function createHush(d: Deps) {
 
   /* ---- Places ---- */
   /** The way to the goal: the thing itself, or the exit that leads there. */
+  let arrow = '';
   function goalProp(): Prop | null {
     const now = STORY.steps[save.step];
     if (!now || !world) return null;
@@ -122,7 +135,13 @@ export function createHush(d: Deps) {
       const props = list.map((id) => areaSpec(now.area).props.find((p) => p.id === id)!).filter((p) => allTrue(save, p.when) && !(p.type !== 'exit' && isDone(p, now.area)));
       if (['free', 'stones', 'lights', 'fight'].includes(now.id)) {
         const h = world!.hero;
-        return props.sort((a, b) => Math.hypot(centre(a).x - h.x, centre(a).y - h.y) - Math.hypot(centre(b).x - h.x, centre(b).y - h.y))[0] ?? null;
+const far = (p: Prop) => Math.hypot(centre(p).x - h.x, centre(p).y - h.y);
+        const [nearest] = props.sort((a, b) => far(a) - far(b));
+        // The arrow stays on one goal, unless another is much nearer. It must not jump to and fro on a river bank.
+        const kept = props.find((p) => p.id === arrow);
+        const best = nearest && kept && far(nearest) > far(kept) * 0.6 ? kept : nearest;
+        arrow = best?.id ?? '';
+        return best ?? null;
       }
       return props[0] ?? null;
     };
@@ -136,6 +155,7 @@ export function createHush(d: Deps) {
   const goalPoint = () => { const p = goalProp(); return p ? { x: (p.x + (p.w ?? 1) / 2) * TILE, y: centre(p).y } : null; };
   function marks(): Mark[] {
     const list = area().props.filter(visible).map((p) => markOf(p, isDone(p))).filter((m): m is Mark => m !== null);
+    for (const p of area().props) { const color = signOf(p); if (color) list.push({ x: p.x + 0.5, y: p.y + 0.5, color, size: 1.3 }); }
     const g = goalPoint();
     return g ? [...list, { x: g.x / TILE, y: g.y / TILE, color: '#ff5ad0', size: 1.6 }] : list;
   }
@@ -167,6 +187,8 @@ export function createHush(d: Deps) {
   /** After anything that changes doors, people or the hero. */
   function refresh() {
     if (!world) return;
+    progress.hush = save;
+    for (const name of openBosses(progress)) hud.toast(`Boss Arena: ${name} is open!`, 'r2');
     const before = world.info.stats.maxHp;
     world.info = info();
     world.hero.hp = Math.min(world.info.stats.maxHp, world.hero.hp + Math.max(0, world.info.stats.maxHp - before));
@@ -178,11 +200,27 @@ export function createHush(d: Deps) {
     persist();
   }
   function showGoal() {
+    const side = running(save);
+    const first = side.find((q) => questState(save, q) === 'ready') ?? side.at(-1);
+    hud.side(first ? sideText(first) + (side.length > 1 ? `  +${side.length - 1} (Q)` : '') : null);
     const now = STORY.steps[save.step];
     if (!now) return hud.goal(0, STORY.after.goal, STORY.after.vi);
     const count = now.done.map((r) => /^(\w+)>=(\d+)$/.exec(r)).find(Boolean);
     const have = count ? (count[1] === 'kills' ? save.stepKills : save.flags.filter((f) => f.startsWith(`${count[1]}:`)).length) : 0;
     hud.goal(now.chapter, count ? `${now.goal} (${Math.min(have, Number(count[2]))}/${count[2]})` : now.goal, now.vi);
+  }
+
+  function sideText(q: Quest) {
+    const [have, need] = questCount(save, q);
+    return have >= need ? `${q.name}: ${T.questReady} ${giverOf(q).name}` : `${q.name}${need > 1 ? ` ${have}/${need}` : ''}`;
+  }
+  const giverOf = (q: Quest) => { const [a, id] = q.giver.split('/') as [string, string]; return areaSpec(a).props.find((p) => p.id === id)!; };
+  /** Tells how far a side quest is. */
+  function questNews(q: Quest) {
+    const ready = questState(save, q) === 'ready';
+    hud.toast(sideText(q), ready ? 'up' : '');
+    if (ready) d.sound.beep(660, 220, 'triangle', 990);
+    refresh();
   }
 
   /* ---- Story ---- */
@@ -385,6 +423,15 @@ export function createHush(d: Deps) {
       refresh();
       return story();
     }
+    if (p.type === 'find') {
+      if (p.talk) return hold(() => talk(STORY.talks[p.talk!]!));
+      setFlag(save, flagOf(a, p));
+      screen.good();
+      scene.sparks(centre(p).x, centre(p).y - 6, '#b8ff9f', 16);
+      return questNews(questOf(p.quest!));
+    }
+    if ((p.type === 'npc' || (p.type === 'captive' && isDone(p))) && (await quest(`${a}/${p.id}`))) return;
+    if (p.type === 'npc') return;
     if (p.type === 'captive' && isDone(p)) { const line = talkedTo(save, p.id); if (line) return hold(() => talk([{ who: p.name!, say: line[1], vi: line[2] }])); return; }
     if (p.type === 'captive') {
       let right = false;
@@ -416,6 +463,53 @@ export function createHush(d: Deps) {
       });
       return refresh();
     }
+  }
+
+  /** Talks about side quests with somebody. False when there is nothing to say about one. */
+  async function quest(me: string): Promise<boolean> {
+    const message = QUESTS.find((q) => 'to' in q.target && q.target.to === me && questState(save, q) === 'on');
+    if (message) {
+      await hold(async () => {
+        const order = shuffle([0, 1, 2], d.rng);
+        for (let missed = false; ; missed = true) {
+          if ((await wait<number>((done) => screen.show(tellScreen(message, order, missed, done)))) === 0) break;
+          screen.bad();
+        }
+        screen.good();
+        setFlag(save, `told:${message.id}`);
+        questNews(message);
+        await talk(message.tell!.heard);
+      });
+      return true;
+    }
+    const q = QUESTS.find((x) => x.giver === me);
+    if (!q) return false;
+    const state = questState(save, q);
+    if (state === 'new') {
+      await hold(() => talk(q.start));
+      acceptQuest(save, q);
+      hud.toast(`${T.questOpen}: ${q.name}`, 'r2');
+      questNews(q);
+    } else if (state === 'on') await hold(() => talk(q.busy));
+    else if (state === 'done') await hold(() => talk([{ who: giverOf(q).name!, say: q.after[0], vi: q.after[1] }]));
+    else await hold(async () => {
+      // The reward must fit first, so nothing can be lost.
+      if (q.reward.item && save.bag.length >= BAG_SIZE) return talk([{ who: giverOf(q).name!, say: T.questBag, vi: T.questBagVi }]);
+      if (q.ask && !(await ask('quest'))) return;
+      const item = q.reward.item ? questItem(ITEMS, Math.max(save.level, area().level), save.nextUid++, d.rng) : null;
+      if (item) addToBag(save, item);
+      finishQuest(save, q);
+      save.coins += q.reward.coins;
+      save.dust += q.reward.dust ?? 0;
+      reward(q.reward.xp);
+      hud.toast(`+ ${q.reward.coins} coins${q.reward.dust ? `, ${q.reward.dust} dust` : ''}, ${q.reward.xp} XP`, 'r2');
+      // Saved before it is shown, so closing the page here loses nothing.
+      refresh();
+      await talk(q.end);
+      if (item) await wait<void>((done) => screen.show(rewardScreen({ item }, null, () => done())));
+    });
+    refresh();
+    return true;
   }
 
   /** XP for monsters and for English. A new level heals and gives a skill point. */
@@ -494,7 +588,7 @@ export function createHush(d: Deps) {
       hud.toast('The crystal wakes up!', 'up');
       refresh();
       void story();
-    } else if (e.type === 'clear') { setFlag(save, `clear:${e.group}`); d.sound.beep(440, 300, 'triangle', 880); refresh(); }
+    } else if (e.type === 'clear') { setFlag(save, `clear:${e.group}`); d.sound.beep(440, 300, 'triangle', 880); refresh(); for (const q of running(save)) if ('clear' in q.target && q.target.clear === e.group) questNews(q); }
     else if (e.type === 'kill') killed(e.foe, w);
     else if (e.type === 'ultimate') void hold(async () => { const c = await ask('ultimate'); releaseUltimate(w, c?.result?.power ?? 0.5, c?.result?.timeUp ?? false); });
     else if (e.type === 'dead') void hold(async () => {
@@ -521,7 +615,8 @@ export function createHush(d: Deps) {
       falls = 0;
       void hold(() => pauseFor(1100)).then(() => story());
     } else {
-      persist();
+      const counted = countKill(save, foe.kind);
+      if (counted.length) counted.forEach(questNews); else persist();
       if (STORY.steps[save.step]?.done.some((r) => r.startsWith('kills'))) { showGoal(); if (!busy) void story(); }
     }
   }
@@ -554,6 +649,7 @@ export function createHush(d: Deps) {
         drink() { drink(); renderPanel(); }, buy() { if (buyPotion(save, ITEMS)) screen.good(); redraw(); }, tab, close: closePanel,
       }));
     } else if (panel === 'skills') screen.show(skillsScreen(save, { improve(k: SkillKey) { if (upgradeSkill(save, k)) screen.good(); redraw(); }, tab, close: closePanel }));
+    else if (panel === 'quests') screen.show(questsScreen(save, { tab, close: closePanel }));
     else if (panel === 'map') {
       const h = world!.hero;
       const danger = world!.foes.some((f) => f.spec.boss && f.state !== 'sleep');
@@ -650,7 +746,7 @@ export function createHush(d: Deps) {
       else if (e.code === 'KeyE') press('talk-next');
       return;
     }
-    const wanted = ({ KeyB: 'bag', KeyT: 'skills', KeyM: 'map' } as const)[e.code as 'KeyB'];
+    const wanted = ({ KeyB: 'bag', KeyT: 'skills', KeyM: 'map', KeyQ: 'quests' } as const)[e.code as 'KeyB'];
     if (wanted) { if (panel === wanted) closePanel(); else openPanel(wanted); }
     else if (panel) return;
     else if (e.code === 'KeyR') drink();

@@ -19,11 +19,11 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 ## A3. Ba chế độ
 | Chế độ | Vai trò | Phase 2A |
 | --- | --- | --- |
-| Adventure | Khám phá, dùng tiếng Anh để hoàn thành nhiệm vụ | Hai nhiệm vụ: The Lantern Gate, The Golden Drum |
+| The Voice Thief | Phiêu lưu, dùng tiếng Anh để mở rương, cứu người và dùng Ultimate | Ba chapter, xem A11 và [HUSH.md](HUSH.md). Từ 0.7.0 thay cho Adventure cũ |
 | Dojo | Chọn chủ điểm, học và luyện, không cần đánh nhau | Skill Tree, 10 chủ điểm, 4 dạng bài |
 | Boss Arena | Vận dụng qua chiến đấu | Ba boss, xem A9; cứ hai câu thì một câu lấy từ chủ điểm đã học ở Dojo |
 
-## A4. Nhiệm vụ "The Lantern Gate"
+## A4. Nhiệm vụ "The Lantern Gate" (đã gỡ ở 0.7.0, giữ lại để tham khảo)
 1. Mia hỏi kế hoạch. Học *be going to*, tự viết kế hoạch; câu đó hiện trên màn hình suốt nhiệm vụ.
 2. Bảng thông báo viết bằng câu bị động. Học Passive, rồi đọc để biết đồ ở đâu.
 3. Tìm viên pha lê và chìa khóa. Không có mũi tên chỉ đường; tìm sai chỗ thì được giải thích, không bị phạt.
@@ -31,7 +31,7 @@ Sau khi chơi, học sinh lớp 8 hiểu, nhớ, tự viết được câu và d
 5. Mây đen kéo tới: dùng *be going to* cho dự đoán (ngữ cảnh mới), rồi trời mưa thật.
 6. Lễ hội bắt đầu: Lantern Badge, Fighter XP và danh sách câu em đã viết.
 
-### Nhiệm vụ "The Golden Drum"
+### Nhiệm vụ "The Golden Drum" (đã gỡ ở 0.7.0)
 Trống vàng biến mất sau lễ hội. Em dùng Past Simple để kể điều đã thấy, sửa bộ nhớ của robot, đọc bản báo cáo để lần theo con mèo, hỏi mèo vì sao lấy trống, rồi báo lại cho Mia.
 
 ### Daily Warm-up
@@ -53,6 +53,8 @@ Viết cho học sinh lớp 8 yếu ngữ pháp: câu ngắn, mỗi thẻ một 
 Navigation Missions (giới từ), Word Forge (từ loại), Messenger Missions (Reported Speech), Elite và Boss dùng bài viết câu. Chưa làm trong Phase 2A.
 
 ## A9. Boss Arena (0.4.0)
+Từ 0.8.0 mỗi boss được mở bằng một mốc của The Voice Thief, xem [HUSH.md](HUSH.md).
+
 Mục tiêu: trận đấu phải đọc được và có lựa chọn, không chỉ bấm J liên tục. Phần này thay các mục B5, B6 và B7.
 
 | Phím | Đòn | Dùng khi |

@@ -54,6 +54,7 @@ export async function playHush(o: BotOptions): Promise<any> {
   const toProp = (w: any, p: any) => path(w, (x, y) => (p.type === 'exit' ? x >= p.x && x < p.x + (p.w ?? 1) && y === p.y : Math.abs(y - p.y) + Math.max(0, p.x - x, x - (p.x + (p.w ?? 1) - 1)) <= 1), p.id);
 
   let plan = false;
+  let aim: { id: string; area: string; step: number } | undefined;
   let stuck = 0;
   let spot = '';
   let skip = new Set<string>();
@@ -141,7 +142,11 @@ export async function playHush(o: BotOptions): Promise<any> {
     } else {
       const shown = new Set<string>(hush.shown());
       const list = area.props.filter((p: any) => shown.has(p.id) && !skip.has(p.id) && (['sign', 'shop'].includes(p.type) || (p.type === 'chest' && save.bag.length >= 24) ? false : !hush.done(p.id)) && ['captive', 'chest', 'camp', 'shrine', 'stone', 'key', 'crystal', 'foes', 'boss', 'door'].includes(p.type) && !(p.type === 'door' && (p.lock === 'key' ? save.keys < 1 : p.lock !== 'rune' || p.needs?.some((n: string) => !save.flags.includes(n)))));
-      const goal = area.props.find((p: any) => p.id === hush.goal());
+      // Keeps walking to one of several equal goals: the nearest one can change halfway, for ever, on two sides of a river.
+      const wanted = hush.goal();
+      const spec = (p: any) => area.props.find((q: any) => q.id === p);
+      if (!aim || aim.area !== area.id || aim.step !== save.step || hush.done(aim.id) || spec(aim.id)?.type !== spec(wanted)?.type) aim = { id: wanted, area: area.id, step: save.step };
+      const goal = spec(aim.id);
       const ways = list.map((p: any) => ({ p, steps: toProp(w, p) })).filter((x: any) => x.steps).sort((a: any, b: any) => a.steps.length - b.steps.length);
       const goalWay = goal && toProp(w, goal);
       const extra = ways.find((x: any) => (x.p.type === 'chest' && x.steps.length < 18) || (x.p.type === 'camp' && x.steps.length < 14));

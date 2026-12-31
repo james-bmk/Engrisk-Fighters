@@ -95,7 +95,9 @@
       { "who": "Orin", "say": "I will give every voice back. And I will listen again.", "vi": "Ta sẽ trả lại mọi tiếng nói. Và ta sẽ lại lắng nghe." },
       { "who": "Kai", "say": "Come on, {hero}. The festival isn't over. Sing with me!", "vi": "Đi thôi, {hero}. Lễ hội chưa kết thúc đâu. Hát với tớ nào!" }
     ],
-    "sign-controls": [{ "who": "Sign", "say": "J attack. K block. L roll. E open and talk. R drink a potion.", "vi": "J đánh. K đỡ. L lăn né. E mở và nói chuyện. R uống bình máu." }, { "who": "Sign", "say": "B bag. T skills. M map. Yellow: block it. Red: roll away!", "vi": "B túi đồ. T skill. M bản đồ. Vàng: đỡ được. Đỏ: lăn né!" }]
+    "sign-farm": [{ "who": "Sign", "say": "The Old Farm. Fresh apples every day!", "vi": "Nông trại cũ. Ngày nào cũng có táo tươi!" }],
+    "nothing": [{ "who": "{hero}", "say": "It is empty. This is not the right box.", "vi": "Trống không. Đây không phải cái hộp cần tìm." }],
+    "sign-controls": [{ "who": "Sign", "say": "J attack. K block. L roll. E open and talk. R drink a potion.", "vi": "J đánh. K đỡ. L lăn né. E mở và nói chuyện. R uống bình máu." }, { "who": "Sign", "say": "B bag. T skills. M map. Q quests. Yellow: block it. Red: roll away!", "vi": "B túi đồ. T skill. M bản đồ. Q nhiệm vụ. Vàng: đỡ được. Đỏ: lăn né!" }]
   },
   "chatter": {
     "mia": [["", "Kai always sings too loud. I miss that.", "Kai lúc nào cũng hát to quá. Tớ nhớ điều đó."], ["boss:kai", "You found Kai! Bring him home.", "Cậu tìm thấy Kai rồi! Đưa cậu ấy về nhà nhé."], ["ending", "The festival is louder than ever!", "Lễ hội ồn ào hơn bao giờ hết!"]],

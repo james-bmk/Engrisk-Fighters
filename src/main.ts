@@ -3,10 +3,10 @@ import arenaTraps from '../content/arena-traps.json';
 import './ui/styles.css';
 import combat from '../content/combat.json';
 import opening from '../content/cutscenes/opening.json';
-import { createAdventure } from './app/adventure';
 import { createHush } from './app/hush';
+import { openBosses } from './core/arena/locks';
 import { WORLD } from './core/hush/content';
-import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
+import { createKeyboardInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
 import { createRng } from './core/ai/ai';
@@ -16,14 +16,14 @@ import { localContentRepository } from './data/contentRepository';
 import { localLearningRepository } from './data/learningRepository';
 import { createLocalProgressRepository } from './data/progressRepository';
 import { ArenaScene, HEIGHT, WIDTH } from './game/arenaScene';
-import { VillageScene, ZOOM, type Place } from './game/villageScene';
+import { VillageScene } from './game/villageScene';
 import type { Cutscene } from './core/cutscene/cutscene';
 import { playCutscene } from './ui/cutscene';
 import { el } from './ui/dom';
 import { createHud } from './ui/hud';
 import { challengeScreen, menuScreen, pauseScreen, resultsScreen, showSecondsLeft } from './ui/screens';
 import { createSound } from './ui/sound';
-import { homeScreen, missionList, questHud } from './ui/study';
+import { homeScreen } from './ui/study';
 
 /** Fighter XP for finishing a match. It never changes English mastery. */
 const MATCH_XP = { win: 20, other: 10 };
@@ -44,7 +44,7 @@ async function start() {
   };
   const budget = params.get('questions');
   const settings: Settings = {
-    boss: BOSSES.find((b) => !progress.bosses.includes(b.id))?.id ?? BOSSES[0]!.id,
+    boss: BOSSES[0]!.id,
     difficulty: 'easy',
     mode: params.get('mode') === 'quick' ? 'quick' : 'standard',
     challenges: true,
@@ -54,11 +54,10 @@ async function start() {
   const input = createKeyboardInput();
   const sound = createSound();
   const hud = createHud();
-  const quest = questHud();
   const layer = el('div');
   const cover = el('div');
   const game = el('div', { id: 'game' });
-  const stage = el('div', { id: 'stage' }, game, hud.node, quest.node, layer, cover);
+  const stage = el('div', { id: 'stage' }, game, hud.node, layer, cover);
   const frame = el('div', { id: 'frame' }, stage);
   document.body.append(frame);
 
@@ -83,14 +82,10 @@ async function start() {
     input.clear();
   };
 
-  const walk = createWalkInput();
-  let near: Place | null = null;
-
-  /** Lessons, exercises and the mission use the same layer, and put the cursor where it is needed. */
+  /** Lessons, exercises and the adventure use the same layer, and put the cursor where it is needed. */
   const screen: Screen = {
     show(node) {
       show(null, node ?? undefined);
-      walk.clear();
       const target = layer.querySelector<HTMLElement>('[data-testid=answer]:enabled')
         ?? layer.querySelector<HTMLElement>('.window .primary, .dialogue .primary, .notice .primary, .hush-chapter .primary, [data-testid=wake]');
       if (target) target.focus();
@@ -99,7 +94,6 @@ async function start() {
     cover(node) {
       cover.replaceChildren(...(node ? [node] : []));
       layer.inert = Boolean(node);
-      walk.clear();
     },
     good: () => sound.beep(660, 160, 'square', 990),
     bad: () => sound.beep(300, 160, 'square', 260),
@@ -115,21 +109,25 @@ async function start() {
   /** The main menu. */
   const home = () => {
     hush.stop();
+    openBosses(progress);
     controller = null;
     paused = false;
     hud.node.hidden = true;
     scene.resetEffects();
     world('village');
-    village.reset(['wake', 'lanterns', 'gate']);
-    screen.show(homeScreen(progress, learning.concepts, learning.missions.filter((m) => progress.mission[m.id]?.done).map((m) => m.badge), study.warmupState(), sound.enabled, {
+    screen.show(homeScreen(progress, learning.concepts, study.warmupState(), sound.enabled, {
       open(mode) {
-        if (mode === 'adventure') screen.show(missionList(learning.missions, progress, { start: (m) => adventure.start(m), back: home }));
+        if (mode === 'hush') hush.open();
         else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
         else if (mode === 'story') story();
-        else if (mode === 'hush') hush.open();
         else if (mode === 'notebook') study.notebook(home);
-        else menu();
+        else {
+          // Start at an open boss that was not beaten yet.
+          const open = BOSSES.filter((b) => progress.open.includes(b.id));
+          settings.boss = (open.find((b) => !progress.bosses.includes(b.id)) ?? open[0] ?? BOSSES[0]!).id;
+          menu();
+        }
       },
       sound() {
         sound.enabled = !sound.enabled;
@@ -151,21 +149,13 @@ async function start() {
   const hush = createHush({ progress, study, screen, cover, layer, pool: arenaPool, concepts: learning.concepts, rng: arenaRng, sound, home, wake: () => world('hush') });
   stage.insertBefore(hush.node, layer);
 
-  const village = new VillageScene({
-    ready: () => village.scene.launch('hush').launch('arena'),
-    canMove: () => adventure.canMove(),
-    move: () => walk.direction(),
-    near(place) {
-      near = place;
-      quest.near(place, ZOOM);
-    },
-  });
-  const adventure = createAdventure(learning, study, village, quest, screen, { home, dojo: () => { home(); study.dojo(home); }, arena: () => menu() });
+  const village = new VillageScene(() => village.scene.launch('hush').launch('arena'));
 
   const menu = () => {
     world('arena');
-    show('menu', menuScreen(settings, sound.enabled, progress.bosses, {
+    show('menu', menuScreen(settings, sound.enabled, progress.bosses, progress.open, {
       play,
+      story: () => hush.open(),
       back: home,
       change({ sound: soundOn, ...patch }) {
         if (soundOn !== undefined) sound.enabled = soundOn;
@@ -275,26 +265,19 @@ async function start() {
     if (hush.active) return hush.key(e);
     const press = (id: string) => layer.querySelector<HTMLButtonElement>(`[data-testid=${id}]`)?.click();
     if (e.code === 'Escape') {
-      if (!controller) adventure.togglePause();
-      else if (overlay === 'pause') resume();
+      if (overlay === 'pause') resume();
       else pause();
     } else if (overlay === 'challenge' && !e.repeat && !isTyping(e)) {
       const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code)?.[1];
       if (digit) layer.querySelector<HTMLButtonElement>(`[data-testid=option-${Number(digit) - 1}]`)?.click();
       else if (e.code === 'KeyH') layer.querySelector<HTMLButtonElement>('[data-testid=hint-button]')?.click();
-    } else if (overlay === null && !adventure.paused && !e.repeat && !isTyping(e)) {
+    } else if (overlay === null && !e.repeat && !isTyping(e)) {
       const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code)?.[1];
       if (digit) press(`option-${Number(digit) - 1}`);
-      else if (e.code === 'KeyV') press('translate');
-      else if (e.code === 'KeyE') {
-        if (layer.querySelector('.dialogue')) press('talk-next');
-        else if (near && !controller) void adventure.use(near.id);
-      }
     }
   });
   addEventListener('blur', () => {
     input.clear();
-    walk.clear();
     hush.blur();
     pause();
   });
@@ -319,9 +302,8 @@ async function start() {
       __test: {
         hush: hush.test,
         topics: () => learning.concepts.map((c) => c.id),
+        openAll: () => { progress.open = BOSSES.map((b) => b.id); study.save(); },
         places: () => WORLD.flatMap((a) => a.props.filter((p) => p.type === 'exit' || p.type === 'camp').map((p) => [a.id, p.id])),
-        village: () => ({ ...village.player, near: near?.id ?? null }),
-        teleport: (x: number, y: number) => Object.assign(village.player, { x, y }),
         progress: () => progress,
         state: () => controller?.state,
         challenge: () => controller?.challenge,

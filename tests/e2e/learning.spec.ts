@@ -16,114 +16,27 @@ const type = async (page: Page, text: string) => {
   await page.keyboard.press('Enter');
 };
 
-/** Walks with the real keyboard until the player is close to a map position. */
-async function walkTo(page: Page, place: string, path: [number, number][]) {
-  for (const [x, y] of path) {
-    await expect(async () => {
-      const at = await page.evaluate(() => window.__test.village());
-      const [dx, dy] = [x - at.x, y - at.y];
-      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
-      const key = Math.abs(dx) >= 5 ? (dx > 0 ? 'KeyD' : 'KeyA') : dy > 0 ? 'KeyS' : 'KeyW';
-      await page.keyboard.down(key);
-      await page.waitForTimeout(Math.min(500, Math.max(20, (Math.abs(Math.abs(dx) >= 5 ? dx : dy) / 78) * 900)));
-      await page.keyboard.up(key);
-      throw new Error(`still walking to ${place}: ${at.x}, ${at.y} -> ${x}, ${y}`);
-    }).toPass({ intervals: [30], timeout: 20_000 });
-  }
-  await expect.poll(async () => (await page.evaluate(() => window.__test.village())).near).toBe(place);
-  await page.keyboard.press('KeyE');
-}
-
-const talk = async (page: Page, lines: number) => {
-  for (let i = 0; i < lines; i++) {
-    const text = await page.getByTestId('speech').textContent();
-    await page.keyboard.press('KeyE');
-    await expect(page.getByTestId('speech').filter({ hasText: text! })).toHaveCount(0);
-  }
-};
 const lesson = async (page: Page) => {
   await expect(page.getByTestId('lesson')).toBeVisible();
   while (await page.getByTestId('lesson').count()) await page.getByTestId('lesson-next').click();
 };
 
-test('Adventure: the whole mission, from the first talk to the reward', async ({ page }) => {
+test('the menu opens The Voice Thief, and a save from the old Adventure still works', async ({ page }) => {
   const errors = await open(page);
-  await page.getByTestId('mode-adventure').click();
-  await page.getByTestId('mission-lantern-gate').click();
-  await expect(page.getByTestId('goal')).toContainText('Mia');
-
-  await walkTo(page, 'mia', [[95, 119]]);
-  await talk(page, 3);
-  await lesson(page);
-  await type(page, 'I will open the festival gate tonight');
-  await expect(page.getByTestId('feedback')).toContainText('luyện "going to"');
-  await type(page, "I'm going to open the festival gate tonight.");
-  await expect(page.getByTestId('verdict')).toContainText('You fixed it');
-  await page.keyboard.press('Enter');
-  await talk(page, 1);
-  await expect(page.getByTestId('plan')).toContainText("I'm going to open the festival gate tonight.");
-
-  await walkTo(page, 'board', [[121, 116], [121, 98]]);
-  await talk(page, 1);
-  await lesson(page);
-  await expect(page.getByTestId('notice')).toContainText('kept under the bridge');
-  await page.getByTestId('notice-close').click();
-
-  // Looking in the wrong place explains itself and does not move the mission on.
-  await walkTo(page, 'well', [[121, 116], [90, 116], [90, 160], [76, 160]]);
-  await expect(page.getByTestId('speech')).toContainText('cleaned every Monday');
-  await talk(page, 1);
-  await expect(page.getByTestId('goal')).toContainText('crystal');
-
-  await walkTo(page, 'bridge', [[90, 160], [90, 110], [240, 110]]);
-  await talk(page, 1);
-  await walkTo(page, 'tree', [[285, 108]]);
-  await talk(page, 1);
-  await walkTo(page, 'robot', [[285, 110], [166, 110], [166, 70], [184, 70]]);
-  await talk(page, 1);
-  await type(page, 'The lanterns are lit by Mia every night');
-  await page.getByTestId('continue').click();
-  await talk(page, 1);
-  await type(page, 'The gate is opened by the robot for the festival');
-  await page.getByTestId('continue').click();
-  await talk(page, 1);
-
-  await walkTo(page, 'mia', [[166, 70], [166, 119], [95, 119]]);
-  await talk(page, 1);
-  await lesson(page);
-  await type(page, "It's going to rain soon!");
-  await page.getByTestId('continue').click();
-  await talk(page, 2);
-  await expect(page.getByTestId('mission-done')).toBeVisible();
-  await expect(page.getByTestId('mission-xp')).toContainText('+100 XP');
-  await expect(page.getByTestId('made').locator('li')).toHaveCount(4);
-
-  // Straight on to the Arena, which still works.
-  await page.getByTestId('fight-boss').click();
-  await page.getByTestId('play').click();
-  await expect.poll(async () => page.evaluate(() => window.__test.state().phase)).toBe('fight');
-  expect(errors).toEqual([]);
-});
-
-test('Adventure keeps the finished steps after closing the page, and Esc pauses a dialogue', async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => {
-    window.__test.progress().mission['lantern-gate'] = { step: 2, done: false, sentences: ['My sentence.'] };
-    localStorage.setItem('engrisk-fighters:trial-progress:v1', JSON.stringify(window.__test.progress()));
-  });
+  await page.evaluate(() => localStorage.setItem('engrisk-fighters:trial-progress:v1', JSON.stringify({
+    ...window.__test.progress(), lessons: ['be-going-to'], xp: 140, mission: { 'lantern-gate': { step: 2, done: false, sentences: ['My sentence.'] }, 'golden-drum': { step: 0, done: true, sentences: [] } },
+    answers: [{ id: 'a', exerciseId: 'gt-m1', version: 1, conceptId: 'be-going-to', type: 'transform', stage: 'construct', answer: '', wrong: ['x'], verdict: 'incorrect', support: 'revealed', at: Date.now() }] })));
   await page.reload();
-  await page.getByTestId('mode-adventure').click();
-  await page.getByTestId('mission-lantern-gate').click();
-  await expect(page.getByTestId('goal')).toContainText('crystal');
-  await walkTo(page, 'mia', [[95, 119]]);
+  await expect(page.locator('.modes .mode b')).toHaveText(['The Voice Thief', 'Dojo', 'Boss Arena']);
+  await expect(page.getByTestId('fighter-level')).not.toContainText(/ 1$/);
+  // An exercise from an old mission stays in the Notebook.
+  await page.getByTestId('open-notebook').click();
+  await expect(page.getByTestId('review-list').locator('li')).toHaveCount(1);
+  await page.getByTestId('back').click();
+  await page.getByTestId('mode-hush').click();
   await page.keyboard.press('Escape');
-  await expect(page.getByTestId('pause')).toBeVisible();
-  await page.keyboard.press('KeyE');
-  await page.getByTestId('resume').click();
-  await expect(page.getByTestId('dialogue')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await page.getByTestId('to-menu').click();
-  await expect(page.getByTestId('home')).toBeVisible();
+  await expect(async () => { await page.keyboard.press('Enter'); await expect(page.getByTestId('hush-create')).toBeVisible({ timeout: 300 }); }).toPass();
+  expect(errors).toEqual([]);
 });
 
 test('Dojo: a new topic is explained first, then all four exercise types work', async ({ page }) => {
@@ -189,52 +102,6 @@ test('Dojo: a new topic is explained first, then all four exercise types work', 
   expect(errors).toEqual([]);
 });
 
-/** Puts the player next to a place. The first mission already proves that walking works. */
-async function goTo(page: Page, place: string, x: number, y: number) {
-  await page.evaluate(([x, y]) => window.__test.teleport(x, y), [x, y] as const);
-  await expect.poll(async () => (await page.evaluate(() => window.__test.village())).near).toBe(place);
-  await page.keyboard.press('KeyE');
-}
-
-test('Adventure: the second mission can be finished', async ({ page }) => {
-  const errors = await open(page);
-  await page.getByTestId('mode-adventure').click();
-  await page.getByTestId('mission-golden-drum').click();
-  await goTo(page, 'mia', 95, 118);
-  await talk(page, 2);
-  await lesson(page);
-  await type(page, 'I saw the drum at the gate last night.');
-  await page.getByTestId('continue').click();
-  await talk(page, 1);
-  await goTo(page, 'robot', 186, 70);
-  await talk(page, 1);
-  await type(page, 'taked');
-  await expect(page.getByTestId('feedback')).toContainText('quá khứ');
-  await type(page, 'took');
-  await page.getByTestId('continue').click();
-  await talk(page, 1);
-  await goTo(page, 'board', 121, 98);
-  await page.getByTestId('notice-close').click();
-  await goTo(page, 'barrels', 285, 164);
-  await expect(page.getByTestId('speech')).toContainText('the drum is not here');
-  await talk(page, 1);
-  await goTo(page, 'tree', 287, 106);
-  await talk(page, 1);
-  await goTo(page, 'barrels', 285, 164);
-  await talk(page, 1);
-  await lesson(page);
-  await type(page, 'Why did you take the drum?');
-  await page.getByTestId('continue').click();
-  await talk(page, 2);
-  await goTo(page, 'mia', 95, 118);
-  await talk(page, 1);
-  await type(page, "The cat didn't break the drum.");
-  await page.getByTestId('continue').click();
-  await talk(page, 2);
-  await expect(page.getByTestId('mission-done')).toContainText('Detective Badge');
-  expect(errors).toEqual([]);
-});
-
 const DAY = 86_400_000;
 const seedProgress = (page: Page, daysAgo: number) =>
   page.evaluate((at) => {
@@ -277,6 +144,7 @@ test('Battle Arena asks about a topic learned in the Dojo and records only Multi
   await open(page);
   await seedProgress(page, 0);
   await page.reload();
+  await page.evaluate(() => window.__test.openAll());
   await page.getByTestId('mode-arena').click();
   await page.getByTestId('play').click();
   await expect.poll(async () => page.evaluate(() => window.__test.state().phase)).toBe('fight');

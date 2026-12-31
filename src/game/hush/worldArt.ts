@@ -162,6 +162,12 @@ export const chestArt = (open: boolean, gold = false): Canvas => canvas(20, 20, 
   else { px(c, 2, 5, m, 16, 4); px(c, 2, 5, l, 16, 2); px(c, 1, 9, INK, 18, 1); px(c, 8, 7, INK, 5, 6); px(c, 9, 8, '#ffd166', 3, 4); px(c, 10, 9, INK, 1, 2); }
   for (const x of [3, 15]) px(c, x, 10, '#ffd166', 2, 8);
 });
+export const findArt = (look: string): Canvas => canvas(18, 18, (c) => {
+  shadow(c, 2, 16, 14);
+  if (look === 'box') { px(c, 1, 3, INK, 16, 14); px(c, 2, 4, '#c98f5e', 14, 12); px(c, 2, 4, '#e8b87e', 14, 2); px(c, 2, 9, '#7c4f36', 14, 1); px(c, 8, 4, '#d0453c', 2, 12); return; }
+  if (look === 'gear') { px(c, 6, 1, INK, 6, 16); px(c, 1, 6, INK, 16, 6); px(c, 3, 3, INK, 12, 12); px(c, 7, 2, '#cf9440', 4, 14); px(c, 2, 7, '#cf9440', 14, 4); px(c, 4, 4, '#ffd166', 10, 10); px(c, 7, 7, INK, 4, 4); return; }
+  px(c, 7, 1, INK, 9, 5); px(c, 7, 1, INK, 4, 13); px(c, 2, 10, INK, 9, 7); px(c, 8, 2, '#8ff0ff', 7, 3); px(c, 8, 2, '#8ff0ff', 2, 11); px(c, 3, 11, '#8ff0ff', 7, 5); px(c, 4, 12, '#ffffff', 2, 2);
+});
 export const shrineArt = (on: boolean, color: string): Canvas => {
   const p = new Painter(30, 40, INK);
   p.poly([[3, 32], [27, 32], [29, 38], [1, 38]], STONE); p.poly([[7, 24], [23, 24], [25, 32], [5, 32]], STONE);

@@ -2,7 +2,6 @@ import type { Attempt } from '../core/learning/attempt';
 import { shownAnswer } from '../core/learning/grade';
 import { dueForRetain, fighterLevel, forTeacher, masteryOf, MASTERY_NAMES, toReview, type AnswerRecord, type Progress } from '../core/learning/progress';
 import { STAGES, type Concept, type LessonCard, type SkillBranch, type Stage } from '../core/learning/types';
-import type { Mission } from '../core/mission/mission';
 import { portrait } from '../game/pixelArt';
 import { answerInput, el } from './dom';
 import { STRINGS as S } from './strings';
@@ -12,20 +11,18 @@ export const button = (label: string, onclick: () => void, testid: string, class
 const vi = (text: string, className = 'vi') => el('p', { className, lang: 'vi' }, text);
 const face = (who: string) => { const c = portrait(who); c.className = 'face'; return c; };
 
-export function homeScreen(progress: Progress, concepts: Concept[], badges: string[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'adventure' | 'dojo' | 'arena' | 'notebook' | 'warmup' | 'story' | 'hush'): void; sound(): void }) {
-  const card = (mode: 'adventure' | 'dojo' | 'arena') =>
-    el('button', { type: 'button', className: `mode ${mode}`, testid: `mode-${mode}`, onclick: () => on.open(mode) }, el('i'), el('b', {}, S.modes[mode][0]), el('span', {}, S.modes[mode][1]));
+export function homeScreen(progress: Progress, concepts: Concept[], warmup: 'ready' | 'done' | 'none', sound: boolean, on: { open(mode: 'hush' | 'dojo' | 'arena' | 'notebook' | 'warmup' | 'story'): void; sound(): void }) {
+  const card = (mode: 'hush' | 'dojo' | 'arena', about: string = S.modes[mode][1]) =>
+    el('button', { type: 'button', className: `mode ${mode}`, testid: `mode-${mode}`, onclick: () => on.open(mode) }, el('i'), el('b', {}, S.modes[mode][0]), el('span', {}, about));
   const known = concepts.filter((c) => masteryOf(c, progress).level >= 3).length;
   return el('div', { className: 'screen home', testid: 'home' },
     el('h1', { className: 'logo' }, 'ENGRISK', el('br'), 'FIGHTERS'),
-    el('div', { className: 'modes' }, card('adventure'), card('dojo'), card('arena')),
-    button(progress.hush ? S.hushContinue(progress.hush.name, progress.hush.level) : S.hushNew, () => on.open('hush'), 'open-hush', 'primary hush-start'),
+    el('div', { className: 'modes' }, card('hush', progress.hush ? S.hushContinue(progress.hush.name, progress.hush.level) : undefined), card('dojo'), card('arena')),
     el('div', { className: 'row' }, button(S.story, () => on.open('story'), 'open-story', 'small'),
       ...(warmup === 'ready' ? [button(S.warmup, () => on.open('warmup'), 'open-warmup', 'primary small')] : warmup === 'done' ? [el('span', { className: 'gold done-today', testid: 'warmup-done' }, `✓ ${S.warmupDone}`)] : [])),
     el('div', { className: 'row status' },
       el('span', { testid: 'fighter-level' }, `${S.level} ${fighterLevel(progress.xp)}`),
       el('span', {}, `Strong topics: ${known} of ${concepts.length}`),
-      ...(badges.length ? [el('span', { className: 'gold', testid: 'badge', title: badges.join(', ') }, `★ ${badges.length} ${badges.length > 1 ? 'badges' : 'badge'}`)] : []),
       button(S.notebook, () => on.open('notebook'), 'open-notebook', 'chip'),
       button(`${S.sound}: ${sound ? S.on : S.off}`, on.sound, 'home-sound', 'chip')),
   );
@@ -156,18 +153,6 @@ export function warmupEndScreen(alone: number, all: number, tomorrow: number, xp
       el('div', { className: 'row end' }, button(S.continueKey, next, 'warmup-close', 'primary small'))));
 }
 
-export function missionList(missions: Mission[], progress: Progress, on: { start(m: Mission): void; back(): void }) {
-  return el('div', { className: 'screen page', testid: 'missions' },
-    el('header', {}, button(S.back, on.back, 'back', 'chip'), el('h1', {}, S.chooseMission)),
-    el('div', { className: 'missions' }, ...missions.map((m, i) => {
-      const saved = progress.mission[m.id];
-      return el('section', { className: 'branch' }, el('small', {}, `Chapter ${i + 1}`), el('h2', {}, m.name), el('p', {}, m.about),
-        el('p', { className: 'muted' }, `${S.practises}: ${m.practises}`),
-        el('p', { className: 'gold' }, saved?.done ? `★ ${m.badge}` : ''),
-        button(saved?.step ? S.continueMission : saved?.done ? S.replay : S.startMission, () => on.start(m), `mission-${m.id}`, 'primary small'));
-    })));
-}
-
 export function sessionScreen(concept: Concept, results: Attempt[], on: { again(): void; done(): void }) {
   const alone = results.filter((r) => r.done?.verdict === 'correct' && r.done.support === 'independent').length;
   return el('div', { className: 'screen dim', testid: 'session-done' },
@@ -201,55 +186,10 @@ export function notebookScreen(progress: Progress, describe: (r: AnswerRecord) =
   );
 }
 
-/* Adventure overlays. */
 /** One line of a talk. `picture` replaces the usual portrait. */
 export function dialogue(who: string, text: string, viText: string | undefined, showVi: boolean, on: { next(): void; translate(): void }, picture?: HTMLCanvasElement) {
   return el('div', { className: 'dialogue', testid: 'dialogue' }, picture ?? face(who),
     el('div', { className: 'speech' }, el('b', {}, who), el('p', { testid: 'speech' }, text), ...(showVi && viText ? [vi(viText)] : [])),
     el('div', { className: 'talk-buttons' }, button(S.talkNext, on.next, 'talk-next', 'primary small'),
       ...(viText ? [button(showVi ? S.english : S.translate, on.translate, 'translate', 'chip tiny')] : [])));
-}
-
-export function noticeScreen(notice: Mission['notice'], close: () => void) {
-  return el('div', { className: 'screen dim', testid: 'notice' },
-    el('div', { className: 'notice' }, el('h2', {}, notice.title), ...notice.lines.map((l) => el('p', {}, l)), vi(notice.words), button(S.continueKey, close, 'notice-close', 'primary small')));
-}
-
-export function questHud() {
-  const goal = el('p', { testid: 'goal' });
-  const plan = el('p', { className: 'plan', testid: 'plan' });
-  const prompt = el('div', { className: 'use', testid: 'use', hidden: true });
-  const node = el('div', { className: 'quest', hidden: true }, el('div', { className: 'goal' }, el('b', {}, S.goal), goal, plan), prompt, el('div', { className: 'help' }, S.villageControls));
-  return {
-    node,
-    update(mission: Mission, step: number, sentences: string[]) {
-      goal.textContent = mission.steps[step]?.goal ?? '';
-      plan.textContent = sentences[0] ? `You said: ${sentences[0]}` : '';
-      plan.hidden = !sentences[0];
-    },
-    near(place: { label: string; x: number; y: number } | null, zoom: number) {
-      prompt.hidden = !place;
-      if (!place) return;
-      prompt.textContent = `E: ${place.label}`;
-      prompt.style.left = `${Math.min(850, Math.max(110, place.x * zoom))}px`;
-      prompt.style.top = `${place.y * zoom + 14}px`;
-    },
-  };
-}
-
-export function missionPause(mission: Mission, on: { resume(): void; menu(): void }) {
-  return el('div', { className: 'screen dim', testid: 'pause' },
-    el('h1', {}, S.paused), el('p', {}, S.villageControls), el('h2', {}, S.usefulWords), vi(mission.words, 'vi big narrow'),
-    el('div', { className: 'row' }, button(S.resume, on.resume, 'resume', 'primary'), button(S.menu, on.menu, 'to-menu', 'chip')));
-}
-
-export function missionDone(mission: Mission, sentences: string[], xp: number, total: number, on: { fight(): void; dojo(): void; menu(): void }) {
-  return el('div', { className: 'screen finish', testid: 'mission-done' },
-    el('div', { className: 'window' },
-      el('h1', {}, S.missionDone),
-      el('div', { className: 'badge' }, el('i'), el('b', {}, mission.badge), el('span', { testid: 'mission-xp' }, `+${xp} XP  ·  ${S.level} ${fighterLevel(total)}`)),
-      el('h2', {}, S.sentences),
-      el('ul', { className: 'made', testid: 'made' }, ...sentences.map((s) => el('li', {}, s))),
-      vi('Những câu này đã làm thay đổi cả ngôi làng. Vào Dojo luyện thêm để nhớ lâu hơn nhé.'),
-      el('div', { className: 'row end' }, button(S.menu, on.menu, 'to-menu', 'chip'), button(S.modes.dojo[0], on.dojo, 'to-dojo', 'chip'), button(S.fightBoss, on.fight, 'fight-boss', 'primary small'))));
 }
