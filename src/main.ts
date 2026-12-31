@@ -5,6 +5,7 @@ import combat from '../content/combat.json';
 import opening from '../content/cutscenes/opening.json';
 import { createAdventure } from './app/adventure';
 import { createHush } from './app/hush';
+import { WORLD } from './core/hush/content';
 import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
@@ -317,6 +318,8 @@ async function start() {
     Object.assign(window, {
       __test: {
         hush: hush.test,
+        topics: () => learning.concepts.map((c) => c.id),
+        places: () => WORLD.flatMap((a) => a.props.filter((p) => p.type === 'exit' || p.type === 'camp').map((p) => [a.id, p.id])),
         village: () => ({ ...village.player, near: near?.id ?? null }),
         teleport: (x: number, y: number) => Object.assign(village.player, { x, y }),
         progress: () => progress,

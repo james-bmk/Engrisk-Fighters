@@ -85,8 +85,10 @@ export function createHush(d: Deps) {
   };
   const info = (): HeroInfo => ({ element: elementSpec(save.element), ranks: activeRanks(save), stats: heroStats(save) });
 
+  /** Tests can move the game's time themselves, so that every run is the same. */
+  let manual = false;
   const scene = new HushScene({
-    tick,
+    tick: () => (manual ? null : tick()),
     world: () => (active ? world : null),
     prop: (p) => ({ visible: visible(p), on: p.type === 'npc' ? true : isDone(p) }),
     goal: () => (busy || paused || world?.foes.some((f) => f.spec.boss && f.state !== 'sleep') ? null : goalPoint()),
@@ -156,7 +158,7 @@ export function createHush(d: Deps) {
     scene.setWeapon(ITEMS, save.equip.weapon);
     scene.open(world, world.info.element);
     hud.start(save);
-    input.clear();
+    input.settle();
     setFlag(save, `been:${id}`);
     if (!o.quiet) hud.place(spec.name, spec.vi);
     persist();
@@ -190,13 +192,13 @@ export function createHush(d: Deps) {
     const mine = visit;
     busy = true;
     waiting++;
-    input.clear();
+    input.settle();
     // Two things can start in the same moment. They wait for each other.
     return (queue = queue.then(async () => {
       await run();
       if (mine !== visit) return new Promise<void>(() => {});
       screen.show(null);
-      input.clear();
+      input.settle();
       if (--waiting) return;
       busy = false;
       panel = null;
@@ -255,7 +257,7 @@ export function createHush(d: Deps) {
     if (world) scene.sparks(world.hero.x, world.hero.y - 40, save.ending === 'name' ? '#ffd166' : '#d08cff', 60);
     await talk(STORY.talks[`end-${save.ending}`]!);
     const go = await wait<'stay' | 'menu' | 'other'>((done) => screen.show(creditsScreen(save, { stay: () => done('stay'), menu: () => done('menu'), other: () => done('other') })));
-    if (go === 'other') { save.ending = null; return ending(); }
+    if (go === 'other') { save.ending = null; persist(); return ending(); }
     if (go === 'menu') leave();
   }
 
@@ -301,10 +303,14 @@ export function createHush(d: Deps) {
           c = asking = next;
           if (ended) {
             clock = null;
-            const { correct: right, review } = c.result!;
+            const { correct: right, power } = c.result!;
             // Time running out alone says nothing about English.
-            if (!c.result!.timeUp || c.wrongPicks.length || c.wrongTexts.length) { d.study.recordArena(c); if (!review) noteTopic(save, topic, right); }
-            if (right || review) screen.good(); else screen.bad();
+            if (!c.result!.timeUp || c.wrongPicks.length || c.wrongTexts.length) {
+              d.study.recordArena(c);
+              // A right answer after help, or one nobody could check, says nothing about the topic.
+              if (power === POWER.firstTry || (!right && !c.result!.review)) noteTopic(save, topic, right);
+            }
+            if (right || c.result!.review) screen.good(); else screen.bad();
           }
           render();
         };
@@ -384,10 +390,10 @@ export function createHush(d: Deps) {
         right = Boolean(await ask('captive'));
         if (!right) return;
         setFlag(save, `free:${p.id}`);
+        reward(12);
         refresh();
         scene.sparks(centre(p).x, centre(p).y - 12, '#ffe08a', 24);
         await talk(STORY.talks[`free-${p.id}`]!);
-        reward(12);
       });
       if (right) { refresh(); await story(); }
       return;
@@ -512,7 +518,10 @@ export function createHush(d: Deps) {
       refresh();
       falls = 0;
       void hold(() => pauseFor(1100)).then(() => story());
-    } else if (STORY.steps[save.step]?.done.some((r) => r.startsWith('kills'))) { showGoal(); if (!busy) void story(); }
+    } else {
+      persist();
+      if (STORY.steps[save.step]?.done.some((r) => r.startsWith('kills'))) { showGoal(); if (!busy) void story(); }
+    }
   }
 
   /* ---- Panels ---- */
@@ -520,7 +529,7 @@ export function createHush(d: Deps) {
     if (!world || (busy && !panel)) return;
     busy = true;
     panel = name;
-    input.clear();
+    input.settle();
     renderPanel();
   }
   function closePanel() {
@@ -618,7 +627,7 @@ export function createHush(d: Deps) {
   function pause() {
     if (!active) return;
     paused = !paused;
-    input.clear();
+    input.settle();
     if (!paused) return screen.cover(null);
     const again = () => { paused = false; pause(); };
     screen.cover(pauseHush(save, d.sound.enabled, {
@@ -657,6 +666,7 @@ export function createHush(d: Deps) {
     test: {
       /** Runs the game without waiting for the screen. */
       step: (n: number) => { for (let i = 0; i < n && tick(); i++); },
+      manual: (on: boolean) => { manual = on; },
       goal: () => goalProp()?.id ?? null, done: (id: string) => isDone(area().props.find((p) => p.id === id)!), shown: () => area().props.filter(visible).map((p) => p.id), near: () => near?.id ?? null,
       clock: () => clock?.tick(),
       world: () => world, save: () => save, busy: () => busy, asking: () => asking,

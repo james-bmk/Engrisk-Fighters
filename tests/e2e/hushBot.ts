@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export interface BotOptions { element: string; smart: number; react: number; until: string; seconds: number; difficulty?: string; patch?: Record<string, unknown> }
+export interface BotOptions { element: string; smart: number; react: number; until: string; seconds: number; difficulty?: string; seed?: number; patch?: Record<string, unknown> }
 
 /**
  * Plays the adventure with the keyboard, inside the page, faster than real time.
@@ -9,13 +9,11 @@ export async function playHush(o: BotOptions): Promise<any> {
   const hush = (window as any).__test.hush;
   const TILE = 16;
   const held = new Set<string>();
-  const key = (code: string, type: 'keydown' | 'keyup', repeat = false) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true, repeat }));
+  const key = (code: string, type: 'keydown' | 'keyup') => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
   const press = (code: string) => { key(code, 'keydown'); key(code, 'keyup'); };
   const hold = (codes: string[]) => {
     for (const c of [...held]) if (!codes.includes(c)) { key(c, 'keyup'); held.delete(c); }
-    // A real keyboard repeats a held key. Without that, a key held through a door does nothing on the other side,
-    // because entering a new area forgets the keys that were down.
-    for (const c of codes) { key(c, 'keydown', held.has(c)); held.add(c); }
+    for (const c of codes) if (!held.has(c)) { key(c, 'keydown'); held.add(c); }
   };
   const id = (name: string) => document.querySelector<HTMLButtonElement>(`#game [data-testid="${name}"], [data-testid="${name}"]`);
   const rest = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
@@ -24,6 +22,10 @@ export async function playHush(o: BotOptions): Promise<any> {
   let last = '';
   const note = (text: string) => { if (text !== last) { last = text; log.push(`${Math.round(stats.ticks / 60)}s ${text}`); } };
 
+  // The same seed plays the same game: only the player's steps move the time.
+  let s = (o.seed ?? 1) >>> 0;
+  const random = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  hush.manual(true);
   hush.begin(o.element, { difficulty: o.difficulty ?? 'easy', ...o.patch });
   const end = Date.now() + o.seconds * 1000;
   const blockedBy = (w: any) => {
@@ -71,7 +73,7 @@ export async function playHush(o: BotOptions): Promise<any> {
       const { question, result } = hush.asking();
       if (result) { if (!result.correct) stats.missed++; id('unleash')!.click(); continue; }
       stats.asked++;
-      const right = Math.random() < o.smart;
+      const right = random() < o.smart;
       if (question.typed) {
         stats.typed++;
         const input = document.querySelector<HTMLInputElement>('[data-testid=answer]')!;
@@ -110,7 +112,7 @@ export async function playHush(o: BotOptions): Promise<any> {
     const w = hush.world();
     const h = w.hero;
     const area = w.area.spec;
-    if (stats.ticks % 12 === 0) plan = Math.random() < o.react;
+    if (stats.ticks % 12 === 0) plan = random() < o.react;
     const dirs = (dx: number, dy: number, slack = 3) => [...(Math.abs(dx) > slack ? [dx > 0 ? 'KeyD' : 'KeyA'] : []), ...(Math.abs(dy) > slack ? [dy > 0 ? 'KeyS' : 'KeyW'] : [])];
     const go = (steps: [number, number][] | null) => {
       if (!steps) return hold([]);

@@ -2,7 +2,7 @@ import type { Exercise } from './types';
 import { grade, type Grade, type Verdict } from './grade';
 import type { Check } from './types';
 
-/** How much help the learner had. Only 'independent' is evidence of mastery. */
+/** How much help the learner had. Only 'independent' is evidence of mastery, so an answer nobody could check is 'unfinished'. */
 export type Support = 'independent' | 'hint' | 'retry' | 'revealed' | 'unfinished';
 
 export interface Attempt {
@@ -24,7 +24,7 @@ export function submit(a: Attempt, checks: Check[], answer: string): Attempt {
   const next = { ...a, answer, last };
   if (last.verdict === 'retype') return next;
   if (last.verdict === 'incorrect') return { ...next, wrong: [...a.wrong, answer.trim()] };
-  const support: Support = a.hints > 0 ? 'hint' : a.wrong.length > 0 ? 'retry' : 'independent';
+  const support: Support = a.hints > 0 ? 'hint' : a.wrong.length > 0 ? 'retry' : last.verdict === 'review' ? 'unfinished' : 'independent';
   return { ...next, done: { verdict: last.verdict, support } };
 }
 

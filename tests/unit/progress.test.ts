@@ -25,6 +25,12 @@ describe('support used in an attempt', () => {
     expect(support(2, [])).toBe('hint');
     expect(support(4, [])).toBe('revealed');
   });
+  it('an answer the game could not judge is kept, but never as done alone', () => {
+    const open = findExercise(content, 'gt-a3')!;
+    const answer = 'Tomorrow is the day when I am going to clean my room';
+    const done = submit(startAttempt(open.exercise), open.concept.checks, answer);
+    expect(done).toMatchObject({ answer, done: { verdict: 'review', support: 'unfinished' } });
+  });
   it('does not count Vietnamese typing as a mistake', () => expect(support(0, ['ưill'])).toBe('independent'));
 });
 
@@ -76,6 +82,13 @@ describe('EF-003: mastery follows the evidence', () => {
     expect(level([...top, wrong('gt-a3', 5 * DAY)])).toBe(3);
     expect(level([...top, wrong('gt-a3', 5 * DAY), record('gt-a3', { at: 6 * DAY })])).toBe(5);
     expect(level([...use, wrong('gt-c1', DAY)])).toBe(2);
+  });
+  it('an ungraded answer proves nothing, even when no help was used, and stays in the list for the teacher', () => {
+    const unsure = [record('gt-c1', { verdict: 'review', answer: 'my own sentence' }), record('gt-c2', { verdict: 'review' }), record('gt-a1', { at: 4 * DAY, verdict: 'review' }), record('gt-a2', { at: 4 * DAY, verdict: 'review' })];
+    expect(level(unsure)).toBe(1);
+    const progress = { ...emptyProgress(), answers: unsure };
+    expect(forTeacher(progress).map((r) => r.answer)).toContain('my own sentence');
+    expect(toReview(progress)).toEqual([]);
   });
   it('is not changed by an answer the game could not judge', () => {
     expect(level([...build, record('gt-c1', { at: DAY, verdict: 'review' })])).toBe(3);

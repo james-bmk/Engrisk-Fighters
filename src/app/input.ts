@@ -88,7 +88,10 @@ export function createHushInput() {
   });
   window.addEventListener('keyup', (e) => { if (e.code === 'KeyK') block = false; });
   return {
+    /** Forgets everything, for when the window can no longer see keys go up. */
     clear() { walk.clear(); buffer.clear(); block = false; },
+    /** Forgets presses that still wait, but not keys that are still down: walking goes on behind a door. */
+    settle() { buffer.clear(); },
     frame(ready: boolean) {
       const frame: Input = { ...walk.direction(), block };
       for (const [press, ttl] of buffer) {

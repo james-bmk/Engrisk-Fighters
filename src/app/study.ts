@@ -157,7 +157,7 @@ export function createStudy(content: LearningContent, repo: ProgressRepository, 
       id: newId(), exerciseId: e.id, version: e.version, conceptId: concept.id, type: e.type, stage: e.stage,
       answer: !result.correct && !result.review ? wrong.at(-1) ?? '' : question.typed ? text.trim() : e.answers[0]!, wrong,
       verdict: result.review ? 'review' : result.correct ? 'correct' : 'incorrect',
-      support: !result.correct && !result.review ? 'revealed' : wrong.length ? 'retry' : result.power === 1 || (result.review && !hintShown) ? 'independent' : 'hint', at: Date.now(),
+      support: !result.correct && !result.review ? 'revealed' : wrong.length ? 'retry' : hintShown ? 'hint' : result.review ? 'unfinished' : result.power === 1 ? 'independent' : 'hint', at: Date.now(),
     });
     save();
   }
