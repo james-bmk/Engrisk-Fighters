@@ -1,12 +1,13 @@
+import type { Input } from '../core/hush/engine';
 import type { InputFrame } from '../core/combat/types';
 
-type Press = 'attack' | 'heavy' | 'fireball' | 'jump' | 'dodge' | 'ultimate';
+type Press = 'attack' | 'heavy' | 'fireball' | 'rising' | 'rush' | 'shield' | 'jump' | 'dodge' | 'ultimate';
 
 const HELD: Record<string, 'left' | 'right' | 'block'> = {
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyK: 'block',
 };
 const PRESSED: Record<string, Press> = {
-  KeyJ: 'attack', KeyI: 'heavy', KeyO: 'fireball', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
+  KeyJ: 'attack', KeyI: 'rising', KeyO: 'rush', KeyP: 'shield', KeyQ: 'fireball', KeyE: 'heavy', KeyL: 'dodge', KeyU: 'ultimate', KeyW: 'jump', ArrowUp: 'jump', Space: 'jump',
 };
 /** True while the learner is writing, so game keys must not swallow letters. */
 export const isTyping = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
@@ -68,6 +69,36 @@ export function createWalkInput() {
       let [x, y] = [0, 0];
       for (const code of held) { x += WALK[code]![0]; y += WALK[code]![1]; }
       return { x: Math.sign(x), y: Math.sign(y) };
+    },
+  };
+}
+
+const HUSH: Record<string, 'attack' | 'dodge' | 'i' | 'o' | 'p' | 'u'> = { KeyJ: 'attack', KeyL: 'dodge', KeyI: 'i', KeyO: 'o', KeyP: 'p', KeyU: 'u' };
+
+/** Walking and fighting seen from above. A press a little too early still counts. */
+export function createHushInput() {
+  const walk = createWalkInput();
+  const buffer = new Map<string, number>();
+  let block = false;
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e)) return;
+    if (e.code === 'KeyK') block = true;
+    const press = HUSH[e.code];
+    if (press && !e.repeat) buffer.set(press, BUFFER_TICKS);
+  });
+  window.addEventListener('keyup', (e) => { if (e.code === 'KeyK') block = false; });
+  return {
+    /** Forgets everything, for when the window can no longer see keys go up. */
+    clear() { walk.clear(); buffer.clear(); block = false; },
+    /** Forgets presses that still wait, but not keys that are still down: walking goes on behind a door. */
+    settle() { buffer.clear(); },
+    frame(ready: boolean) {
+      const frame: Input = { ...walk.direction(), block };
+      for (const [press, ttl] of buffer) {
+        if (ready || press === 'attack' || press === 'dodge') frame[press as 'attack'] = true;
+        if (ready || ttl <= 1) buffer.delete(press); else buffer.set(press, ttl - 1);
+      }
+      return frame;
     },
   };
 }

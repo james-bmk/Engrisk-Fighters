@@ -3,7 +3,7 @@ import bossList from '../../content/bosses.json';
 import combat from '../../content/combat.json';
 import matchRules from '../../content/match-rules.json';
 import { createBossAi, createRng } from '../core/ai/ai';
-import { answer, createChallenge, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
+import { answer, answerText, createChallenge, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
 import { canPress, createMatch, resolveUltimate, step, TICKS_PER_SECOND, type MatchSetup } from '../core/combat/engine';
 import type { BossConfig, CombatEvent, InputFrame, MatchRules, MatchState } from '../core/combat/types';
 import type { Question } from '../core/questions/types';
@@ -79,8 +79,8 @@ export class MatchController {
       return;
     }
     this.asked += 1;
-    this.answerTicks = this.rules.answerSeconds * TICKS_PER_SECOND;
     this.challenge = createChallenge(this.nextQuestion());
+    this.answerTicks = this.rules.answerSeconds * TICKS_PER_SECOND;
   }
 
   hint() {
@@ -93,9 +93,15 @@ export class MatchController {
     this.settle(answer(before, index));
   }
 
+  answerText(text: string) {
+    const before = this.challenge;
+    if (!before || before.result) return;
+    this.settle(answerText(before, text));
+  }
+
   private settle(next: Challenge) {
     this.challenge = next;
-    if (next.result) this.practised.push({ question: next.question, correct: next.result.correct });
+    if (next.result) this.practised.push({ question: next.question, correct: next.result.correct || next.result.review === true });
   }
 
   /** Closes a finished challenge and lets the Ultimate play. */

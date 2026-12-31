@@ -18,12 +18,14 @@ export function playerShot({ player: p, phase, phaseTick }: MatchState, c: Comba
     case 'idle': return loop('idle', 6, 10);
     case 'walk': return loop('walk', 8, 5);
     case 'jump': return { name: 'jump', frame: p.vy > 5 ? 0 : p.vy > -3 ? 1 : 2 };
-    case 'jab1': case 'jab2': case 'kick': case 'heavy': {
+    case 'jab1': case 'jab2': case 'kick': case 'heavy': case 'rising': {
       const m = c.moves[p.action];
       return { name: p.action, frame: attackFrame(t, m.startup, m.active, m.recovery) };
     }
     case 'air': return { name: 'air', frame: Math.min(STEPS, Math.floor(t / 2)) };
     case 'fireball': return { name: 'fireball', frame: attackFrame(t, c.fireball.castAt, 8, c.fireball.duration - c.fireball.castAt - 8) };
+    case 'rush': return { name: 'rush', frame: Math.min(STEPS, Math.floor(t / 2)) };
+    case 'shield': return loop('charge', 2, 4);
     case 'block': case 'hit': return { name: p.action, frame: 0 };
     case 'dodge': return { name: 'dodge', frame: Math.min(STEPS, Math.floor(t / 3)) };
     case 'ultimate': {

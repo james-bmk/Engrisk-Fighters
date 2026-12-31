@@ -1,0 +1,61 @@
+{
+  "shade": { "name": "Shade", "element": null, "hp": 26, "speed": 0.62, "radius": 6, "keep": 12, "xp": 8, "coins": 2, "moves": [
+    { "name": "Claw", "range": 24, "wind": 28, "rest": 50, "parts": [{ "do": "strike", "reach": 24, "damage": 9 }] }] },
+  "bat": { "name": "Mute Bat", "element": "wind", "hp": 18, "speed": 0.95, "radius": 5, "keep": 50, "fly": true, "xp": 7, "coins": 2, "moves": [
+    { "name": "Dive", "range": 78, "wind": 30, "rest": 75, "parts": [{ "do": "dash", "speed": 3.4, "ticks": 26, "damage": 8 }] }] },
+  "whisper": { "name": "Whisper", "element": "water", "hp": 22, "speed": 0.5, "radius": 6, "keep": 74, "fly": true, "xp": 9, "coins": 3, "moves": [
+    { "name": "Cold word", "range": 105, "wind": 36, "rest": 85, "parts": [{ "do": "shot", "speed": 1.7, "damage": 9, "radius": 5, "life": 90, "art": "word" }] }] },
+  "guard": { "name": "Stone Guard", "element": "earth", "hp": 46, "speed": 0.45, "radius": 7, "keep": 14, "armor": 0.45, "steady": true, "xp": 14, "coins": 4, "moves": [
+    { "name": "Slam", "range": 34, "wind": 42, "rest": 70, "parts": [{ "do": "zone", "at": "front", "dist": 18, "radius": 20, "delay": 2, "damage": 13, "push": 4, "art": "dust" }] }] },
+  "moth": { "name": "Memory Moth", "element": "wind", "hp": 28, "speed": 0.7, "radius": 6, "keep": 82, "fly": true, "xp": 12, "coins": 3, "moves": [
+    { "name": "Dust fan", "range": 115, "wind": 38, "rest": 90, "parts": [{ "do": "shot", "count": 3, "spread": 22, "speed": 1.8, "damage": 9, "radius": 5, "life": 80, "art": "dustmote" }] }] },
+  "crawler": { "name": "Root Crawler", "element": "earth", "hp": 38, "speed": 0.55, "radius": 7, "keep": 55, "xp": 13, "coins": 3, "moves": [
+    { "name": "Roots", "range": 110, "wind": 30, "rest": 95, "parts": [{ "do": "zone", "at": "target", "radius": 17, "delay": 36, "damage": 12, "effect": "chill", "art": "roots" }] },
+    { "name": "Bite", "range": 24, "wind": 26, "rest": 50, "parts": [{ "do": "strike", "reach": 24, "damage": 10 }] }] },
+  "knight": { "name": "Cloud Knight", "element": "fire", "hp": 54, "speed": 0.7, "radius": 7, "keep": 16, "steady": true, "xp": 18, "coins": 5, "moves": [
+    { "name": "Cut", "range": 28, "wind": 26, "rest": 45, "parts": [{ "do": "strike", "reach": 28, "damage": 12 }] },
+    { "name": "Charge", "range": 95, "far": 45, "wind": 36, "rest": 80, "parts": [{ "do": "dash", "speed": 3.8, "ticks": 24, "damage": 13 }] }] },
+  "eye": { "name": "Storm Eye", "element": "wind", "hp": 34, "speed": 0.4, "radius": 7, "keep": 80, "fly": true, "xp": 16, "coins": 4, "moves": [
+    { "name": "Lightning", "range": 120, "wind": 26, "rest": 100, "parts": [{ "do": "zone", "at": "target", "count": 3, "dist": 34, "gap": 12, "radius": 17, "delay": 38, "damage": 12, "art": "bolt" }] },
+    { "name": "Ring", "range": 60, "wind": 36, "rest": 90, "parts": [{ "do": "shot", "count": 8, "spread": 45, "speed": 1.5, "damage": 10, "radius": 5, "life": 60, "art": "word" }] }] },
+  "hollow": { "name": "Hollow", "element": "water", "hp": 40, "speed": 0.8, "radius": 6, "keep": 14, "xp": 16, "coins": 4, "moves": [
+    { "name": "Vanish", "range": 130, "far": 50, "wind": 26, "rest": 14, "parts": [{ "do": "blink", "dist": 24 }] },
+    { "name": "Claw", "range": 28, "wind": 24, "rest": 55, "parts": [{ "do": "strike", "reach": 28, "damage": 13, "effect": "chill" }] }] },
+  "golem": { "name": "Rock Golem", "element": "earth", "elite": true, "hp": 300, "speed": 0.42, "radius": 12, "keep": 20, "steady": true, "poise": 80, "xp": 70, "coins": 30, "moves": [
+    { "name": "Slam", "range": 44, "wind": 44, "rest": 60, "parts": [{ "do": "zone", "at": "front", "dist": 24, "radius": 28, "delay": 2, "damage": 16, "push": 5, "art": "quake" }] },
+    { "name": "Rock throw", "range": 130, "far": 45, "wind": 40, "rest": 80, "parts": [{ "do": "shot", "speed": 2.2, "damage": 14, "radius": 8, "life": 70, "art": "rock" }] }] },
+  "mothqueen": { "name": "Moth Queen", "element": "wind", "elite": true, "hp": 360, "speed": 0.8, "radius": 11, "keep": 74, "fly": true, "steady": true, "poise": 80, "xp": 110, "coins": 45, "moves": [
+    { "name": "Dust storm", "range": 130, "wind": 40, "rest": 75, "parts": [{ "do": "shot", "count": 5, "spread": 20, "speed": 1.9, "damage": 12, "radius": 5, "life": 80, "art": "dustmote" }] },
+    { "name": "Call", "range": 140, "wind": 40, "rest": 90, "parts": [{ "do": "summon", "foe": "moth", "count": 1, "max": 2 }] },
+    { "name": "Dive", "range": 100, "wind": 34, "rest": 70, "parts": [{ "do": "dash", "speed": 3.8, "ticks": 28, "damage": 14 }] }] },
+  "thunderbird": { "name": "Thunder Bird", "element": "wind", "elite": true, "hp": 480, "speed": 1, "radius": 12, "keep": 66, "fly": true, "steady": true, "poise": 90, "xp": 160, "coins": 60, "moves": [
+    { "name": "Lightning", "range": 140, "wind": 34, "rest": 65, "parts": [{ "do": "zone", "at": "target", "count": 5, "dist": 46, "gap": 9, "radius": 18, "delay": 38, "damage": 14, "art": "bolt" }] },
+    { "name": "Dive", "range": 120, "wind": 34, "rest": 60, "parts": [{ "do": "dash", "speed": 4.4, "ticks": 28, "damage": 16 }] }] },
+  "bellkeeper": { "name": "The Bell Keeper", "title": "He rings for no one", "element": "earth", "boss": true, "hp": 1650, "speed": 0.5, "radius": 14, "keep": 34, "steady": true, "poise": 170, "xp": 180, "coins": 80,
+    "tip": "Hide behind a pillar when he rings the bell!", "tipVi": "Khi ông ấy rung chuông, hãy nấp sau cột!", "phases": [0.5], "moves": [
+    { "name": "Hammer", "range": 46, "wind": 40, "rest": 55, "parts": [{ "do": "zone", "at": "front", "dist": 26, "radius": 28, "delay": 2, "damage": 15, "push": 5, "art": "quake" }] },
+    { "name": "Sound wave", "range": 220, "wind": 62, "rest": 90, "say": "HIDE!", "parts": [{ "do": "ring", "speed": 2, "max": 220, "damage": 20 }] },
+    { "name": "Rolling bell", "range": 200, "far": 50, "wind": 46, "rest": 60, "parts": [{ "do": "dash", "speed": 3.6, "ticks": 50, "damage": 17, "crash": true }] },
+    { "name": "Falling bells", "range": 220, "phase": 1, "wind": 36, "rest": 70, "parts": [{ "do": "zone", "at": "target", "count": 5, "dist": 54, "gap": 14, "radius": 20, "delay": 44, "damage": 14, "art": "bell" }] },
+    { "name": "Call", "range": 220, "phase": 1, "wind": 40, "rest": 60, "parts": [{ "do": "summon", "foe": "shade", "count": 2, "max": 2 }] }] },
+  "kai": { "name": "Masked Kai", "title": "Your best friend", "element": "counter", "boss": true, "hp": 1500, "speed": 1, "radius": 8, "keep": 30, "steady": true, "poise": 190, "xp": 320, "coins": 120,
+    "tip": "Block his swords. Dodge the red circles. Break the mask, not Kai!", "tipVi": "Đỡ kiếm, né vòng đỏ. Phá mặt nạ chứ không làm hại Kai!", "phases": [0.66, 0.33], "moves": [
+    { "name": "Fast cut", "range": 32, "wind": 22, "rest": 16, "parts": [{ "do": "strike", "reach": 32, "damage": 11 }] },
+    { "name": "Rush", "range": 150, "far": 40, "wind": 28, "rest": 40, "parts": [{ "do": "dash", "speed": 5, "ticks": 24, "damage": 15 }] },
+    { "name": "Blade fan", "range": 170, "far": 40, "wind": 32, "rest": 55, "parts": [{ "do": "shot", "count": 3, "spread": 20, "speed": 2.6, "damage": 12, "radius": 6, "life": 80, "art": "blade" }] },
+    { "name": "Marked ground", "range": 200, "phase": 1, "wind": 34, "rest": 55, "parts": [{ "do": "zone", "at": "target", "count": 4, "dist": 44, "gap": 12, "radius": 21, "delay": 40, "damage": 15, "art": "own" }] },
+    { "name": "Behind you", "range": 200, "phase": 1, "wind": 24, "rest": 8, "parts": [{ "do": "blink", "dist": 26 }] },
+    { "name": "Echo ring", "range": 200, "phase": 2, "wind": 44, "rest": 60, "parts": [{ "do": "shot", "count": 12, "spread": 30, "speed": 1.8, "damage": 12, "radius": 6, "life": 90, "art": "blade" }] }] },
+  "hush": { "name": "Hush", "title": "The Voice Thief", "element": null, "boss": true, "hp": 2300, "speed": 0.7, "radius": 15, "keep": 60, "fly": true, "steady": true, "poise": 240, "xp": 600, "coins": 300,
+    "tip": "He changes his element. Watch the colour!", "tipVi": "Hắn đổi hệ liên tục. Hãy nhìn màu của hắn!", "phases": [0.68, 0.34], "elements": [["fire", "wind"], ["water", "earth"], ["fire", "water", "earth", "wind"]], "moves": [
+    { "name": "Firestorm", "element": "fire", "range": 260, "wind": 34, "rest": 60, "parts": [{ "do": "zone", "at": "target", "count": 6, "dist": 60, "gap": 9, "radius": 21, "delay": 42, "damage": 16, "art": "meteor" }] },
+    { "name": "Fire dash", "element": "fire", "range": 200, "wind": 36, "rest": 45, "parts": [{ "do": "dash", "speed": 4.6, "ticks": 34, "damage": 17, "trail": { "radius": 11, "hits": 5, "every": 20, "damage": 5, "art": "ember" } }] },
+    { "name": "Wind blades", "element": "wind", "range": 260, "wind": 32, "rest": 55, "parts": [{ "do": "shot", "count": 5, "spread": 16, "speed": 2.8, "damage": 13, "radius": 7, "life": 90, "art": "blade" }] },
+    { "name": "Tornado", "element": "wind", "range": 260, "wind": 40, "rest": 60, "parts": [{ "do": "zone", "at": "target", "radius": 34, "delay": 40, "hits": 6, "every": 24, "damage": 8, "pull": 1.1, "art": "tornado" }] },
+    { "name": "Black tide", "element": "water", "range": 260, "wind": 40, "rest": 60, "parts": [{ "do": "shot", "count": 3, "spread": 32, "speed": 1.8, "damage": 15, "radius": 18, "life": 110, "push": 6, "effect": "chill", "art": "wave" }] },
+    { "name": "Ice field", "element": "water", "range": 260, "wind": 36, "rest": 60, "parts": [{ "do": "zone", "at": "around", "count": 9, "dist": 105, "gap": 5, "radius": 22, "delay": 46, "damage": 15, "effect": "chill", "art": "ice" }] },
+    { "name": "Earth break", "element": "earth", "range": 260, "wind": 40, "rest": 65, "parts": [{ "do": "zone", "at": "line", "count": 7, "dist": 26, "gap": 7, "radius": 21, "delay": 22, "damage": 17, "art": "quake" }] },
+    { "name": "Silence", "phase": 1, "range": 260, "wind": 60, "rest": 80, "say": "HIDE!", "parts": [{ "do": "ring", "speed": 2.1, "max": 260, "damage": 18, "effect": "silence" }] },
+    { "name": "Empty voices", "phase": 1, "range": 260, "wind": 40, "rest": 70, "parts": [{ "do": "summon", "foe": "hollow", "count": 2, "max": 2 }] },
+    { "name": "Scream", "phase": 2, "range": 260, "wind": 50, "rest": 70, "parts": [{ "do": "shot", "count": 16, "spread": 22.5, "speed": 1.7, "damage": 13, "radius": 6, "life": 120, "art": "word" }] }] }
+}

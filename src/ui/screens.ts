@@ -1,7 +1,7 @@
 import type { Challenge } from '../core/challenge/challenge';
 import { BOSSES, type MatchController, type Practised, type Settings } from '../app/matchController';
 import { bossPicture } from '../game/pictures';
-import { el } from './dom';
+import { answerInput, el } from './dom';
 import { STRINGS as S } from './strings';
 
 const button = (label: string, onclick: () => void, testid: string, className = '') =>
@@ -56,8 +56,22 @@ export function pauseScreen(resume: () => void, menu: () => void) {
   );
 }
 
+/** Other words for the same question screen, when it opens a chest instead of an Ultimate. */
+export interface ChallengeWords {
+  title: string;
+  /** After a right answer, and after a missed one. */
+  good: string; missed: string;
+  done: string; again: string;
+  /** When the game cannot judge the answer, and one more question decides. */
+  unsure: string; unsureVi: string;
+  timed: boolean;
+  lesson?: (() => void) | undefined;
+  leave?: () => void;
+}
 export interface ChallengeActions {
-  answer(index: number): void;
+  /** A number picks an option; a string is a typed answer. */
+  answer(given: number | string): void;
+  draft(text: string): void;
   hint(): void;
   done(): void;
 }
@@ -71,9 +85,10 @@ export function showSecondsLeft(root: ParentNode, seconds: number, total: number
   clock.classList.toggle('hurry', seconds <= 5);
 }
 
-export function challengeScreen(c: Challenge, actions: ChallengeActions) {
+export function challengeScreen(c: Challenge, draft: string, actions: ChallengeActions, words?: ChallengeWords) {
   const { question, result } = c;
-  const options = question.options.map((option, i) => {
+  const input = question.typed && answerInput(draft, Boolean(result), actions.draft, actions.answer);
+  const options = question.typed ? [] : question.options.map((option, i) => {
     const b = button(`${i + 1}. ${option}`, () => actions.answer(i), `option-${i}`, 'option');
     if (result && i === question.answerIndex) b.classList.add('correct');
     if (c.wrongPicks.includes(i)) b.classList.add('wrong');
@@ -83,25 +98,32 @@ export function challengeScreen(c: Challenge, actions: ChallengeActions) {
   const card = el(
     'div',
     { className: 'card' },
-    el('h2', {}, S.challengeTitle[question.category]),
+    el('h2', {}, words?.title ?? S.challengeTitle[question.category]),
     ...(question.focus
       ? [el('p', { className: 'focus', testid: 'focus' }, `${S.practising}: ${question.focus.name}. ${question.focus.task ?? `${S.useStructure}: ${question.focus.structure}`}`)]
       : []),
     el('p', { className: 'prompt', testid: 'prompt' }, question.prompt),
-    el('div', { className: 'options' }, ...options),
+    input ?? el('div', { className: 'options' }, ...options),
   );
-  if (!result) card.prepend(el('div', { className: 'timer', testid: 'timer', role: 'timer', ariaLabel: S.secondsLeft }));
+  if (!result && (words?.timed ?? true)) card.prepend(el('div', { className: 'timer', testid: 'timer', role: 'timer', ariaLabel: S.secondsLeft }));
+  if (c.note && !result) card.append(el('p', { className: 'note', testid: 'note', lang: 'vi' }, c.note));
   if (c.hintShown && !result) card.append(el('p', { className: 'hint', testid: 'hint' }, `${S.hintLabel}: ${question.hint}`));
   if (result) {
-    const praise = result.timeUp ? S.timeUp : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
+    const praise = words && !words.timed ? (result.review ? words.unsure : result.correct ? words.good : words.missed) : result.timeUp ? S.timeUp : result.review ? (words ? S.cannotJudgeWeak : S.cannotJudge) : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
-      el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
+      el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp || (words && !words.timed) ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
+      ...(c.text && !result.timeUp ? [el('p', {}, `${S.yourAnswer}: ${c.text}`)] : []),
       el('p', {}, `${S.answerIs}: ${question.options[question.answerIndex]}`),
-      el('p', { className: 'hint', lang: 'vi' }, question.explanation),
-      button(result.timeUp ? S.brace : S.unleash, actions.done, 'unleash', 'primary'),
+      el('p', { className: 'hint', lang: 'vi' }, result.review ? (words && !words.timed ? words.unsureVi : S.cannotJudgeVi) : question.explanation),
+      el('div', { className: 'row' },
+        ...(words?.lesson && !result.correct && !result.review ? [button(S.readLesson, words.lesson, 'read-lesson', 'small')] : []),
+        button(words && !words.timed ? (result.correct ? words.done : words.again) : result.timeUp ? S.brace : S.unleash, actions.done, 'unleash', 'primary')),
     );
-  } else if (!c.hintShown) {
-    card.append(button(S.hint, actions.hint, 'hint-button', 'chip'));
+  } else {
+    card.append(el('div', { className: 'row' },
+      ...(c.hintShown ? [] : [button(input ? S.hintButton : S.hint, actions.hint, 'hint-button', 'chip')]),
+      ...(input ? [button(S.check, () => actions.answer(input.value), 'check', 'primary small')] : []),
+      ...(words?.leave ? [button(S.quit, words.leave, 'leave-question', 'chip')] : [])));
   }
   return el('div', { className: 'screen dim', testid: 'challenge' }, card);
 }

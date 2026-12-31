@@ -58,7 +58,7 @@ test('choosing a boss: each one fights, and a win is remembered', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(URL + '?seed=5&mode=quick');
   await page.getByTestId('mode-arena').click();
-  for (const [i, id] of ['volt', 'grumble', 'vesper'].entries()) {
+  for (const [i, id] of ['volt', 'grumble', 'vesper', 'nix', 'bramble', 'rivet'].entries()) {
     await page.getByTestId(`boss-${id}`).click();
     await page.getByTestId('play').click();
     await expect.poll(async () => (await state(page)).phase).toBe('fight');
@@ -67,7 +67,7 @@ test('choosing a boss: each one fights, and a win is remembered', async ({ page 
     await expect.poll(async () => (await state(page)).opponent.move, { intervals: [50] }).not.toBeNull();
     await page.evaluate(() => window.__test.setHp('opponent', 1));
     await expect(async () => {
-      await page.keyboard.press('KeyO');
+      await page.keyboard.press('KeyQ');
       expect((await state(page)).winner).toBe('player');
     }).toPass({ timeout: 20_000 });
     await expect(page.getByTestId('results')).toBeVisible();
@@ -135,9 +135,10 @@ test('hint: reduced power', async ({ page }) => {
   expect(await unleash(page)).toBe(48);
 });
 
-test('two wrong answers still fire a weaker Ultimate; the second question is grammar', async ({ page }) => {
+test('two wrong answers still fire a weaker Ultimate; the second question is about another topic', async ({ page }) => {
   await begin(page);
   await openUltimate(page);
+  const topic = await page.evaluate(() => window.__test.challenge()!.question.conceptId);
   const right = await correctIndex(page);
   const [a, b] = [0, 1, 2, 3].filter((i) => i !== right);
   await page.getByTestId(`option-${a}`).click();
@@ -145,9 +146,29 @@ test('two wrong answers still fire a weaker Ultimate; the second question is gra
   await page.getByTestId(`option-${b}`).click();
   expect(await unleash(page)).toBe(30);
   await openUltimate(page);
-  await expect(page.getByTestId('challenge')).toContainText('Grammar Power');
-  await expect(page.getByTestId('focus')).toContainText('First Conditional');
-  await expect(page.getByTestId('focus')).toContainText('will + V');
+  expect(await page.evaluate(() => window.__test.challenge()!.question.conceptId)).not.toBe(topic);
+});
+
+test('the second question is typed: the letters go into the box, not to the fight or the hint', async ({ page }) => {
+  const errors = await begin(page);
+  await openUltimate(page);
+  await page.getByTestId(`option-${await correctIndex(page)}`).click();
+  await unleash(page);
+  await openUltimate(page);
+  const answerBox = page.getByTestId('answer');
+  await expect(answerBox).toBeFocused();
+  await expect(page.getByTestId('timer')).toHaveText(/^(30|29)$/);
+  await page.keyboard.type('huh 12');
+  await expect(answerBox).toHaveValue('huh 12');
+  await expect(page.getByTestId('hint')).toHaveCount(0);
+  await page.getByTestId('hint-button').click();
+  await expect(page.getByTestId('hint')).toBeVisible();
+  await expect(answerBox).toHaveValue('huh 12');
+  await answerBox.fill(await page.evaluate(() => window.__test.challenge()!.question.options[0]!));
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('feedback')).toContainText('80%');
+  expect(await unleash(page)).toBe(48);
+  expect(errors).toEqual([]);
 });
 
 test('with challenges off the fight still works and Ultimate fires', async ({ page }) => {

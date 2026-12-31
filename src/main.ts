@@ -1,18 +1,24 @@
 import * as Phaser from 'phaser';
+import arenaTraps from '../content/arena-traps.json';
 import './ui/styles.css';
 import combat from '../content/combat.json';
+import opening from '../content/cutscenes/opening.json';
 import { createAdventure } from './app/adventure';
+import { createHush } from './app/hush';
+import { WORLD } from './core/hush/content';
 import { createKeyboardInput, createWalkInput, isTyping } from './app/input';
 import { BOSSES, MatchController, type Settings } from './app/matchController';
 import { createStudy, type Screen } from './app/study';
 import { createRng } from './core/ai/ai';
 import type { Challenge } from './core/challenge/challenge';
-import { createPicker } from './core/questions/picker';
+import { buildArenaPool, nextArenaQuestion } from './core/questions/arena';
 import { localContentRepository } from './data/contentRepository';
 import { localLearningRepository } from './data/learningRepository';
 import { createLocalProgressRepository } from './data/progressRepository';
 import { ArenaScene, HEIGHT, WIDTH } from './game/arenaScene';
 import { VillageScene, ZOOM, type Place } from './game/villageScene';
+import type { Cutscene } from './core/cutscene/cutscene';
+import { playCutscene } from './ui/cutscene';
 import { el } from './ui/dom';
 import { createHud } from './ui/hud';
 import { challengeScreen, menuScreen, pauseScreen, resultsScreen, showSecondsLeft } from './ui/screens';
@@ -29,16 +35,11 @@ async function start() {
   const progress = await progressRepo.load();
   const params = new URLSearchParams(location.search);
   const seed = Number(params.get('seed')) || Date.now();
-  // One picker per browser session, so questions do not repeat across rematches.
-  const basicQuestion = createPicker(content, createRng(seed));
-  let turn = 0;
-  const asked = new Set<string>();
-  /** Every other question comes from topics learned in the Dojo, once there are any. */
+  const arenaRng = createRng(seed);
+  const arenaPool = buildArenaPool(content, learning.concepts, arenaTraps, arenaRng);
   const nextQuestion = () => {
-    const pool = study.arenaPool();
-    const question = turn++ % 2 === 0 ? pool.find((q) => !asked.has(q.id)) : undefined;
-    if (!question) return basicQuestion();
-    asked.add(question.id);
+    const question = nextArenaQuestion(arenaPool, progress, arenaRng);
+    study.save();
     return question;
   };
   const budget = params.get('questions');
@@ -91,7 +92,7 @@ async function start() {
       show(null, node ?? undefined);
       walk.clear();
       const target = layer.querySelector<HTMLElement>('[data-testid=answer]:enabled')
-        ?? layer.querySelector<HTMLElement>('.window .primary, .dialogue .primary, .notice .primary');
+        ?? layer.querySelector<HTMLElement>('.window .primary, .dialogue .primary, .notice .primary, .hush-chapter .primary, [data-testid=wake]');
       if (target) target.focus();
       else (document.activeElement as HTMLElement | null)?.blur();
     },
@@ -105,14 +106,15 @@ async function start() {
   };
   const study = createStudy(learning, progressRepo, progress, screen);
 
-  const world = (name: 'village' | 'arena') => {
-    const [on, off] = name === 'arena' ? [scene, village] : [village, scene];
-    off.scene.sleep();
-    on.scene.wake();
+  const world = (name: 'village' | 'arena' | 'hush') => {
+    const all = { village, arena: scene, hush: hush.scene };
+    for (const [key, s] of Object.entries(all)) if (key !== name) s.scene.sleep();
+    all[name].scene.wake();
   };
 
-  /** The three modes. */
+  /** The main menu. */
   const home = () => {
+    hush.stop();
     controller = null;
     paused = false;
     hud.node.hidden = true;
@@ -124,6 +126,8 @@ async function start() {
         if (mode === 'adventure') screen.show(missionList(learning.missions, progress, { start: (m) => adventure.start(m), back: home }));
         else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
+        else if (mode === 'story') story();
+        else if (mode === 'hush') hush.open();
         else if (mode === 'notebook') study.notebook(home);
         else menu();
       },
@@ -134,8 +138,21 @@ async function start() {
     }));
   };
 
+  /** The opening of the story. It covers everything and gives the screen back at the end. */
+  const story = (then = home) => {
+    screen.show(null);
+    layer.inert = true;
+    playCutscene(opening as Cutscene, cover, () => sound.enabled, () => {
+      layer.inert = false;
+      then();
+    });
+  };
+
+  const hush = createHush({ progress, study, screen, cover, layer, pool: arenaPool, concepts: learning.concepts, rng: arenaRng, sound, home, wake: () => world('hush') });
+  stage.insertBefore(hush.node, layer);
+
   const village = new VillageScene({
-    ready: () => village.scene.launch('arena'),
+    ready: () => village.scene.launch('hush').launch('arena'),
     canMove: () => adventure.canMove(),
     move: () => walk.direction(),
     near(place) {
@@ -169,18 +186,23 @@ async function start() {
   };
 
   let shown: Challenge | null = null;
+  let draft = '';
   const renderChallenge = () => {
     const c = controller?.challenge;
+    if (c?.question !== shown?.question) draft = '';
     shown = c ?? null;
     if (!c) return show(null);
-    show('challenge', challengeScreen(c, {
-      answer(index) {
-        controller?.answer(index);
+    show('challenge', challengeScreen(c, draft, {
+      answer(given) {
+        if (typeof given === 'string') controller?.answerText(given);
+        else controller?.answer(given);
         const result = controller?.challenge?.result;
-        if (result) study.recordArena(c.question, result, controller!.challenge!.wrongPicks, result.power === 1);
-        sound.beep(result?.correct ? 660 : 300, 160, 'square', result?.correct ? 990 : 260);
+        if (result) study.recordArena(controller!.challenge!);
+        const fine = result?.correct || result?.review;
+        sound.beep(fine ? 660 : 300, 160, 'square', fine ? 990 : 260);
         renderChallenge();
       },
+      draft(text) { draft = text; },
       hint() {
         controller?.hint();
         renderChallenge();
@@ -191,7 +213,7 @@ async function start() {
       },
     }));
     showSecondsLeft(layer, controller!.secondsLeft, controller!.rules.answerSeconds);
-    if (c.result) layer.querySelector<HTMLButtonElement>('[data-testid=unleash]')?.focus();
+    layer.querySelector<HTMLElement>(c.result ? '[data-testid=unleash]' : '[data-testid=answer]')?.focus();
   };
 
   const pause = () => {
@@ -206,9 +228,14 @@ async function start() {
 
   const scene = new ArenaScene({
     ready: () => {
-      home();
-      // The first thing after opening the game on a new day.
-      if (study.warmupState() === 'ready') void study.warmup(home);
+      const begin = () => {
+        home();
+        // The first thing after opening the game on a new day.
+        if (study.warmupState() === 'ready') void study.warmup(home);
+      };
+      // A direct link for showing the opening: ?cutscene=opening
+      if (params.get('cutscene') === opening.id) story(begin);
+      else begin();
     },
     controller: () => controller,
     paused: () => paused,
@@ -220,7 +247,7 @@ async function start() {
       if (c && c !== shown) {
         // Running out of time says nothing about English unless a wrong answer was picked first.
         if (c.result?.timeUp) {
-          if (c.wrongPicks.length) study.recordArena(c.question, c.result, c.wrongPicks, false);
+          if (c.wrongPicks.length || c.wrongTexts.length) study.recordArena(c);
           sound.beep(300, 160, 'square', 260);
         }
         renderChallenge();
@@ -245,12 +272,13 @@ async function start() {
   // Holding Enter must not skip the feedback that appears after an answer.
   addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }, true);
   addEventListener('keydown', (e) => {
+    if (hush.active) return hush.key(e);
     const press = (id: string) => layer.querySelector<HTMLButtonElement>(`[data-testid=${id}]`)?.click();
     if (e.code === 'Escape') {
       if (!controller) adventure.togglePause();
       else if (overlay === 'pause') resume();
       else pause();
-    } else if (overlay === 'challenge' && !e.repeat) {
+    } else if (overlay === 'challenge' && !e.repeat && !isTyping(e)) {
       const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code)?.[1];
       if (digit) layer.querySelector<HTMLButtonElement>(`[data-testid=option-${Number(digit) - 1}]`)?.click();
       else if (e.code === 'KeyH') layer.querySelector<HTMLButtonElement>('[data-testid=hint-button]')?.click();
@@ -260,13 +288,14 @@ async function start() {
       else if (e.code === 'KeyV') press('translate');
       else if (e.code === 'KeyE') {
         if (layer.querySelector('.dialogue')) press('talk-next');
-        else if (near) void adventure.use(near.id);
+        else if (near && !controller) void adventure.use(near.id);
       }
     }
   });
   addEventListener('blur', () => {
     input.clear();
     walk.clear();
+    hush.blur();
     pause();
   });
 
@@ -281,13 +310,16 @@ async function start() {
     banner: false,
     audio: { noAudio: true },
     input: { keyboard: false },
-    scene: [village, scene],
+    scene: [village, hush.scene, scene],
   });
 
   // Test hook, compiled only into the end-to-end test build.
   if (import.meta.env.MODE === 'e2e') {
     Object.assign(window, {
       __test: {
+        hush: hush.test,
+        topics: () => learning.concepts.map((c) => c.id),
+        places: () => WORLD.flatMap((a) => a.props.filter((p) => p.type === 'exit' || p.type === 'camp').map((p) => [a.id, p.id])),
         village: () => ({ ...village.player, near: near?.id ?? null }),
         teleport: (x: number, y: number) => Object.assign(village.player, { x, y }),
         progress: () => progress,

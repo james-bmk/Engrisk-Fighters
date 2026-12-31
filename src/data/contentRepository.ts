@@ -1,4 +1,4 @@
-import type { QuestionContent } from '../core/questions/picker';
+import type { QuestionContent } from '../core/questions/arena';
 import grammar from '../../content/grammar.json';
 import vocabulary from '../../content/vocabulary.json';
 import type { VocabularyItem } from '../core/questions/types';

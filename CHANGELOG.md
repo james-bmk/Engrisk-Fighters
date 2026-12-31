@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0 (chờ duyệt)
+- Game phiêu lưu "Hush: The Voice Thief": ba chapter, 9 khu vực (ba vùng ngoài trời, sáu hang và đền), cutscene mở đầu nối thẳng vào game, hai kết cục.
+- Chọn 1 trong 4 hệ (Fire, Water, Earth, Wind) và đặt tên. Mỗi hệ có I, O, P và Ultimate U riêng. J, K, L giữ nguyên.
+- 9 loại quái thường, 3 quái lớn trong hang, 3 boss (The Bell Keeper, Masked Kai, Hush).
+- Túi đồ 24 ô, 4 ô mặc, 15 món, 3 độ hiếm, 6 khả năng đặc biệt. Quái rớt đồ 10%. Rương luôn có quà: 50% trang bị, 50% xu hoặc bình máu.
+- Mở rương, cứu dân làng, mở cửa rune và dùng Ultimate đều cần tiếng Anh. Câu hỏi lấy từ mọi chủ điểm trong cả ba chapter, chapter sau có nhiều câu tự gõ hơn.
+- Trả lời sai ở rương: xem đáp án, đọc lại bài nếu muốn, rồi thử câu khác, không mất gì. Ultimate vẫn có đồng hồ 30 giây và phản đòn khi hết giờ.
+- QA của PR 9: câu tự gõ mà game chưa chấm được không mở rương, cửa hay cứu người nữa, em trả lời thêm một câu chọn đáp án có gợi ý. Túi đầy thì món đồ nằm lại trong rương và được lưu, không mất khi tải lại trang. Trong Hush, câu chưa chấm được chỉ cho Ultimate 50% sức mạnh.
+- Ổn định trước khi duyệt: phím đang giữ vẫn có tác dụng khi qua cửa hoặc sau hội thoại. XP, xu và số quái đã hạ được lưu ngay sau mỗi con quái. Chọn "kết cục khác" rồi đóng trang thì vẫn chọn lại được. Câu chưa chấm được không còn mang nhãn "tự làm" trong lịch sử trả lời. Trả lời đúng nhờ gợi ý không xóa một chủ điểm khỏi danh sách còn yếu. Kết quả chủ điểm và lịch sử câu hỏi được lưu ngay khi câu hỏi kết thúc (BUG-03).
+- Lửa trại để hồi máu, đầy lại 3 bình máu và đi nhanh giữa các nơi. Thua thì tỉnh lại ở lửa trại, không mất gì. Thua hai lần liên tiếp thì quái đánh nhẹ hơn.
+
+## 0.5.0 (chờ duyệt)
+- Ba boss mới, mỗi boss có hình, sân đấu và chiêu riêng: Nix (biến mất, chém sau lưng), Bramble (nở hoa hồi máu), Rivet (khiên phía trước, yếu sau lưng). Tổng cộng sáu boss.
+- Ba skill mới cho Blaze: Rising Flame (I), Flame Dash (O), Fire Shield (P), có ô báo hồi chiêu trên màn hình.
+- Đổi phím: Power Hit sang E, Fireball sang Q. J, K, L, U giữ nguyên.
+- Màn chọn boss xếp hai hàng.
+- Câu hỏi Ultimate lấy từ cả 11 chủ điểm và nhiều dạng (nghĩa của từ, điền vào câu, chọn câu đúng, viết lại câu), các chủ điểm thay phiên nhau và câu cũ không quay lại sớm.
+- Ultimate có cả câu hỏi tự gõ, xen kẽ với câu chọn đáp án.
+
 ## 0.4.1 (chờ duyệt)
 - Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì hiện đáp án, boss phản đòn và người chơi mất 50% sát thương của Ultimate.
 - Sau Ultimate trận đấu tiếp tục ngay, không đếm 3-2-1.

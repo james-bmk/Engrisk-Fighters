@@ -20,7 +20,7 @@ const noise = (x: number, y: number) => {
   return n - Math.floor(n);
 };
 
-type Colors = Record<string, string>;
+export type Colors = Record<string, string>;
 export function sprite(rows: string[], colors: Colors): Canvas {
   return canvas(Math.max(...rows.map((r) => r.length)), rows.length, (c) => {
     rows.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -44,7 +44,7 @@ const LEGS = {
   ],
 };
 
-const BLAZE: Colors = {
+export const BLAZE: Colors = {
   k: '#1a1030', H: '#e2492c', h: '#9c2320', y: '#ffa63d', t: '#ffe08a', T: '#d99a3a', s: '#f7c79d', d: '#cf8f6b',
   e: '#2a1a3a', w: '#ffffff', r: '#c22f3a', R: '#7d1c36', b: '#34386b', o: '#7a4a33', g: '#ffd166',
 };
@@ -158,9 +158,9 @@ const ROBOT: Colors = { k: '#141a30', L: '#9fc0cf', M: '#6b8ea6', D: '#46617d', 
 const ROBOT_ON: Colors = { ...ROBOT, a: '#ff6b5a', e: '#7ff5ff', c: '#d58cff', C: '#fbe6ff' };
 
 export type Facing = 'down' | 'up' | 'side';
-export const blazeFrames = (): Record<string, Canvas> =>
+export const blazeFrames = (colors: Colors = BLAZE): Record<string, Canvas> =>
   Object.fromEntries((['down', 'up', 'side'] as const).flatMap((f) =>
-    [0, 1, 2].map((i) => [`${f}${i}`, sprite([...BLAZE_ROWS[f], ...LEGS[f === 'side' ? 'side' : 'down'][i]!], BLAZE)])));
+    [0, 1, 2].map((i) => [`${f}${i}`, sprite([...BLAZE_ROWS[f], ...LEGS[f === 'side' ? 'side' : 'down'][i]!], colors)])));
 export const mia = () => sprite([...MIA_ROWS, ...LEGS.down[0]!], MIA);
 export const robot = (awake: boolean) => sprite(ROBOT_ROWS, awake ? ROBOT_ON : ROBOT);
 

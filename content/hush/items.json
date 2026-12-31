@@ -1,0 +1,35 @@
+{
+  "monsterDrop": 0.1,
+  "chestGear": 0.5,
+  "rarity": [{ "id": "common", "name": "Common", "vi": "Thường", "chance": 0.66, "power": 1, "extra": 0 }, { "id": "rare", "name": "Rare", "vi": "Hiếm", "chance": 0.27, "power": 1.35, "extra": 1 }, { "id": "legendary", "name": "Legendary", "vi": "Huyền thoại", "chance": 0.07, "power": 1.8, "extra": 2 }],
+  "stats": {
+    "damage": { "name": "Attack", "vi": "Sát thương", "roll": 6 }, "skill": { "name": "Skill power", "vi": "Sức mạnh skill", "roll": 7 }, "hp": { "name": "Health", "vi": "Máu", "roll": 12, "flat": true },
+    "armor": { "name": "Armor", "vi": "Giảm sát thương nhận", "roll": 4 }, "speed": { "name": "Speed", "vi": "Tốc độ chạy", "roll": 3 }, "haste": { "name": "Cooldown", "vi": "Skill hồi nhanh hơn", "roll": 4 }, "crit": { "name": "Lucky hit", "vi": "Cơ hội đánh gấp đôi", "roll": 3 }
+  },
+  "perks": {
+    "echo": { "name": "Echo Strike", "text": "Your third hit sends a wave forward.", "vi": "Đòn J thứ ba bắn ra một làn sóng." },
+    "guardian": { "name": "Guardian", "text": "A perfect block heals you.", "vi": "Đỡ đúng lúc thì hồi máu." },
+    "comet": { "name": "Comet", "text": "Your dodge leaves a blast behind.", "vi": "Né để lại một vụ nổ phía sau." },
+    "thirst": { "name": "Harvest", "text": "Beating an enemy heals you.", "vi": "Hạ quái thì hồi máu." },
+    "brave": { "name": "Brave Heart", "text": "You hit harder when your health is low.", "vi": "Ít máu thì đánh mạnh hơn." },
+    "spark": { "name": "Spark", "text": "Your Ultimate fills faster.", "vi": "Ultimate đầy nhanh hơn." }
+  },
+  "bases": [
+    { "id": "ember-blade", "slot": "weapon", "name": "Ember Blade", "vi": "Kiếm than hồng", "icon": "sword", "color": "#ff8a4a", "main": "damage", "value": 14, "legend": ["Dragon Tooth", "Răng Rồng", "echo"] },
+    { "id": "tide-staff", "slot": "weapon", "name": "Tide Staff", "vi": "Trượng sóng", "icon": "staff", "color": "#5ab4ff", "main": "skill", "value": 17, "legend": ["Deep Sea Song", "Khúc Ca Biển Sâu", "spark"] },
+    { "id": "rock-hammer", "slot": "weapon", "name": "Rock Hammer", "vi": "Búa đá", "icon": "hammer", "color": "#c79a4a", "main": "damage", "value": 17, "legend": ["Mountain Breaker", "Kẻ Phá Núi", "brave"] },
+    { "id": "wind-fan", "slot": "weapon", "name": "Wind Fan", "vi": "Quạt gió", "icon": "fan", "color": "#63d9b0", "main": "crit", "value": 9, "legend": ["Hundred Winds", "Trăm Ngọn Gió", "echo"] },
+    { "id": "moon-dagger", "slot": "weapon", "name": "Moon Dagger", "vi": "Dao găm trăng", "icon": "dagger", "color": "#cbb8ff", "main": "crit", "value": 11, "legend": ["Night Whisper", "Tiếng Thì Thầm Đêm", "thirst"] },
+    { "id": "cloth-coat", "slot": "armor", "name": "Traveller's Coat", "vi": "Áo lữ khách", "icon": "coat", "color": "#b08a68", "main": "hp", "value": 22, "legend": ["Coat of a Hundred Roads", "Áo Trăm Nẻo Đường", "thirst"] },
+    { "id": "stone-mail", "slot": "armor", "name": "Stone Scale Mail", "vi": "Áo vảy đá", "icon": "mail", "color": "#9aa0b8", "main": "armor", "value": 10, "legend": ["Old Guardian's Mail", "Giáp Người Bảo Vệ", "guardian"] },
+    { "id": "leaf-robe", "slot": "armor", "name": "Leaf Robe", "vi": "Áo choàng lá", "icon": "robe", "color": "#6cb86a", "main": "skill", "value": 12, "legend": ["Forest Dream", "Giấc Mơ Rừng", "spark"] },
+    { "id": "feather-boots", "slot": "boots", "name": "Feather Boots", "vi": "Giày lông vũ", "icon": "boots", "color": "#e8f0ff", "main": "speed", "value": 8, "legend": ["Falling Star Boots", "Giày Sao Băng", "comet"] },
+    { "id": "iron-boots", "slot": "boots", "name": "Iron Boots", "vi": "Giày sắt", "icon": "boots", "color": "#8a90a8", "main": "armor", "value": 7, "legend": ["Unmoving Boots", "Giày Bất Động", "guardian"] },
+    { "id": "runner-shoes", "slot": "boots", "name": "Runner's Shoes", "vi": "Giày chạy", "icon": "boots", "color": "#ff9aa8", "main": "haste", "value": 7, "legend": ["Never Late", "Không Bao Giờ Trễ", "comet"] },
+    { "id": "quick-charm", "slot": "charm", "name": "Quick Charm", "vi": "Bùa hồi chiêu", "icon": "charm", "color": "#ffd166", "main": "haste", "value": 9, "legend": ["Clock of the Sky", "Đồng Hồ Bầu Trời", "spark"] },
+    { "id": "life-charm", "slot": "charm", "name": "Life Charm", "vi": "Bùa sinh lực", "icon": "charm", "color": "#ff6b7a", "main": "hp", "value": 20, "legend": ["Second Sunrise", "Bình Minh Thứ Hai", "brave"] },
+    { "id": "bell-charm", "slot": "charm", "name": "Small Bell", "vi": "Chuông nhỏ", "icon": "bell", "color": "#ffe08a", "main": "skill", "value": 13, "legend": ["Kai's Bell", "Chuông Của Kai", "echo"] },
+    { "id": "clover-charm", "slot": "charm", "name": "Four-leaf Charm", "vi": "Bùa cỏ bốn lá", "icon": "leaf", "color": "#8fe08a", "main": "crit", "value": 8, "legend": ["The Lucky One", "Người May Mắn", "thirst"] }
+  ],
+  "potion": { "heal": 0.4, "max": 9, "price": 20 }
+}

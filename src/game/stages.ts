@@ -3,7 +3,7 @@ import { canvas, cloud, glow, lantern, VIEW_H, VIEW_W, type Canvas } from './pix
 /** Where the fighters stand, in 320x180 art pixels. */
 export const FLOOR_Y = 154;
 
-const noise = (x: number, y: number) => {
+export const noise = (x: number, y: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return n - Math.floor(n);
 };
@@ -149,4 +149,70 @@ const wood = () => paint((px, c) => {
   }
 });
 
-export const STAGES: Record<string, () => Canvas> = { volt: rooftop, grumble: quarry, vesper: wood };
+/** Nix: a frozen shrine under northern lights. */
+const shrine = () => paint((px, c) => {
+  sky(px, ['#0a1236', '#10204f', '#173268', '#214a82', '#33689c', '#5a93bd'], 142);
+  stars(px, 70, 90);
+  for (let x = 0; x < VIEW_W; x += 2) {
+    const y = 30 + Math.sin(x * 0.025) * 12 + Math.sin(x * 0.07) * 5;
+    for (const [d, color] of [[0, 'rgba(120,255,214,0.32)'], [12, 'rgba(110,190,255,0.24)'], [24, 'rgba(180,130,255,0.18)']] as const) px(x, y + d, color, 2, 16);
+  }
+  ridge(px, '#7fa9cf', 142, 64, 3); ridge(px, '#4d78aa', 143, 44, 6);
+  // The gate, heavy with snow.
+  for (const x of [112, 200]) { px(x - 1, 72, '#101a3c', 12, 74); px(x, 72, '#c2394f', 10, 74); px(x, 72, '#e8697a', 3, 74); }
+  px(92, 62, '#101a3c', 138, 12); px(94, 63, '#c2394f', 134, 9); px(94, 58, '#eef8ff', 134, 6); px(104, 84, '#101a3c', 114, 8); px(105, 85, '#a82f48', 112, 6); px(105, 83, '#eef8ff', 112, 3);
+  for (let i = 0; i < 22; i++) { const x = 96 + i * 6; const h = 3 + noise(i, 5) * 9; px(x, 72, '#a8f0ff', 2, h); px(x, 72, '#ffffff', 1, h * 0.6); }
+  // Snowy pines.
+  for (const [x, s] of [[24, 1.2], [58, 0.8], [262, 0.9], [298, 1.25]] as const) for (let r = 0; r < 5; r++) for (let k = 0; k < 14; k++) { const w = (k + 4) * s * (0.6 + r * 0.22); px(x - w / 2, 142 - (72 - r * 14 - k) * s, k < 4 ? '#e4f4ff' : '#2b5a7c', w, 2); }
+  px(0, 143, '#101a3c', VIEW_W, 37);
+  for (let y = 144; y < VIEW_H; y++) for (let x = 0; x < VIEW_W; x += 2) { const n = noise(x, y); px(x, y, y < 147 ? '#ffffff' : n > 0.97 ? '#ffffff' : (x + y * 3) % 61 < 3 ? '#d6f6ff' : y < 158 ? '#8cc6e6' : '#6ba9d2', 2, 1); }
+  lamp(c, 84, 146); lamp(c, 238, 146);
+  for (let i = 0; i < 60; i++) px(noise(i, 51) * VIEW_W, noise(i, 52) * 142, '#ffffff');
+});
+
+/** Bramble: an overgrown glasshouse in the morning. */
+const garden = () => paint((px, c) => {
+  sky(px, ['#2f7f8a', '#4fa39a', '#7cc4a4', '#aeddac', '#dcefb4', '#fff3b8'], 142);
+  light(c, 236, 46, 58, [150, 130, 60]);
+  ridge(px, '#5fa67a', 142, 40, 4);
+  // Iron ribs of the glasshouse.
+  for (let i = 0; i < 9; i++) { const x = i * 40; px(x, 26, '#1f4a42', 3, 118); px(x, 26, '#3f8a72', 1, 118); }
+  for (const y of [26, 66, 104]) px(0, y, '#1f4a42', VIEW_W, 3);
+  for (let x = 0; x < VIEW_W; x++) { const y = 26 - Math.sin((x / VIEW_W) * Math.PI) * 22; px(x, y, '#1f4a42', 1, 3); }
+  for (let i = 0; i < 9; i++) for (let k = 0; k < 16; k++) px(i * 40 + 8 + k, 60 - k * 1.6, 'rgba(255,255,255,0.35)', 2, 2);
+  // Hanging leaves and flowers.
+  for (let i = 0; i < 46; i++) { const x = noise(i, 61) * VIEW_W; const h = 14 + noise(i, 62) * 44 * (0.4 + Math.abs(x - 160) / 160); px(x, 0, '#2c6b45', 2, h); for (let k = 4; k < h; k += 5) px(x + (k % 2 ? 2 : -3), k, k % 3 ? '#4f9e4e' : '#7fcf58', 3, 3); if (i % 4 === 0) { px(x - 2, h, '#e2457f', 6, 5); px(x, h + 1, '#fff3a0', 2, 2); } }
+  for (const [x, s] of [[22, 26], [60, 16], [262, 18], [300, 28]] as const) for (let k = 0; k < 6; k++) { const a = -Math.PI * (0.12 + k * 0.152); for (let r = 0; r < s; r++) px(x + Math.cos(a) * r, 142 + Math.sin(a) * r * 1.25 + (r * r) / s / 4, r % 4 ? '#3f8f4a' : '#7fcf58', 4 - r / s * 2, 3); }
+  px(0, 143, '#12241c', VIEW_W, 37);
+  for (let row = 0, y = 144; y < VIEW_H; row++, y += 9) for (let x = -((row % 2) * 12); x < VIEW_W; x += 24) { const n = noise(x, y); px(x, y, n > 0.5 ? '#b08a68' : '#9b7558', 23, 8); px(x, y, '#d2ad84', 23, 1); if (n > 0.55) px(x + n * 14, y, '#5fae48', 7, 3); }
+  for (let i = 0; i < 70; i++) px(noise(i, 71) * VIEW_W, 141 - noise(i, 72) * 4, i % 3 ? '#4f9e4e' : '#b8ee6a', 2, 5);
+});
+
+/** Rivet: inside the great clock tower. */
+const clockwork = () => paint((px, c) => {
+  sky(px, ['#1c1024', '#2a1830', '#3a2238', '#4a2c3c', '#5a3840', '#6a4444'], 142);
+  for (let y = 0; y < 142; y += 8) for (let x = -((y / 8) % 2) * 9; x < VIEW_W; x += 18) if (noise(x, y) > 0.55) px(x, y, 'rgba(0,0,0,0.16)', 17, 7);
+  const gear = (gx: number, gy: number, r: number, color: string, shine: string) => {
+    for (let y = -r - 4; y <= r + 4; y++) for (let x = -r - 4; x <= r + 4; x++) {
+      const d = Math.hypot(x, y); const a = Math.atan2(y, x);
+      const teeth = Math.sin(a * Math.round(r / 2.4)) > 0 ? r + 4 : r;
+      if (d > teeth || d < r * 0.2 || (d > r * 0.38 && d < r * 0.74 && Math.abs(Math.sin(a * 2.5)) > 0.35)) continue;
+      px(gx + x, gy + y, d > r - 2 && y < 0 ? shine : color);
+    }
+  };
+  gear(44, 54, 34, '#5a3a34', '#8a5a40'); gear(286, 40, 40, '#5a3a34', '#8a5a40'); gear(92, 108, 20, '#7a4c34', '#b87c46'); gear(238, 104, 24, '#7a4c34', '#b87c46');
+  // The clock face, seen from behind with the evening light in it.
+  c.fillStyle = '#1d1420'; c.beginPath(); c.arc(160, 64, 46, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#ffdf9a'; c.beginPath(); c.arc(160, 64, 42, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#ffc46a'; c.beginPath(); c.arc(160, 64, 34, 0, Math.PI * 2); c.fill();
+  for (let i = 0; i < 12; i++) px(159 + Math.cos(i * 0.5236) * 38, 63 + Math.sin(i * 0.5236) * 38, '#1d1420', 3, 3);
+  for (let i = 0; i < 30; i++) px(160 + i * 0.5, 64 - i, '#1d1420', 2, 2);
+  for (let i = 0; i < 20; i++) px(160 - i, 64 - i * 0.35, '#1d1420', 2, 2);
+  light(c, 160, 64, 70, [130, 80, 30]);
+  for (const [x, y] of [[20, 96], [126, 34], [204, 22], [306, 84]] as const) { px(x, 0, '#1d1420', 1, y); px(x - 3, y, '#1d1420', 7, 9); px(x - 2, y + 1, '#d99a3a', 5, 7); }
+  px(0, 143, '#1d1420', VIEW_W, 37);
+  for (let row = 0, y = 144; y < VIEW_H; row++, y += 12) for (let x = -((row % 2) * 20); x < VIEW_W; x += 40) { px(x, y, noise(x, y) > 0.5 ? '#6f6878' : '#625b6c', 39, 11); px(x, y, '#9a93a4', 39, 1); for (const k of [2, 35]) px(x + k, y + 3, '#d99a3a', 2, 2); }
+  lamp(c, 66, 146); lamp(c, 256, 146);
+});
+
+export const STAGES: Record<string, () => Canvas> = { volt: rooftop, grumble: quarry, vesper: wood, nix: shrine, bramble: garden, rivet: clockwork };

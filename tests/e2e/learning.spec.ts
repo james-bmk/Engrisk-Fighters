@@ -75,7 +75,7 @@ test('Adventure: the whole mission, from the first talk to the reward', async ({
   await talk(page, 1);
   await expect(page.getByTestId('goal')).toContainText('crystal');
 
-  await walkTo(page, 'bridge', [[90, 160], [90, 114], [240, 110]]);
+  await walkTo(page, 'bridge', [[90, 160], [90, 110], [240, 110]]);
   await talk(page, 1);
   await walkTo(page, 'tree', [[285, 108]]);
   await talk(page, 1);
@@ -273,7 +273,7 @@ test('Daily Warm-up opens on a new day, can be postponed, and is done once a day
   expect(errors).toEqual([]);
 });
 
-test('Battle Arena asks about a topic learned in the Dojo and records the answer', async ({ page }) => {
+test('Battle Arena asks about a topic learned in the Dojo and records only Multiple Choice exercises', async ({ page }) => {
   await open(page);
   await seedProgress(page, 0);
   await page.reload();
@@ -289,5 +289,8 @@ test('Battle Arena asks about a topic learned in the Dojo and records the answer
   const index = await page.evaluate(() => window.__test.challenge().question.answerIndex);
   await page.getByTestId(`option-${index}`).click();
   await expect(page.getByTestId('feedback')).toContainText('100%');
-  expect(await page.evaluate(() => window.__test.progress().answers.at(-1))).toMatchObject({ exerciseId: 'gt-r2', support: 'independent' });
+  const [id, progress] = await page.evaluate(() => [window.__test.challenge()!.question.id, window.__test.progress()] as const);
+  expect(progress.arena).toEqual([id]);
+  if (id.startsWith('gt-r')) expect(progress.answers.at(-1)).toMatchObject({ exerciseId: id, support: 'independent' });
+  else expect(progress.answers).toHaveLength(2);
 });

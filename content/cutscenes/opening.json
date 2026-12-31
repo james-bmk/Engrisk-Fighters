@@ -1,0 +1,36 @@
+{
+  "id": "opening",
+  "title": "The Voice Thief",
+  "shots": [
+    { "scene": "festival", "lines": [
+      { "who": "narrator", "say": "Tonight is the Festival of Voices.", "vi": "Đêm nay là Lễ hội Tiếng Nói." },
+      { "who": "narrator", "say": "Everyone sings. Everyone laughs.", "vi": "Ai cũng hát. Ai cũng cười." }
+    ] },
+    { "scene": "friends", "lines": [
+      { "who": "kai", "say": "There you are! I have a place for us.", "vi": "Cậu đây rồi! Tớ giữ chỗ cho tụi mình rồi." },
+      { "who": "kai", "say": "Come on! Sing with me!", "vi": "Nhanh lên! Hát với tớ nào!" }
+    ] },
+    { "scene": "silence", "wait": 3.8, "lines": [
+      { "who": "narrator", "say": "Then every sound stops.", "vi": "Rồi mọi âm thanh tắt lịm." }
+    ] },
+    { "scene": "sky", "wait": 4.2, "lines": [] },
+    { "scene": "hush", "wait": 1.2, "lines": [
+      { "who": "hush", "say": "Your voices are mine.", "vi": "Tiếng nói của các ngươi là của ta." }
+    ] },
+    { "scene": "steal", "wait": 4.6, "lines": [
+      { "who": "narrator", "say": "He takes every voice in the village.", "vi": "Hắn lấy đi mọi tiếng nói trong làng." }
+    ] },
+    { "scene": "push", "wait": 0.9, "after": 2.6, "lines": [
+      { "who": "kai", "say": "Look out!", "vi": "Coi chừng!", "auto": 1 }
+    ] },
+    { "scene": "taken", "wait": 1.2, "after": 2.4, "lines": [
+      { "who": "kai", "say": "Don't trust the voice!", "vi": "Đừng tin giọng nói đó!", "shout": true }
+    ] },
+    { "scene": "alone", "wait": 1.6, "after": 0.6, "lines": [
+      { "who": "narrator", "say": "The village is silent. Kai is gone.", "vi": "Ngôi làng câm lặng. Kai đã biến mất." },
+      { "who": "voice", "say": "Hello? Can you hear me?", "vi": "Xin chào? Bạn có nghe thấy tôi không?" },
+      { "who": "voice", "say": "I can help you. Follow my voice.", "vi": "Tôi có thể giúp bạn. Hãy đi theo giọng nói của tôi." }
+    ] },
+    { "scene": "title", "wait": 0.8, "lines": [] }
+  ]
+}

@@ -1,6 +1,7 @@
 import characters from '../../content/characters.json';
 import combat from '../../content/combat.json';
 import { canUseUltimate, TICKS_PER_SECOND } from '../core/combat/engine';
+import type { PlayerState } from '../core/combat/types';
 import type { MatchController } from '../app/matchController';
 import { facePicture } from '../game/pictures';
 import { el } from './dom';
@@ -31,10 +32,19 @@ export function createHud() {
   player.face.append(facePicture('blaze'));
   const banner = el('div', { className: 'banner', testid: 'banner' });
   const prompt = el('div', { className: 'ultimate-prompt', testid: 'ultimate-prompt' }, S.ultimateReady);
-  const fire = el('div', { className: 'skill', testid: 'fireball-ready' }, el('b', {}, 'O'), ' Fireball');
+  const skills = ([
+    ['I', 'rising', (p) => p.cooldowns.rising, combat.rising.cooldown],
+    ['O', 'rush', (p) => p.cooldowns.rush, combat.rush.cooldown],
+    ['P', 'shield', (p) => p.cooldowns.shield, combat.fireShield.cooldown],
+    ['Q', 'fireball', (p) => p.fireballCooldown, combat.fireball.cooldown],
+  ] as [string, string, (p: PlayerState) => number, number][]).map(([key, id, left, full]) => {
+    const name = S.controls.find(([k]) => k === key)![1];
+    return { left, full, node: el('div', { className: 'skill', testid: `${id}-ready` }, el('b', {}, key), ` ${name}`) };
+  });
+  const skillKeys = ['I', 'O', 'P', 'Q'];
   const combo = el('div', { className: 'combo', testid: 'combo' });
-  const help = el('div', { className: 'help' }, ...S.controls.slice(0, -1).flatMap(([k, w]) => [el('b', {}, k), ` ${w}  `]));
-  const node = el('div', { className: 'hud', hidden: true }, player.node, opponent.node, banner, prompt, fire, combo, help);
+  const help = el('div', { className: 'help' }, ...S.controls.slice(0, -1).filter(([k]) => !skillKeys.includes(k)).flatMap(([k, w]) => [el('b', {}, k), ` ${w}  `]));
+  const node = el('div', { className: 'hud', hidden: true }, player.node, opponent.node, banner, prompt, el('div', { className: 'skills' }, ...skills.map((s) => s.node)), combo, help);
 
   return {
     node,
@@ -55,8 +65,10 @@ export function createHud() {
       opponent.node.classList.toggle('stunned', b.action === 'stunned');
       opponent.node.classList.toggle('enraged', b.enraged);
       prompt.hidden = !canUseUltimate(state, combat);
-      fire.classList.toggle('ready', p.fireballCooldown === 0);
-      fire.style.setProperty('--wait', `${(p.fireballCooldown / combat.fireball.cooldown) * 100}%`);
+      for (const s of skills) {
+        s.node.classList.toggle('ready', s.left(p) === 0);
+        s.node.style.setProperty('--wait', `${(s.left(p) / s.full) * 100}%`);
+      }
       combo.hidden = p.combo < 2 || state.phase !== 'fight';
       const hits = `${p.combo} ${S.hits}`;
       if (!combo.hidden && combo.textContent !== hits) combo.textContent = hits;
