@@ -54,8 +54,10 @@ export async function playHush(o: BotOptions): Promise<any> {
   let spot = '';
   let skip = new Set<string>();
   const fixed = new Set<string>();
+  let turn = 0;
   while (Date.now() < end) {
-    await rest();
+    // Drawing is the slow part without a graphics card, so the page draws only now and then.
+    if (hush.busy() || ++turn % 12 === 0) await rest(); else await Promise.resolve();
     const save = hush.save();
     if (id('the-end')) { id('stay')!.click(); await rest(); return { over: 'ending', log, stats, save: hush.save() }; }
     if (save.flags.includes(o.until)) return { over: o.until, log, stats, save };
