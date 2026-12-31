@@ -26,7 +26,7 @@ export const T = {
   won: 'You found', bagFull: 'Your bag is full. It is on the ground.', newSkill: 'NEW SKILL', press: 'Press',
   paused: 'PAUSED', resume: 'Resume', menu: 'Main Menu', restart: 'Start a new adventure', restartSure: 'Press again: this deletes the old one', difficulty: 'Monsters', levels: { easy: 'Easy', normal: 'Normal', hard: 'Hard' } as Record<Level, string>,
   help: 'WASD walk · J attack · K block · L roll · I O P skills · U Ultimate · E open, talk · R potion · B bag · T skills · M map · Esc pause',
-  fell: 'You fell...', fellVi: 'Không sao cả! Em tỉnh lại bên lửa trại và không mất gì.', wake: 'Get up (Enter)',
+  fell: 'You fell...', softerVi: 'Lần này quái đánh nhẹ hơn một chút. Em thử lại nhé!', fellVi: 'Không sao cả! Em tỉnh lại bên lửa trại và không mất gì.', wake: 'Get up (Enter)',
   theEnd: 'THE END', stats: (s: HushSave) => `${T.level} ${s.level}  ·  ${s.kills} monsters beaten  ·  ${s.flags.filter((f) => f.startsWith('chest:')).length} chests opened`, stay: 'Keep exploring', other: { destroy: 'There is another ending: what if you give him his name back?', name: 'There is another ending: what if you destroy the mask?' }, otherAsk: 'See the other ending',
   uses: { chest: 'Open', npc: 'Talk', captive: 'Give the voice back', shrine: 'Touch', stone: 'Read', sign: 'Read', shop: 'Shop', camp: 'Light the fire', key: 'Take the key', door: 'Open' } as Partial<Record<Prop['type'], string>>, rest: 'Rest', opened: 'Empty chest',
   ask: { chest: 'The chest asks you...', captive: 'Find the right words', door: 'The stone asks you...', ultimate: 'ULTIMATE! Use your English' },
@@ -67,7 +67,7 @@ export function portraitOf(who: string, hero: Element): Canvas {
 
 /* ---- Screens ---- */
 export function createHero(chosen: Element | null, name: string, on: { pick(e: Element, name: string): void; start(name: string): void; back(): void }) {
-  const input = el('input', { type: 'text', value: name, maxLength: 14, testid: 'hero-name', placeholder: T.name, spellcheck: false, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing) on.start(input.value); } });
+  const input = el('input', { type: 'text', value: name, maxLength: 14, testid: 'hero-name', placeholder: T.name, spellcheck: false, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); on.start(input.value); } } });
   input.setAttribute('aria-label', T.name);
   return el('div', { className: 'screen page hush-create', testid: 'hush-create' },
     el('header', {}, button(T.back, on.back, 'back', 'chip'), el('h1', {}, T.choose)), vi(T.chooseVi),
@@ -189,7 +189,7 @@ export function pauseHush(save: HushSave, sound: boolean, on: { resume(): void; 
     el('div', { className: 'row' }, el('span', {}, T.difficulty), ...(['easy', 'normal', 'hard'] as const).map((l) => button(T.levels[l], () => on.level(l), `hush-${l}`, save.difficulty === l ? 'chip selected' : 'chip')), button(`Sound: ${sound ? 'On' : 'Off'}`, on.sound, 'hush-sound', 'chip')),
     el('div', { className: 'row' }, button(T.resume, on.resume, 'resume', 'primary'), button(T.menu, on.menu, 'to-menu', 'chip')), again);
 }
-export const fallenScreen = (wake: () => void) => el('div', { className: 'screen dim', testid: 'fallen' }, el('h1', {}, T.fell), vi(T.fellVi, 'vi big narrow'), button(T.wake, wake, 'wake', 'primary small'));
+export const fallenScreen = (softer: boolean, wake: () => void) => el('div', { className: 'screen dim', testid: 'fallen' }, el('h1', {}, T.fell), vi(T.fellVi, 'vi big narrow'), ...(softer ? [vi(T.softerVi, 'vi narrow')] : []), button(T.wake, wake, 'wake', 'primary small'));
 
 /** The last choice: finish a sentence, and the sentence happens. */
 export function endingScreen(missed: { which: 'destroy' | 'name'; text: string } | null, order: number[], pick: (which: 'destroy' | 'name', option: number) => void) {

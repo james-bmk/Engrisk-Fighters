@@ -1,4 +1,5 @@
 /* The adventure "Hush". */
+[data-testid=fallen] .vi { align-self: center; text-align: center; }
 .hush-start { font-size: 20px; padding: 12px 30px 15px; }
 .home:has(.hush-start) { gap: 16px; } .home:has(.hush-start) .logo { font-size: 34px; } .home:has(.hush-start) .mode { height: 146px; }
 kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-right: 8px; font: 700 14px/1 var(--text); color: var(--ink); background: var(--gold); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
@@ -8,7 +9,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .element canvas { width: 80px; height: 100px; image-rendering: pixelated; }
 .element b { font-size: 22px; color: var(--tone); } .element span { text-align: center; } .element .vi { font-size: 14px; align-self: center; }
 .element ul { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; align-self: stretch; text-align: left; font-weight: 700; } .element small { color: #d6d0f5; }
-.hush-create input { width: 300px; }
+.hush-create { gap: 10px; padding-top: 14px; padding-bottom: 14px; } .hush-create input { width: 300px; } .hush-create .element { padding: 6px 10px 10px; gap: 4px; line-height: 1.22; } .hush-create .element canvas { width: 64px; height: 80px; } .hush-create .element small { margin-top: auto; }
 .hush-chapter { background: #0a0620; cursor: pointer; gap: 14px; } .hush-chapter small { letter-spacing: 6px; color: var(--gold); font-weight: 700; } .hush-chapter h1 { font-size: 46px; } .hush-chapter .vi { align-self: center; font-size: 20px; }
 
 .hush-hud .bar.xp { height: 7px; width: 78%; border-width: 1px; } .bar.xp i { background: #8fd3ff; } .bar.hp i.low { background: #ff6a5a; }
@@ -20,8 +21,9 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .hush-goal > div { max-width: 230px; background: rgba(23, 16, 51, 0.86); padding: 6px 12px 8px; border-right: 4px solid var(--gold); } .hush-goal b { color: var(--gold); font-size: 13px; } .hush-goal p { text-align: right; font-weight: 700; } .hush-goal small { color: #d6d0f5; font-size: 14px; }
 .hush-hud .skill { background: linear-gradient(90deg, rgba(23, 16, 51, 0.92) var(--wait, 0%), color-mix(in srgb, var(--tone) 50%, #171033) 0); } .hush-hud .skill.locked { opacity: 0.5; }
 .toasts { position: absolute; left: 20px; bottom: 76px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } .toasts p { padding: 3px 12px 5px; background: rgba(23, 16, 51, 0.92); font-weight: 700; font-size: 15px; } .toasts .r1 { color: #8fc4ff; } .toasts .r2 { color: #ffc14d; } .toasts .up { color: #8ff09a; }
-.place { position: absolute; top: 168px; width: 100%; display: flex; flex-direction: column; align-items: center; opacity: 0; animation: place 3.2s; text-shadow: 3px 3px 0 #0a0618; } .place b { font-size: 34px; } .place span { font-size: 18px; color: #d6d0f5; }
+.place { position: absolute; top: 96px; width: 100%; display: flex; flex-direction: column; align-items: center; opacity: 0; animation: place 3.2s; text-shadow: 3px 3px 0 #0a0618; } .place b { font-size: 34px; } .place span { font-size: 18px; color: #d6d0f5; }
 @keyframes place { 15%, 75% { opacity: 1; } }
+.hush-hud:has(.boss-bar:not([hidden])) .toasts { bottom: 142px; }
 .boss-bar { position: absolute; bottom: 72px; left: 230px; width: 500px; text-align: center; text-shadow: 2px 2px 0 #000; } .boss-bar b { font-size: 19px; color: var(--tone); } .boss-bar .bar.hp { height: 18px; } .boss-bar .bar.hp i { background: var(--tone); } .boss-bar .bar.poise { height: 8px; margin: 2px auto 0; border-width: 1px; width: 60%; } .boss-bar.stunned .bar.poise i { background: var(--gold); } .boss-bar small { font-size: 15px; }
 
 .hush-panel { gap: 12px; } .hush-panel header { flex-shrink: 0; } .hush-panel header .chip { font-size: 16px; } .hush-panel header .chip:last-child { margin-left: 0; }
@@ -34,7 +36,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .item-card { display: flex; flex-direction: column; gap: 8px; } .item-top { display: flex; gap: 12px; align-items: center; } .item-top canvas { width: 66px; height: 66px; object-fit: contain; image-rendering: pixelated; background: #100a2b; flex-shrink: 0; } .item-top div { display: flex; flex-direction: column; } .item-top b { font-size: 18px; line-height: 1.2; } .item-top span { color: #c5bcf0; font-size: 14px; } .item-top small { color: #a79fd0; }
 .item-card.r1 .item-top b { color: #8fc4ff; } .item-card.r2 .item-top b { color: #ffc14d; } .item-card ul { list-style: none; margin: 0; padding: 0; font-weight: 700; } .item-card em { font-style: normal; margin-left: 8px; } .item-card .up { color: var(--good); } .item-card .down { color: var(--bad); } .item-card .perk { text-align: left; font-size: 15px; } .item-card .perk b { color: #ffc14d; } .item-card .vi { font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; } .actions .chip { font-size: 15px; } button:disabled { opacity: 0.5; } .options button:disabled { opacity: 1; } .cell:disabled { opacity: 1; }
-.skill-list { display: grid; gap: 10px; align-self: stretch; } .skill-card { flex-direction: row; align-items: center; gap: 16px; padding: 14px 18px; border-left: 6px solid var(--tone); } .skill-card div { flex: 1; } .skill-card h2 { font-size: 20px; } .skill-card p { text-align: left; } .skill-card.locked { opacity: 0.6; } .skill-card kbd, .found kbd { width: 48px; height: 48px; font-size: 26px; }
+.skill-list { display: grid; gap: 7px; align-self: stretch; } .skill-card { flex-direction: row; align-items: center; gap: 16px; padding: 8px 18px; border-left: 6px solid var(--tone); } .skill-card div { flex: 1; } .skill-card h2 { font-size: 20px; } .skill-card p { text-align: left; } .skill-card.locked { opacity: 0.6; } .skill-card kbd, .found kbd { width: 48px; height: 48px; font-size: 26px; }
 .map-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-self: stretch; } .map-picture { display: flex; flex-direction: column; align-items: center; gap: 6px; } .map-picture canvas { image-rendering: pixelated; box-shadow: 0 0 0 3px var(--edge); } .map-layout .branch { gap: 7px; } .map-layout .branch button { text-align: left; font-size: 15px; padding: 5px 12px 8px; }
 .reward { width: 480px; } .found { display: flex; align-items: center; gap: 20px; } .found h1 { margin: 0; text-align: left; color: var(--tone); }
 .ending { width: 860px; } .ending .option { align-self: stretch; margin: 0; }

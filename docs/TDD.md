@@ -49,6 +49,20 @@ src/game/stages.ts, fx.ts sân đấu, hiệu ứng
 ```
 `FighterArt` (`frames`, `anchor`) là chỗ để thay bằng sprite sheet thật sau này. Boss mới cần: một mục trong `bosses.json`, một file trong `fighters/` có hình trùng tên từng đòn, một sân trong `stages.ts`. Tiến trình thêm trường `bosses`; bản lưu cũ vẫn mở được.
 
+## 0c. Hush (0.6.0)
+| Phần | File |
+| --- | --- |
+| Nội dung: hệ, quái, đồ, bản đồ, cốt truyện | `content/hush/*.json` |
+| Luật thuần, không cần Phaser: đánh nhau, đồ, bản đồ, lưu game, tiến trình truyện | `src/core/hush/` |
+| Nối luật, truyện, câu hỏi và màn hình | `src/app/hush.ts` |
+| Vẽ | `src/game/hush/` |
+| Giao diện | `src/ui/hush.ts`, `src/ui/hush.css` |
+
+- Lưu trong `progress.hush` ở trình duyệt, cùng chỗ với tiến trình học. Người chơi cũ có `null` và không mất gì.
+- Skill và đòn của quái ghép từ các mảnh nhỏ (`shot`, `zone`, `dash`, `guard`...), nên thêm skill thường chỉ cần sửa JSON.
+- Mỗi màn hình hội thoại hay câu hỏi chạy trong `hold()`, xếp hàng để hai việc xảy ra cùng lúc không đè nhau.
+- `tests/e2e/hushBot.ts` là người chơi giả lập dùng bàn phím, đi hết truyện. Test đảm bảo không có chỗ kẹt đường.
+
 ## 1. Stack và tương thích đã kiểm tra
 | Package | Phiên bản khóa | Ghi chú |
 | --- | --- | --- |

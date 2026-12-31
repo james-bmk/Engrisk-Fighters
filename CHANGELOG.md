@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (chờ duyệt)
+- Game phiêu lưu "Hush: The Voice Thief": ba chapter, 9 khu vực (ba vùng ngoài trời, sáu hang và đền), cutscene mở đầu nối thẳng vào game, hai kết cục.
+- Chọn 1 trong 4 hệ (Fire, Water, Earth, Wind) và đặt tên. Mỗi hệ có I, O, P và Ultimate U riêng. J, K, L giữ nguyên.
+- 9 loại quái thường, 3 quái lớn trong hang, 3 boss (The Bell Keeper, Masked Kai, Hush).
+- Túi đồ 24 ô, 4 ô mặc, 15 món, 3 độ hiếm, 6 khả năng đặc biệt. Quái rớt đồ 10%. Rương luôn có quà: 50% trang bị, 50% xu hoặc bình máu.
+- Mở rương, cứu dân làng, mở cửa rune và dùng Ultimate đều cần tiếng Anh. Câu hỏi lấy từ mọi chủ điểm trong cả ba chapter, chapter sau có nhiều câu tự gõ hơn.
+- Trả lời sai ở rương: xem đáp án, đọc lại bài nếu muốn, rồi thử câu khác, không mất gì. Ultimate vẫn có đồng hồ 30 giây và phản đòn khi hết giờ.
+- Lửa trại để hồi máu, đầy lại 3 bình máu và đi nhanh giữa các nơi. Thua thì tỉnh lại ở lửa trại, không mất gì. Thua hai lần liên tiếp thì quái đánh nhẹ hơn.
+
 ## 0.5.0 (chờ duyệt)
 - Ba boss mới, mỗi boss có hình, sân đấu và chiêu riêng: Nix (biến mất, chém sau lưng), Bramble (nở hoa hồi máu), Rivet (khiên phía trước, yếu sau lưng). Tổng cộng sáu boss.
 - Ba skill mới cho Blaze: Rising Flame (I), Flame Dash (O), Fire Shield (P), có ô báo hồi chiêu trên màn hình.

@@ -33,6 +33,13 @@ describe('world', () => {
       if (p.type === 'foes' || p.type === 'boss' || p.type === 'exit') expect(WALKABLE, `${spec.id}/${p.id}`).toContain(area.grid[p.y]![p.x]);
     }
   });
+  test.each(WORLD.flatMap((a) => a.props.filter((p) => p.type === 'door').map((p) => [`${a.id}/${p.id}`, a, p] as const)))('%s cannot be walked around', (_, spec, door) => {
+    const entry = spec.props.find((p) => p.type === 'exit')!;
+    const closed = new Set(Array.from({ length: door.w ?? 1 }, (_, i) => `${door.x + i},${door.y}`));
+    const seen = reachable(buildArea(spec), entry.x + ((entry.w ?? 1) >> 1), entry.y, closed);
+    const middle = door.x + ((door.w ?? 1) >> 1);
+    expect([seen.has(`${middle},${door.y + 1}`), seen.has(`${middle},${door.y - 1}`)]).toEqual([true, false]);
+  });
   test('exits lead to places that exist, ids are unique, and every talk is written', () => {
     for (const a of WORLD) {
       expect(new Set(a.props.map((p) => p.id)).size).toBe(a.props.length);

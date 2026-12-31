@@ -11,3 +11,5 @@
 | Bài học và bài tập Phase 2A | Soạn cho dự án, **giáo viên cần duyệt** (`content/learning/`) | Tự tạo |
 | Font Be Vietnam Pro (toàn bộ chữ), Press Start 2P (chỉ logo) | Fontsource (npm), file trong `src/assets/fonts/` | SIL OFL 1.1, kèm license |
 | Cutscene mở đầu: Kai, Hush, dân làng, nhân vật trùm mũ, 10 cảnh, nhạc và hiệu ứng | Vẽ và tổng hợp bằng code (`src/game/cutscene/`, `src/ui/cutsceneAudio.ts`) | Tự tạo |
+| Hush: bốn nhân vật chính, quái, boss, 9 khu vực, đồ vật, hiệu ứng | Vẽ bằng code (`src/game/hush/`) | Tự tạo |
+| Hush: cốt truyện, lời thoại, tên đồ và skill | Soạn cho dự án, **giáo viên cần duyệt** (`content/hush/`) | Tự tạo |

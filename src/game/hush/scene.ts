@@ -171,7 +171,7 @@ export class HushScene extends Phaser.Scene {
     while (this.left >= TICK_MS) {
       this.left -= TICK_MS;
       const events = this.hooks.tick();
-      if (!events) { this.left = 0; break; }
+      if (!events) { this.left = 0; this.slash.t++; break; }
       this.slash.t++;
       for (const e of events) this.play(e, w);
       // The area may have changed while the tick ran.
@@ -252,8 +252,9 @@ export class HushScene extends Phaser.Scene {
     if (w.ally) { this.frames('kai', () => kaiFrames(false)); this.shadow('kai', w.ally.x, w.ally.y, 6); this.person(w, 'ally', 'kai', w.ally.x, w.ally.y, w.ally.fx, 0, w.ally.moving); if (w.ally.t > 48) this.drawSlash('ally-slash', w.ally.x, w.ally.y, w.ally.fx, 0, 0, false, ['#ffffff', '#7fe0c8']); }
     this.drawHero(w);
     if (this.hooks.companion() === 'echo') {
-      this.guide.x += (h.x - h.fx * 16 - this.guide.x) * 0.05;
-      this.guide.y += (h.y - 26 - this.guide.y) * 0.05;
+      // It stays behind the hero, out of the fight.
+      this.guide.x += (h.x - (h.fx || 1) * 20 - this.guide.x) * 0.05;
+      this.guide.y += (h.y - 22 + (h.fy < 0 ? 14 : 0) - this.guide.y) * 0.05;
       this.frames('echo', () => spirit(['#ffffff', '#a8f0ff', '#62b4dc']));
       this.sprite('echo', `echo-${flicker % 4}`, this.guide.x, this.guide.y + Math.sin(this.clock * 3) * 3, 9200).setAlpha(0.9);
       this.sprite('echo-glow', this.tex('glow-echo', () => glow(20, [140, 220, 255])), this.guide.x, this.guide.y, 9150).setBlendMode(Phaser.BlendModes.ADD);

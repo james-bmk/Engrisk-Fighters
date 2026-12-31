@@ -24,10 +24,13 @@ const HURT = { easy: 0.6, normal: 1, hard: 1.4 } as const;
 /** How often a question is typed instead of chosen. It grows with the chapters; every topic is used in all of them. */
 const TYPED = [0.3, 0.5, 0.65];
 const ULTIMATE_SECONDS = 30;
+/** A campfire fills the potions up to this many. */
+const REFILL = 3;
 
 interface Deps {
   progress: Progress; study: Study; screen: Screen; cover: HTMLElement; layer: HTMLElement; pool: ArenaItem[]; concepts: Concept[]; rng: () => number;
-  sound: ReturnType<typeof createSound>; home(): void; seconds?: number;
+  sound: ReturnType<typeof createSound>; /** Puts the adventure's scene on stage. */
+  wake(): void; home(): void; seconds?: number;
 }
 
 /** Runs the adventure: joins the fight, the story, the English and the screens. */
@@ -53,6 +56,10 @@ export function createHush(d: Deps) {
   let clock: { left: number; tick(): void } | null = null;
   /** Restarting or leaving ends every talk that still waits. */
   let visit = 0;
+  let queue: Promise<void> = Promise.resolve();
+  let waiting = 0;
+  /** Defeats in a row in one area. After the second, monsters hit softer. */
+  let falls = 0;
 
   const area = () => world!.area.spec;
   const visible = (p: Prop) => allTrue(save, p.when);
@@ -129,8 +136,9 @@ export function createHush(d: Deps) {
     return g ? [...list, { x: g.x / TILE, y: g.y / TILE, color: '#ff5ad0', size: 1.6 }] : list;
   }
 
+  const hurtBy = () => HURT[save.difficulty] * Math.max(0.5, 1 - 0.12 * Math.max(0, falls - 1));
   function enter(id: string, at: string, o: { hp?: number; energy?: number; quiet?: boolean } = {}) {
-    if (!world || area().id !== id) fallen = new Set();
+    if (!world || area().id !== id) { fallen = new Set(); if (world?.hero.action !== 'dead') falls = 0; }
     const spec = areaSpec(id);
     const p = spec.props.find((x) => x.id === at) ?? spec.props[0]!;
     const built = buildArea(spec);
@@ -138,7 +146,7 @@ export function createHush(d: Deps) {
     // Step out of the doorway, into the open side.
     const down = p.type !== 'exit' ? 1.3 : p.look && p.look !== 'stairs' ? 1.4 : p.y < spec.h / 2 ? 2.6 : -2.2;
     const stats = heroStats(save);
-    world = createWorld({ area: built, at: { x: c.x, y: c.y + down * TILE }, info: info(), hp: o.hp ?? stats.maxHp, energy: o.energy ?? 0, foes: FOES, elements: ELEMENTS, hurtBy: HURT[save.difficulty], ally: has(save, 'boss:kai'), take, rng: d.rng });
+    world = createWorld({ area: built, at: { x: c.x, y: c.y + down * TILE }, info: info(), hp: o.hp ?? stats.maxHp, energy: o.energy ?? 0, foes: FOES, elements: ELEMENTS, hurtBy: hurtBy(), ally: has(save, 'boss:kai'), take, rng: d.rng });
     world.hero.fy = Math.sign(down);
     armed = false;
     near = null;
@@ -176,19 +184,26 @@ export function createHush(d: Deps) {
   /* ---- Story ---- */
   const fill = (text: string) => text.replaceAll('{hero}', save.name);
   /** Runs one thing at a time over the game, and gives the keys back afterwards. */
-  async function hold(run: () => Promise<void>) {
+  function hold(run: () => Promise<void>): Promise<void> {
     const mine = visit;
     busy = true;
+    waiting++;
     input.clear();
-    await run();
-    if (mine !== visit) return;
-    screen.show(null);
-    input.clear();
-    busy = false;
-    panel = null;
+    // Two things can start in the same moment. They wait for each other.
+    return (queue = queue.then(async () => {
+      await run();
+      if (mine !== visit) return new Promise<void>(() => {});
+      screen.show(null);
+      input.clear();
+      if (--waiting) return;
+      busy = false;
+      panel = null;
+    }));
   }
   /** Waits for the screen, but never goes on when the player has left. */
   const wait = <R>(show: (done: (r: R) => void) => void) => { const mine = visit; return new Promise<R>((resolve) => show((r) => { if (mine === visit) resolve(r); })); };
+
+  const pauseFor = (ms: number) => wait<void>((done) => setTimeout(() => done(), ms));
 
   async function talk(lines: readonly TalkLine[]) {
     for (const line of lines) {
@@ -323,6 +338,7 @@ export function createHush(d: Deps) {
       save.camp = `${a}/${p.id}`;
       setFlag(save, `camp:${a}`);
       heal(world!, 9999);
+      save.potions = Math.max(save.potions, REFILL);
       hud.toast(first ? `Campfire: ${p.name}` : 'You feel strong again', 'up');
       d.sound.beep(330, 260, 'triangle', 660);
       refresh();
@@ -459,11 +475,13 @@ export function createHush(d: Deps) {
     else if (e.type === 'kill') killed(e.foe, w);
     else if (e.type === 'ultimate') void hold(async () => { const c = await ask('ultimate'); releaseUltimate(w, c?.result?.power ?? 0.5, c?.result?.timeUp ?? false); });
     else if (e.type === 'dead') void hold(async () => {
-      await wait<void>((done) => setTimeout(() => done(), 900));
-      await wait<void>((done) => screen.show(fallenScreen(() => done())));
+      await pauseFor(900);
+      falls++;
+      save.potions = Math.max(save.potions, REFILL);
+      await wait<void>((done) => screen.show(fallenScreen(falls > 1, () => done())));
       const [id, at] = save.camp.split('/') as [string, string];
       enter(id, at);
-    });
+    }).then(() => story());
   }
 
   function killed(foe: World['foes'][number], w: World) {
@@ -472,14 +490,13 @@ export function createHush(d: Deps) {
     save.coins += foe.spec.coins;
     if (foe.prop && !w.foes.some((o) => o.prop === foe.prop && o !== foe && o.hp > 0)) fallen.add(`${area().id}/${foe.prop}`);
     if (!foe.spec.boss) { const loot = monsterLoot(ITEMS, Math.max(save.level, area().level), save.nextUid++, d.rng); if (loot) dropLoot(w, foe.x, foe.y, loot); }
-    reward(Math.round(foe.spec.xp * (1 + 0.12 * (area().level - 1))));
+    reward(Math.round(foe.spec.xp * 1.15 * (1 + 0.12 * (area().level - 1))));
     if (foe.spec.boss) {
       setFlag(save, `boss:${foe.kind}`);
       if (foe.kind === 'kai') w.ally = { x: foe.x, y: foe.y, fx: 1, t: 60, moving: false };
       refresh();
-      busy = true;
-      const mine = visit;
-      setTimeout(() => { if (mine === visit && world === w) { busy = false; void story(); } }, 1100);
+      falls = 0;
+      void hold(() => pauseFor(1100)).then(() => story());
     } else if (STORY.steps[save.step]?.done.some((r) => r.startsWith('kills'))) { showGoal(); if (!busy) void story(); }
   }
 
@@ -530,6 +547,9 @@ export function createHush(d: Deps) {
   /* ---- Start, pause, leave ---- */
   function play() {
     visit++;
+    queue = Promise.resolve();
+    waiting = 0;
+    d.wake();
     active = true;
     busy = false;
     paused = false;
@@ -568,6 +588,8 @@ export function createHush(d: Deps) {
   }
   function stop() {
     visit++;
+    queue = Promise.resolve();
+    waiting = 0;
     active = false;
     world = null;
     clock = null;
@@ -585,7 +607,7 @@ export function createHush(d: Deps) {
     if (!paused) return screen.cover(null);
     const again = () => { paused = false; pause(); };
     screen.cover(pauseHush(save, d.sound.enabled, {
-      resume: pause, menu: leave, level(l) { save.difficulty = l; if (world) world.hurtBy = HURT[l]; again(); }, sound() { d.sound.enabled = !d.sound.enabled; again(); },
+      resume: pause, menu: leave, level(l) { save.difficulty = l; if (world) world.hurtBy = hurtBy(); again(); }, sound() { d.sound.enabled = !d.sound.enabled; again(); },
       restart() { stop(); progress.hush = null; d.study.save(); create(); },
     }));
   }
@@ -612,12 +634,16 @@ export function createHush(d: Deps) {
   return {
     scene, node: hud.node, key,
     get active() { return active; },
-    blur() { input.clear(); if (active && !paused && !busy) pause(); },
+    blur() { input.clear(); if (active && !paused && (!busy || clock)) pause(); },
     /** From the main menu. */
     open() { if (progress.hush) { save = progress.hush; play(); } else create(); },
     stop,
     /** For the end-to-end tests. */
     test: {
+      /** Runs the game without waiting for the screen. */
+      step: (n: number) => { for (let i = 0; i < n && tick(); i++); },
+      goal: () => goalProp()?.id ?? null, done: (id: string) => isDone(area().props.find((p) => p.id === id)!), shown: () => area().props.filter(visible).map((p) => p.id), near: () => near?.id ?? null,
+      clock: () => clock?.tick(),
       world: () => world, save: () => save, busy: () => busy, asking: () => asking,
       enter: (id: string, at: string) => { enter(id, at); void story(); },
       use: (id: string) => use(area().props.find((p) => p.id === id)!),

@@ -3,9 +3,9 @@
 Bản nháp theo cốt truyện "Hush". Cốt truyện chưa được James duyệt chính thức, nên lời thoại nằm riêng để dễ sửa.
 
 ## Xem
-- Main Menu, nút **Story: The Voice Thief**, hoặc mở thẳng bằng `?cutscene=opening` ở cuối link.
+- Main Menu, nút **Watch the opening**, hoặc mở thẳng bằng `?cutscene=opening` ở cuối link.
 - E, Enter, Space hoặc bấm chuột: đi tiếp. V: bật tiếng Việt. Esc: bỏ qua.
-- Chưa tự chạy khi mở game, vì phần Adventure mới (Chapter 1) chưa được làm.
+- Tự chạy khi bắt đầu cuộc phiêu lưu mới (nút **HUSH: THE VOICE THIEF**), rồi vào màn chọn hệ. Nút **Watch the opening** để xem lại.
 
 ## Sửa lời thoại
 Mở `content/cutscenes/opening.json`. Không cần sửa code.

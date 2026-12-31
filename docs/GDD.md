@@ -84,6 +84,13 @@ Mục tiêu: trận đấu phải đọc được và có lựa chọn, không c
 
 **Cân bằng** (mô phỏng 30 trận mỗi mức): chỉ bấm J thắng được ở Easy, gần như luôn thua ở Hard; ở Normal thua phần lớn với Volt, Grumble, Vesper, Nix nhưng còn thắng khoảng nửa số trận với Rivet và 80% với Bramble. Bấm liên tục mọi skill thắng hầu hết ở Normal và 7–57% ở Hard. Người chơi biết đỡ và nhảy thắng đa số trận ở Normal. Số thật phải lấy từ chơi thử.
 
+## A11. Game phiêu lưu "Hush" (0.6.0)
+Xem [HUSH.md](HUSH.md) về luật chơi, cách sửa nội dung và số liệu. Các quyết định của James:
+- Kiến thức không gắn với chapter: mọi chủ điểm được dùng trong cả ba chapter. Độ khó tăng bằng tỷ lệ câu tự gõ (30%, 50%, 65%), và khoảng 40% câu hỏi chọn từ chủ điểm em hay sai.
+- Chọn 1 trong 4 hệ trước khi chơi. J, K, L không đổi, I, O, P, U theo hệ.
+- Quái rớt đồ 10%. Rương 50% trang bị, 50% xu hoặc bình máu.
+- Ultimate có câu tự gõ, 30 giây, hết giờ thì phản đòn.
+
 ## A10. Hướng tương lai: Free Battle và Learning Campaign (chưa làm, EF-008)
 Hiện Boss Arena là **một** chế độ dùng chung cho cả giải trí lẫn ôn tập. Về sau nên tách thành hai, vì hai mục tiêu cần luật khác nhau.
 

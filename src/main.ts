@@ -91,7 +91,7 @@ async function start() {
       show(null, node ?? undefined);
       walk.clear();
       const target = layer.querySelector<HTMLElement>('[data-testid=answer]:enabled')
-        ?? layer.querySelector<HTMLElement>('.window .primary, .dialogue .primary, .notice .primary');
+        ?? layer.querySelector<HTMLElement>('.window .primary, .dialogue .primary, .notice .primary, .hush-chapter .primary, [data-testid=wake]');
       if (target) target.focus();
       else (document.activeElement as HTMLElement | null)?.blur();
     },
@@ -126,7 +126,7 @@ async function start() {
         else if (mode === 'warmup') void study.warmup(home);
         else if (mode === 'dojo') study.dojo(home);
         else if (mode === 'story') story();
-        else if (mode === 'hush') { world('hush'); hush.open(); }
+        else if (mode === 'hush') hush.open();
         else if (mode === 'notebook') study.notebook(home);
         else menu();
       },
@@ -147,7 +147,7 @@ async function start() {
     });
   };
 
-  const hush = createHush({ progress, study, screen, cover, layer, pool: arenaPool, concepts: learning.concepts, rng: arenaRng, sound, home });
+  const hush = createHush({ progress, study, screen, cover, layer, pool: arenaPool, concepts: learning.concepts, rng: arenaRng, sound, home, wake: () => world('hush') });
   stage.insertBefore(hush.node, layer);
 
   const village = new VillageScene({

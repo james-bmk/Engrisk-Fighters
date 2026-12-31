@@ -15,9 +15,9 @@
     } },
   { "id": "earth", "name": "Earth", "vi": "Đất", "about": "Slow but very tough. Stuns enemies.", "aboutVi": "Chậm mà chắc, làm quái choáng.", "strong": "water", "color": "#c79a4a", "light": "#f3e0a6", "dark": "#6b4a2a", "effect": "stun",
     "skills": {
-      "i": { "name": "Rock Throw", "vi": "Ném tảng đá, nổ khi trúng.", "cooldown": 4, "parts": [{ "do": "shot", "speed": 3, "damage": 20, "radius": 8, "life": 60, "effect": "stun", "art": "rock", "burst": { "radius": 24, "damage": 12 } }] },
+      "i": { "name": "Rock Throw", "vi": "Ném tảng đá, nổ khi trúng.", "cooldown": 4, "parts": [{ "do": "shot", "speed": 3, "damage": 20, "radius": 8, "life": 60, "effect": "stun", "art": "rock", "burst": { "radius": 24, "damage": 16 } }] },
       "o": { "name": "Stone Wall", "vi": "Dựng tường đá chặn quái và đạn.", "cooldown": 8, "parts": [{ "do": "zone", "at": "front", "dist": 22, "radius": 24, "damage": 16, "push": 5, "art": "dust" }, { "do": "wall", "seconds": 5, "width": 5 }] },
-      "p": { "name": "Earthquake", "vi": "Rung chuyển mặt đất, quái đứng im.", "cooldown": 14, "parts": [{ "do": "zone", "at": "self", "radius": 62, "delay": 8, "hits": 2, "every": 24, "damage": 15, "effect": "stun", "art": "quake" }] },
+      "p": { "name": "Earthquake", "vi": "Rung chuyển mặt đất, quái đứng im.", "cooldown": 14, "parts": [{ "do": "zone", "at": "self", "radius": 62, "delay": 8, "hits": 2, "every": 24, "damage": 18, "effect": "stun", "art": "quake" }] },
       "u": { "name": "Stone Giant", "vi": "Hóa thành người khổng lồ đá.", "cooldown": 0, "parts": [{ "do": "zone", "at": "self", "radius": 60, "delay": 6, "damage": 50, "push": 6, "effect": "stun", "art": "quake" }, { "do": "giant", "seconds": 9 }] }
     } },
   { "id": "wind", "name": "Wind", "vi": "Gió", "about": "Very fast. Hits many enemies.", "aboutVi": "Rất nhanh, đánh nhiều quái cùng lúc.", "strong": "earth", "color": "#63d9b0", "light": "#eafff6", "dark": "#1f7a72", "effect": "push",
