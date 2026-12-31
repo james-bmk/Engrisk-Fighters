@@ -75,7 +75,7 @@ test('Adventure: the whole mission, from the first talk to the reward', async ({
   await talk(page, 1);
   await expect(page.getByTestId('goal')).toContainText('crystal');
 
-  await walkTo(page, 'bridge', [[90, 160], [90, 114], [240, 110]]);
+  await walkTo(page, 'bridge', [[90, 160], [90, 110], [240, 110]]);
   await talk(page, 1);
   await walkTo(page, 'tree', [[285, 108]]);
   await talk(page, 1);
