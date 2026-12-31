@@ -190,7 +190,7 @@ async function start() {
         show(null);
       },
     }));
-    showSecondsLeft(layer, controller!.secondsLeft, controller!.secondsAllowed);
+    showSecondsLeft(layer, controller!.secondsLeft, controller!.rules.answerSeconds);
     layer.querySelector<HTMLElement>(c.result ? '[data-testid=unleash]' : '[data-testid=answer]')?.focus();
   };
 
@@ -224,7 +224,7 @@ async function start() {
           sound.beep(300, 160, 'square', 260);
         }
         renderChallenge();
-      } else if (c) showSecondsLeft(layer, controller.secondsLeft, controller.secondsAllowed);
+      } else if (c) showSecondsLeft(layer, controller.secondsLeft, controller.rules.answerSeconds);
       return events;
     },
     rendered() {

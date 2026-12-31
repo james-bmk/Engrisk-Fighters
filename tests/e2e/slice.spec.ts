@@ -157,6 +157,7 @@ test('the second question is typed: the letters go into the box, not to the figh
   await openUltimate(page);
   const answerBox = page.getByTestId('answer');
   await expect(answerBox).toBeFocused();
+  await expect(page.getByTestId('timer')).toHaveText(/^(30|29)$/);
   await page.keyboard.type('huh 12');
   await expect(answerBox).toHaveValue('huh 12');
   await expect(page.getByTestId('hint')).toHaveCount(0);

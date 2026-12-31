@@ -66,11 +66,6 @@ export class MatchController {
     return Math.ceil(this.answerTicks / TICKS_PER_SECOND);
   }
 
-  get secondsAllowed() {
-    const type = this.challenge?.question.typed?.exercise.type;
-    return type === 'build' || type === 'transform' ? this.rules.sentenceSeconds : this.rules.answerSeconds;
-  }
-
   tick(input: InputFrame): CombatEvent[] {
     if (this.challenge && !this.challenge.result && --this.answerTicks <= 0) this.settle(timeUp(this.challenge));
     const events = step(this.state, { player: input, opponent: this.think(this.state) }, this.setup);
@@ -85,7 +80,7 @@ export class MatchController {
     }
     this.asked += 1;
     this.challenge = createChallenge(this.nextQuestion());
-    this.answerTicks = this.secondsAllowed * TICKS_PER_SECOND;
+    this.answerTicks = this.rules.answerSeconds * TICKS_PER_SECOND;
   }
 
   hint() {

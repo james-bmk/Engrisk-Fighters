@@ -6,7 +6,7 @@
 - Đổi phím: Power Hit sang E, Fireball sang Q. J, K, L, U giữ nguyên.
 - Màn chọn boss xếp hai hàng.
 - Câu hỏi Ultimate lấy từ cả 11 chủ điểm và nhiều dạng (nghĩa của từ, điền vào câu, chọn câu đúng, viết lại câu), các chủ điểm thay phiên nhau và câu cũ không quay lại sớm.
-- Ultimate có cả câu hỏi tự gõ, xen kẽ với câu chọn đáp án. Viết cả câu có 60 giây.
+- Ultimate có cả câu hỏi tự gõ, xen kẽ với câu chọn đáp án.
 
 ## 0.4.1 (chờ duyệt)
 - Câu hỏi Ultimate có đồng hồ 30 giây. Hết giờ thì hiện đáp án, boss phản đòn và người chơi mất 50% sát thương của Ultimate.
