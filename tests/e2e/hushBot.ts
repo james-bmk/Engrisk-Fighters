@@ -9,11 +9,13 @@ export async function playHush(o: BotOptions): Promise<any> {
   const hush = (window as any).__test.hush;
   const TILE = 16;
   const held = new Set<string>();
-  const key = (code: string, type: 'keydown' | 'keyup') => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
+  const key = (code: string, type: 'keydown' | 'keyup', repeat = false) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true, repeat }));
   const press = (code: string) => { key(code, 'keydown'); key(code, 'keyup'); };
   const hold = (codes: string[]) => {
     for (const c of [...held]) if (!codes.includes(c)) { key(c, 'keyup'); held.delete(c); }
-    for (const c of codes) if (!held.has(c)) { key(c, 'keydown'); held.add(c); }
+    // A real keyboard repeats a held key. Without that, a key held through a door does nothing on the other side,
+    // because entering a new area forgets the keys that were down.
+    for (const c of codes) { key(c, 'keydown', held.has(c)); held.add(c); }
   };
   const id = (name: string) => document.querySelector<HTMLButtonElement>(`#game [data-testid="${name}"], [data-testid="${name}"]`);
   const rest = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });

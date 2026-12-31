@@ -188,6 +188,22 @@ test('bag, skills, map and pause work with the keyboard and the mouse', async ({
   expect(errors).toEqual([]);
 });
 
+test('a key held while walking through a door keeps working on the other side', async ({ page }) => {
+  await open(page);
+  await begin(page, 'fire', { step: 10, level: 9, camp: 'temple/camp', flags: [...FLAGS, 'boss:kai', 'been:temple'] });
+  const y = () => page.evaluate(() => window.__test.hush.world().hero.y);
+  await page.keyboard.down('KeyS');
+  await page.evaluate(() => window.__test.hush.enter('temple', 'in'));
+  const start = await y();
+  // The keyboard repeats the held key.
+  await page.keyboard.down('KeyS');
+  await expect.poll(y).toBeGreaterThan(start + 4);
+  await page.keyboard.up('KeyS');
+  // The simulated player does the same: it leaves the temple, where it once stood still for ever.
+  const result = await page.evaluate(playHush, { element: 'fire', smart: 1, react: 0.5, until: 'been:cliffs', seconds: 60, patch: { step: 10, level: 9, ranks: { i: 3, o: 2, p: 2, u: 1 }, camp: 'temple/camp', flags: [...FLAGS, 'boss:kai', 'been:temple'] } });
+  expect(result.over, JSON.stringify(result.log)).toBe('been:cliffs');
+});
+
 test('beating the last boss leads to the ending', async ({ page }) => {
   await open(page);
   const result = await page.evaluate(playHush, {
