@@ -60,6 +60,7 @@ export const STRINGS = {
   withHint: 'Nice work! Strong power!',
   missed: "Good try! Now you know it. Your Ultimate still fires!",
   cannotJudge: 'Strong power! Compare your answer.',
+  cannotJudgeWeak: 'Compare your answer.',
   cannotJudgeVi: 'Game chưa chắc câu của em đúng hay sai. Em so với câu mẫu nhé.',
   timeUp: "Time's up! The boss sends your Ultimate back!",
   brace: 'Continue (Enter)',

@@ -151,6 +151,23 @@ test('an item from a chest is not lost when the bag is full: it survives a reloa
   expect(errors).toEqual([]);
 });
 
+test('a nonsense answer gives an Ultimate only half its power', async ({ page }) => {
+  await open(page);
+  let ungraded = false;
+  for (let i = 0; i < 40 && !ungraded; i++) {
+    await begin(page, 'earth', { step: 13, level: 9, ranks: { i: 1, o: 1, p: 1, u: 1 }, camp: 'woods/camp', flags: FLAGS });
+    await page.evaluate(() => { window.__test.hush.world().hero.energy = 100; });
+    await expect(async () => { await page.keyboard.press('KeyU'); await expect(page.getByTestId('challenge')).toBeVisible({ timeout: 300 }); }).toPass();
+    if (!(await page.getByTestId('check').isVisible())) continue;
+    await page.getByTestId('answer').fill('banana banana banana');
+    await page.getByTestId('check').click();
+    ungraded = await page.evaluate(() => Boolean(window.__test.hush.asking().result?.review));
+  }
+  expect(ungraded).toBe(true);
+  await expect(page.getByTestId('feedback')).toHaveText('Compare your answer. (50%)');
+  expect(await page.evaluate(() => window.__test.hush.asking().result.power)).toBe(0.5);
+});
+
 test('when the 30 seconds of an Ultimate run out, it hits the hero back', async ({ page }) => {
   await open(page);
   await begin(page, 'earth', { step: 7, level: 9, ranks: { i: 1, o: 1, p: 1, u: 1 }, camp: 'woods/camp', flags: FLAGS });

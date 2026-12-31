@@ -109,7 +109,7 @@ export function challengeScreen(c: Challenge, draft: string, actions: ChallengeA
   if (c.note && !result) card.append(el('p', { className: 'note', testid: 'note', lang: 'vi' }, c.note));
   if (c.hintShown && !result) card.append(el('p', { className: 'hint', testid: 'hint' }, `${S.hintLabel}: ${question.hint}`));
   if (result) {
-    const praise = words && !words.timed ? (result.review ? words.unsure : result.correct ? words.good : words.missed) : result.timeUp ? S.timeUp : result.review ? S.cannotJudge : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
+    const praise = words && !words.timed ? (result.review ? words.unsure : result.correct ? words.good : words.missed) : result.timeUp ? S.timeUp : result.review ? (words ? S.cannotJudgeWeak : S.cannotJudge) : !result.correct ? S.missed : result.power === 1 ? S.firstTry : S.withHint;
     card.append(
       el('p', { className: result.timeUp ? 'praise late' : 'praise', testid: 'feedback' }, result.timeUp || (words && !words.timed) ? praise : `${praise} (${Math.round(result.power * 100)}%)`),
       ...(c.text && !result.timeUp ? [el('p', {}, `${S.yourAnswer}: ${c.text}`)] : []),

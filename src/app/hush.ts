@@ -1,5 +1,5 @@
 import opening from '../../content/cutscenes/opening.json';
-import { answer, answerText, createChallenge, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
+import { answer, answerText, createChallenge, POWER, showHint, timeUp, type Challenge } from '../core/challenge/challenge';
 import { areaSpec, ELEMENTS, elementSpec, FOES, ITEMS, STORY, type TalkLine } from '../core/hush/content';
 import { createWorld, dropLoot, heal, placeProps, releaseUltimate, step, TPS, type GameEvent, type HeroInfo, type World } from '../core/hush/engine';
 import { addToBag, breakDown, buyPotion, chestLoot, claimChest, heroStats, monsterLoot, nameOf, sell, takeOff, upgrade, wear, type Loot } from '../core/hush/loot';
@@ -296,6 +296,8 @@ export function createHush(d: Deps) {
       const out = await wait<'done' | 'lesson' | 'leave'>((done) => {
         const set = (next: Challenge) => {
           const ended = !c.result && next.result;
+          // An Ultimate gets no more from an answer nobody could check than from a missed one.
+          if (ended && timed && next.result?.review) next = { ...next, result: { ...next.result, power: POWER.missed } };
           c = asking = next;
           if (ended) {
             clock = null;

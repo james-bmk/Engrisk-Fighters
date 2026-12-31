@@ -36,7 +36,7 @@ Trong `ending`, câu đầu tiên của `options` là câu đúng; game tự xá
 - Các con số này chỉ được chỉnh bằng người chơi giả lập, chưa có học sinh nào thử.
 
 ## Câu trả lời game chưa chấm được
-Khi em viết một câu lạ, game không tính là sai nhưng cũng không mở rương, cửa hay cứu người. Em trả lời thêm một câu chọn đáp án cùng chủ điểm, có sẵn gợi ý. Với Ultimate, câu lạ vẫn cho 80% sức mạnh như ở Boss Arena.
+Khi em viết một câu lạ, game không tính là sai nhưng cũng không mở rương, cửa hay cứu người. Em trả lời thêm một câu chọn đáp án cùng chủ điểm, có sẵn gợi ý. Với Ultimate, câu lạ cho 50% sức mạnh, bằng với trả lời sai hết lượt (James quyết định 2026-12-31). Boss Arena vẫn cho 80%.
 
 ## Danh sách chơi thử
 1. Bấm nút đỏ **HUSH: THE VOICE THIEF**. Xem mở đầu, chọn hệ, gõ tên.
